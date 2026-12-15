@@ -209,3 +209,12 @@ Public repo: https://github.com/Kushal-Chandar/software-consultancy-website (bra
 
 ## Real details and launch
 All contact details, prices, photo, links, the site URL and the launch switch are in `src/site.json`. Empty values are left off the page. Set `launch` to true only when Kushal says the site is ready to be found by search engines. Run `cd tests && npm test` before every push.
+
+## Performance pass (Dec 16)
+
+- three.js now loads by dynamic `import()` after the first contentful paint (`src/gl.html` top). `dom-run.mjs` still works because it passes `THREE` and the pass classes in as function parameters, and the import is skipped when `THREE` is already set. The modulepreload links use `fetchpriority="low"` so they don't compete with the page.
+- Device tier: `weak` (4 or fewer cores, 2 GB or less memory, or Save-Data) uses 26,000 particles on desktop and 11,000 on phones (40,000 and 16,000 otherwise), and a 40 fps frame cap on weak phones.
+- Adaptive quality now has two steps. Slow (over 26 ms average frames): pixel ratio 1 and 75% of particles (`uKeep` uniform in the vertex shader). Very slow (over 34 ms): lines off, 50% of particles, bloom off, 40 fps cap.
+- `tests/perf-probe.py` prints long tasks and frame times (phone at 4x CPU slowdown, and desktop). Before to after on the phone case: worst long task 1.6 s to about 0.5 s, total blocked time 3.2 s to about 1.6 s, median frame 33 ms to 17 ms. Numbers come from software 3D in headless Chromium, so use them to compare, not as real-device figures.
+- Lighthouse here (software 3D, shared machine): mobile performance about 49, desktop about 61, accessibility 100, best practices 100. SEO shows 66 only because of the intentional `noindex` and `Disallow`. In headless software 3D the first paint comes about 2.5 s in even with all network done in 0.3 s; that looks like a test-environment cost, not the page.
+- Footer name (scene 7) now has a `uWord` weight: solid accent colour, no blur, exempt from the phone dimming.
