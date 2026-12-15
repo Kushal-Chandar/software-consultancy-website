@@ -25,7 +25,7 @@ console.log('anchors',[...d.querySelectorAll('[data-scene]')].map(e=>(e.id||e.ta
 console.log('mw',d.querySelectorAll('.mw').length,'srows',d.querySelectorAll('.srow').length,'projects',d.querySelectorAll('.proj').length,'plans',d.querySelectorAll('.plan').length,'faq',d.querySelectorAll('.faq details').length,'steps',d.querySelectorAll('.steps li').length);
 console.log('brand',[...d.querySelectorAll('[data-brand]')].map(e=>e.textContent).join('|'));
 const pb=d.getElementById('pal');pb.click();const open1=d.getElementById('palpop').classList.contains('open');
-for(const n of ['cobalt','carbon','evergreen','slate','indigo','bordeaux','mono','workshop','kiln','ember','aurora','graphite','ultraviolet','glacier','midnight']){d.querySelector('[data-p='+n+']').dispatchEvent(new w.MouseEvent('click',{bubbles:true}));await new Promise(r=>setTimeout(r,60));const cs=w.getComputedStyle(d.documentElement);console.log(n,d.documentElement.dataset.pal,cs.getPropertyValue('--acc').trim(),cs.getPropertyValue('--bg').trim(),d.getElementById('palname').textContent,w.localStorage.getItem('rel-pal'))}
+{const cs=w.getComputedStyle(d.documentElement);console.log('only palette',d.documentElement.dataset.pal,cs.getPropertyValue('--acc').trim(),cs.getPropertyValue('--bg').trim(),'swatches',d.querySelectorAll('[data-p]').length)}
 console.log('pal opened',open1,'still open after picks',d.getElementById('palpop').classList.contains('open'));
 d.body.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));console.log('closed by outside click',!d.getElementById('palpop').classList.contains('open'));
 d.getElementById('theme').click();await new Promise(r=>setTimeout(r,100));console.log('theme now',d.documentElement.dataset.theme,w.localStorage.getItem('ks-theme'));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rising Edge Labs: engineering consultancy</title>
-<meta name="claude:search" content="Preview website for Rising Edge Labs, a small engineering consultancy for software, firmware, hardware design, AI setups and AI videos, under the line Pre-AI principles, post-AI speed. A 3D particle field morphs as you scroll through the services, the name explained, how a consultation works, pricing, about, FAQ and a booking form. Switch between four layouts and fifteen colour palettes in light or dark.">
+<meta name="claude:search" content="Preview website for Rising Edge Labs, a small engineering consultancy for software, firmware, hardware design, AI setups and AI videos, under the line Pre-AI principles, post-AI speed. A 3D particle field morphs as you scroll through the services, the name explained, how a consultation works, pricing, about, FAQ and a booking form. Switch between four layouts, in light or dark.">
 <meta name="description" content="Rising Edge Labs is a small engineering lab for software, firmware, hardware and AI. Start with a consultation and get a written plan, then a careful build that AI makes faster.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8860b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 18h7l3-12h10'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
 <script>
 (function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('ks-theme')}catch(e){}
 d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-var p=null;try{p=localStorage.getItem('rel-pal')}catch(e){}d.dataset.pal=/^(midnight|cobalt|carbon|evergreen|slate|indigo|bordeaux|mono|workshop|kiln|ember|aurora|graphite|ultraviolet|glacier)$/.test(p||'')?p:'midnight';
+d.dataset.pal='ember';
 var l=null;try{l=localStorage.getItem('rel-layout')}catch(e){}d.dataset.layout=/^(split|centred|stage|editorial)$/.test(l||'')?l:'split';d.dataset.look='signal';d.classList.add('js')})();
 </script>
 
@@ -49,36 +49,8 @@ var l=null;try{l=localStorage.getItem('rel-layout')}catch(e){}d.dataset.layout=/
 :root{color-scheme:light;--card:color-mix(in srgb,var(--solid) 78%,transparent);--line:color-mix(in srgb,var(--ink) 10%,transparent);--line2:color-mix(in srgb,var(--ink) 18%,transparent);
 --panel:color-mix(in srgb,var(--bg) 88%,transparent);--nav:color-mix(in srgb,var(--bg) 74%,transparent);--shadow:0 30px 60px -34px rgba(20,22,26,.28);--grain:.03}
 :root[data-theme=dark]{color-scheme:dark;--card:color-mix(in srgb,var(--solid) 70%,transparent);--shadow:0 30px 60px -30px rgba(0,0,0,.9);--grain:.045}
-:root,:root[data-pal=midnight]{--bg:#f5f3ee;--bg2:#ebe7df;--ink:#0c1222;--mute:#555e70;--solid:#fdfcf9;--cool:#1e3a8a;--acc:#a16207;--accink:#854d0e;--onacc:#ffffff;--pbase:#0f1a33;--c-sw:#1e3a8a;--c-fw:#1d4ed8;--c-hw:#334155;--c-ai:#a16207;--c-vid:#92400e}
-:root[data-theme=dark],:root[data-theme=dark][data-pal=midnight]{--bg:#060a14;--bg2:#0b1120;--ink:#edf0f7;--mute:#94a0b8;--solid:#0d1424;--cool:#a9bdf0;--acc:#e2b86b;--accink:#f0cf8f;--onacc:#1a1203;--pbase:#eef2fb;--c-sw:#b9c9f2;--c-fw:#93b0f2;--c-hw:#d5dcec;--c-ai:#e2b86b;--c-vid:#f0d6a8}
-:root[data-pal=cobalt]{--bg:#f4f6fa;--bg2:#e8ecf3;--ink:#0a0f1c;--mute:#525b6e;--solid:#ffffff;--cool:#1e293b;--acc:#1d4ed8;--accink:#1e40af;--onacc:#ffffff;--pbase:#0b1224;--c-sw:#1d4ed8;--c-fw:#2563eb;--c-hw:#334155;--c-ai:#1e40af;--c-vid:#3b5bdb}
-:root[data-theme=dark][data-pal=cobalt]{--bg:#04060c;--bg2:#090d18;--ink:#eef2fa;--mute:#8d97ab;--solid:#0b1020;--cool:#cfd9ee;--acc:#4f7cff;--accink:#8aa6ff;--onacc:#ffffff;--pbase:#eaf0ff;--c-sw:#9db3ff;--c-fw:#4f7cff;--c-hw:#cfd9ee;--c-ai:#6ea8ff;--c-vid:#bccaff}
-:root[data-pal=carbon]{--bg:#f3f2ef;--bg2:#e8e6e1;--ink:#111111;--mute:#5c5a56;--solid:#fbfaf8;--cool:#262626;--acc:#b45309;--accink:#92400e;--onacc:#ffffff;--pbase:#141414;--c-sw:#262626;--c-fw:#9a3412;--c-hw:#b45309;--c-ai:#57534e;--c-vid:#c2410c}
-:root[data-theme=dark][data-pal=carbon]{--bg:#0a0a0b;--bg2:#121214;--ink:#f0eeea;--mute:#9b9893;--solid:#151517;--cool:#d8d4cc;--acc:#e0814a;--accink:#f0a376;--onacc:#1a0b02;--pbase:#f3f0ea;--c-sw:#e4e0d8;--c-fw:#e8b48f;--c-hw:#e0814a;--c-ai:#c9a27e;--c-vid:#f2c7a5}
-:root[data-pal=evergreen]{--bg:#f2f4f0;--bg2:#e6eae3;--ink:#0b1711;--mute:#4f5f56;--solid:#fbfcfa;--cool:#14532d;--acc:#8a6a12;--accink:#6f540c;--onacc:#ffffff;--pbase:#0d1d14;--c-sw:#14532d;--c-fw:#166534;--c-hw:#8a6a12;--c-ai:#3f6212;--c-vid:#713f12}
-:root[data-theme=dark][data-pal=evergreen]{--bg:#050d0a;--bg2:#0a1511;--ink:#ecf3ee;--mute:#90a399;--solid:#0c1913;--cool:#a7d7bd;--acc:#d4b56a;--accink:#e6cc8d;--onacc:#171003;--pbase:#eaf5ee;--c-sw:#b5ddc6;--c-fw:#7cc49c;--c-hw:#d4b56a;--c-ai:#c5dccd;--c-vid:#e8d7a6}
-:root[data-pal=slate]{--bg:#f2f5f6;--bg2:#e6ebed;--ink:#0c1419;--mute:#52606a;--solid:#fcfdfd;--cool:#1e2d3a;--acc:#0f766e;--accink:#115e59;--onacc:#ffffff;--pbase:#0f1a22;--c-sw:#1e2d3a;--c-fw:#0f766e;--c-hw:#115e59;--c-ai:#0e5a7a;--c-vid:#2f5d57}
-:root[data-theme=dark][data-pal=slate]{--bg:#080c10;--bg2:#0e141a;--ink:#eaeff3;--mute:#8f9ba6;--solid:#111921;--cool:#c3ced8;--acc:#2cc9b0;--accink:#6ee0cc;--onacc:#021512;--pbase:#edf3f6;--c-sw:#d0d9e1;--c-fw:#2cc9b0;--c-hw:#8fd8ca;--c-ai:#6aa9c9;--c-vid:#b6e7df}
-:root[data-pal=indigo]{--bg:#f4f4fa;--bg2:#e9e9f3;--ink:#0d0e24;--mute:#575a78;--solid:#fdfdff;--cool:#1e1b4b;--acc:#4338ca;--accink:#3730a3;--onacc:#ffffff;--pbase:#12133a;--c-sw:#1e1b4b;--c-fw:#3730a3;--c-hw:#4338ca;--c-ai:#5b21b6;--c-vid:#475569}
-:root[data-theme=dark][data-pal=indigo]{--bg:#070817;--bg2:#0d0f24;--ink:#eeeffa;--mute:#9698b8;--solid:#10122a;--cool:#c9cde8;--acc:#8b93ff;--accink:#b3b8ff;--onacc:#0a0b24;--pbase:#eef0ff;--c-sw:#d3d6f0;--c-fw:#a5abff;--c-hw:#8b93ff;--c-ai:#b8a6f0;--c-vid:#dfe2f7}
-:root[data-pal=bordeaux]{--bg:#f6f2ef;--bg2:#ece5e1;--ink:#1a0c10;--mute:#6a5a5e;--solid:#fdfbfa;--cool:#3b1f27;--acc:#9f1239;--accink:#881337;--onacc:#ffffff;--pbase:#200e14;--c-sw:#3b1f27;--c-fw:#7f1d1d;--c-hw:#9f1239;--c-ai:#7c2d12;--c-vid:#9a3412}
-:root[data-theme=dark][data-pal=bordeaux]{--bg:#0c0708;--bg2:#150c0e;--ink:#f3ece9;--mute:#a6979a;--solid:#190f12;--cool:#eadbd2;--acc:#d0505f;--accink:#e8848f;--onacc:#ffffff;--pbase:#f6eeea;--c-sw:#eadbd2;--c-fw:#e3a6a3;--c-hw:#d0505f;--c-ai:#c98f74;--c-vid:#f0c9b8}
-:root[data-pal=mono]{--bg:#f7f7f6;--bg2:#ececeb;--ink:#0a0a0a;--mute:#5f5f5f;--solid:#ffffff;--cool:#404040;--acc:#0a0a0a;--accink:#0a0a0a;--onacc:#ffffff;--pbase:#111111;--c-sw:#262626;--c-fw:#404040;--c-hw:#525252;--c-ai:#0a0a0a;--c-vid:#737373}
-:root[data-theme=dark][data-pal=mono]{--bg:#070707;--bg2:#0f0f0f;--ink:#f2f2f2;--mute:#9a9a9a;--solid:#121212;--cool:#bdbdbd;--acc:#ffffff;--accink:#ffffff;--onacc:#0a0a0a;--pbase:#f5f5f5;--c-sw:#e5e5e5;--c-fw:#cfcfcf;--c-hw:#b8b8b8;--c-ai:#ffffff;--c-vid:#d9d9d9}
-:root[data-pal=workshop]{--bg:#e9eaec;--bg2:#dfe0e3;--ink:#0d0e10;--mute:#4a4d54;--solid:#ffffff;--cool:#2a2c30;--acc:#d94400;--accink:#c23a00;--onacc:#ffffff;--pbase:#101112;--c-sw:#2a2c30;--c-fw:#c23a00;--c-hw:#4a4d54;--c-ai:#d94400;--c-vid:#8a8e95}
-:root[data-theme=dark][data-pal=workshop]{--bg:#131416;--bg2:#1b1d20;--ink:#ededef;--mute:#a3a6ad;--solid:#1b1d20;--cool:#c3c7cd;--acc:#ff4f00;--accink:#ff7a3d;--onacc:#160800;--pbase:#eeeef0;--c-sw:#c3c7cd;--c-fw:#ff7a3d;--c-hw:#a9adb4;--c-ai:#ff4f00;--c-vid:#ffb08a}
-:root[data-pal=kiln]{--bg:#f3f1ec;--bg2:#e9e6de;--ink:#111317;--mute:#565a63;--solid:#ffffff;--cool:#3a5a9a;--acc:#e0531f;--accink:#b93d0e;--onacc:#ffffff;--pbase:#1b2230;--c-sw:#2b6fb0;--c-fw:#b4570f;--c-hw:#13875f;--c-ai:#6a4ad0;--c-vid:#c43d73}
-:root[data-theme=dark][data-pal=kiln]{--bg:#06080c;--bg2:#10131a;--ink:#e9edf3;--mute:#9aa1ad;--solid:#10131a;--cool:#8fb8ff;--acc:#ff6a2b;--accink:#ff8a52;--onacc:#160700;--pbase:#e8eef8;--c-sw:#7cc4ff;--c-fw:#ffb066;--c-hw:#4fe0b0;--c-ai:#a58bff;--c-vid:#ff7aa8}
-:root[data-pal=ember]{--bg:#f2f0f3;--bg2:#e9e5ee;--ink:#120f18;--mute:#5c5866;--solid:#fbfafc;--cool:#4a45b8;--acc:#c9440f;--accink:#a8360a;--onacc:#ffffff;--pbase:#17121f;--c-sw:#3d55c4;--c-fw:#b95a0c;--c-hw:#0d8460;--c-ai:#6a3fd0;--c-vid:#c3315f}
-:root[data-theme=dark][data-pal=ember]{--bg:#08060d;--bg2:#100c18;--ink:#efedf5;--mute:#a19cb0;--solid:#130f1d;--cool:#9fb0ff;--acc:#ff7a33;--accink:#ff9a5e;--onacc:#140a03;--pbase:#ebe7f6;--c-sw:#8fa8ff;--c-fw:#ffb15e;--c-hw:#5fe3bd;--c-ai:#b18cff;--c-vid:#ff7f9e}
-:root[data-pal=aurora]{--bg:#f2f5f3;--bg2:#e7ece9;--ink:#0a1514;--mute:#52615e;--solid:#fbfdfc;--cool:#0f766e;--acc:#6d28d9;--accink:#5b21b6;--onacc:#ffffff;--pbase:#0d1a18;--c-sw:#0e7490;--c-fw:#0f766e;--c-hw:#4d7c0f;--c-ai:#6d28d9;--c-vid:#a21caf}
-:root[data-theme=dark][data-pal=aurora]{--bg:#03080a;--bg2:#08100f;--ink:#ecf6f4;--mute:#8fa3a0;--solid:#0a1413;--cool:#5eead4;--acc:#a78bfa;--accink:#c4b5fd;--onacc:#0b0618;--pbase:#e6fbf7;--c-sw:#67e8f9;--c-fw:#5eead4;--c-hw:#bef264;--c-ai:#a78bfa;--c-vid:#f0abfc}
-:root[data-pal=graphite]{--bg:#f0eee8;--bg2:#e6e3db;--ink:#0d0d0c;--mute:#5d5b55;--solid:#faf9f6;--cool:#1c1c1a;--acc:#4d7c0f;--accink:#3f6212;--onacc:#ffffff;--pbase:#121211;--c-sw:#262624;--c-fw:#8a6d00;--c-hw:#4d7c0f;--c-ai:#4338ca;--c-vid:#b4381f}
-:root[data-theme=dark][data-pal=graphite]{--bg:#0a0a0a;--bg2:#111111;--ink:#f1efe8;--mute:#9a978f;--solid:#141414;--cool:#e8e4d8;--acc:#c8f542;--accink:#d9fb6e;--onacc:#0d1200;--pbase:#f4f1e8;--c-sw:#e8e4d8;--c-fw:#f5e7a1;--c-hw:#c8f542;--c-ai:#d6d3ff;--c-vid:#ffc9b8}
-:root[data-pal=ultraviolet]{--bg:#f5f3fa;--bg2:#ebe7f4;--ink:#110d1c;--mute:#5e5873;--solid:#fdfcff;--cool:#4f3fd6;--acc:#be1f8f;--accink:#9d1774;--onacc:#ffffff;--pbase:#150f27;--c-sw:#4f3fd6;--c-fw:#7e22ce;--c-hw:#0e7490;--c-ai:#be1f8f;--c-vid:#be123c}
-:root[data-theme=dark][data-pal=ultraviolet]{--bg:#06040d;--bg2:#0d0918;--ink:#f1eefb;--mute:#a29cb8;--solid:#110c1f;--cool:#8b7cff;--acc:#ff4fd8;--accink:#ff8ae6;--onacc:#1a0214;--pbase:#ece8ff;--c-sw:#8b7cff;--c-fw:#c084fc;--c-hw:#67e8f9;--c-ai:#ff4fd8;--c-vid:#fb7185}
-:root[data-pal=glacier]{--bg:#f1f5f8;--bg2:#e5ecf1;--ink:#0a1622;--mute:#50606e;--solid:#fbfdfe;--cool:#0f2a44;--acc:#0369a1;--accink:#075985;--onacc:#ffffff;--pbase:#0b1a2a;--c-sw:#0369a1;--c-fw:#0e7490;--c-hw:#0f766e;--c-ai:#4338ca;--c-vid:#334155}
-:root[data-theme=dark][data-pal=glacier]{--bg:#02060b;--bg2:#07101a;--ink:#eaf4fb;--mute:#8ea2b3;--solid:#0a1622;--cool:#d4ecff;--acc:#38bdf8;--accink:#7dd3fc;--onacc:#01121c;--pbase:#eef7ff;--c-sw:#7dd3fc;--c-fw:#a5f3fc;--c-hw:#99f6e4;--c-ai:#c7d2fe;--c-vid:#e0f2fe}
+:root,:root[data-pal=ember]{--bg:#f3f1f5;--bg2:#eae6f0;--ink:#15111d;--mute:#5a5566;--solid:#fcfbfd;--cool:#4a45b8;--acc:#c9440f;--accink:#a8360a;--onacc:#ffffff;--pbase:#2e2563;--c-sw:#4a55c8;--c-fw:#c0600f;--c-hw:#0f7f60;--c-ai:#6a3fd0;--c-vid:#c3315f}
+:root[data-theme=dark],:root[data-theme=dark][data-pal=ember]{--bg:#08060d;--bg2:#100c18;--ink:#efedf5;--mute:#a19cb0;--solid:#130f1d;--cool:#9fb0ff;--acc:#ff7a33;--accink:#ff9a5e;--onacc:#140a03;--pbase:#ebe7f6;--c-sw:#8fa8ff;--c-fw:#ffb15e;--c-hw:#5fe3bd;--c-ai:#b18cff;--c-vid:#ff7f9e}
 /* ---------- Rising Edge Labs v9: clean, minimal, 3D ---------- */
 *,*:before,*:after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:auto;scroll-padding-top:84px;touch-action:manipulation}
@@ -463,7 +435,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
    <a href="#faq">FAQ</a>
   </nav>
   <div class="tools">
-   <button class="iconbtn" id="pal" type="button" aria-label="Change layout and colours" aria-haspopup="dialog" aria-expanded="false" aria-controls="palpop"><i class="sw"></i></button>
+   <button class="iconbtn" id="pal" type="button" aria-label="Change the layout" aria-haspopup="dialog" aria-expanded="false" aria-controls="palpop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M12 4.5v15"/></svg></button>
    <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
    <a class="btn primary small book" href="#contact">Book a call</a>
    <button class="iconbtn menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -471,33 +443,13 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  </div>
  <div class="progress" id="progress"></div>
 </header>
-<div class="palpop" id="palpop" role="dialog" aria-label="Layout and colours">
+<div class="palpop" id="palpop" role="dialog" aria-label="Layout">
  <div class="pt"><span>Layout</span><b id="layname">Split</b></div>
  <div class="lays" role="radiogroup" aria-label="Layout">
   <button type="button" role="radio" aria-checked="false" data-l="split"><svg viewBox="0 0 42 28" aria-hidden="true"><rect x=".5" y=".5" width="41" height="27" rx="4" fill="none" stroke="currentColor" opacity=".5"/><path d="M6 9h12M6 13h9M6 17h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="14" r="6" fill="currentColor"/></svg>Split</button>
   <button type="button" role="radio" aria-checked="false" data-l="centred"><svg viewBox="0 0 42 28" aria-hidden="true"><rect x=".5" y=".5" width="41" height="27" rx="4" fill="none" stroke="currentColor" opacity=".5"/><circle cx="21" cy="10" r="5.5" fill="currentColor"/><path d="M14 20h14M17 23.5h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Centred</button>
   <button type="button" role="radio" aria-checked="false" data-l="stage"><svg viewBox="0 0 42 28" aria-hidden="true"><rect x=".5" y=".5" width="41" height="27" rx="4" fill="none" stroke="currentColor" opacity=".5"/><circle cx="23" cy="12" r="9" fill="currentColor" opacity=".9"/><rect x="4" y="17" width="13" height="7" rx="2" fill="var(--panel)" stroke="currentColor"/></svg>Stage</button>
   <button type="button" role="radio" aria-checked="false" data-l="editorial"><svg viewBox="0 0 42 28" aria-hidden="true"><rect x=".5" y=".5" width="41" height="27" rx="4" fill="none" stroke="currentColor" opacity=".5"/><text x="5" y="15" font-size="11" font-family="Geist,sans-serif" font-weight="300" fill="none" stroke="currentColor" stroke-width=".7">01</text><path d="M6 20h11M6 23h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="31" cy="14" r="5" fill="currentColor"/></svg>Editorial</button>
- </div>
- <div class="pt"><span>Colours</span><b id="palname">Midnight</b></div>
- <p class="pdesc" id="paldesc"></p>
- <div class="sws" role="radiogroup" aria-label="Colours">
-  <button type="button" role="radio" aria-checked="false" aria-label="Midnight" title="Midnight: Navy and champagne gold" data-p="midnight" style="--a:#1b2a4a;--b:#e2b86b"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Cobalt" title="Cobalt: Ink and electric blue" data-p="cobalt" style="--a:#0b1020;--b:#4f7cff"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Carbon" title="Carbon: Graphite and copper" data-p="carbon" style="--a:#2a2a2c;--b:#e0814a"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Evergreen" title="Evergreen: Forest green and brass" data-p="evergreen" style="--a:#123524;--b:#d4b56a"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Slate" title="Slate: Slate grey and teal" data-p="slate" style="--a:#1e2d3a;--b:#2cc9b0"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Indigo" title="Indigo: Deep indigo and silver" data-p="indigo" style="--a:#1e1b4b;--b:#8b93ff"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Bordeaux" title="Bordeaux: Wine red and ivory" data-p="bordeaux" style="--a:#3b1f27;--b:#d0505f"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Monochrome" title="Monochrome: Black, white and grey" data-p="mono" style="--a:#111111;--b:#f2f2f2"></button>
-  <span class="swl" aria-hidden="true">From earlier rounds</span>
-  <button type="button" role="radio" aria-checked="false" aria-label="Workshop" title="Workshop: Grey and safety orange, the very first design" data-p="workshop" style="--a:#2a2c30;--b:#ff4f00"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Kiln" title="Kiln: Warm paper, near black and orange, round 3" data-p="kiln" style="--a:#06080c;--b:#ff6a2b"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Ember" title="Ember: Cool blue and ember orange with dark purple, round 4" data-p="ember" style="--a:#4a45b8;--b:#ff7a33"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Aurora" title="Aurora: Mint and violet, round 6" data-p="aurora" style="--a:#5eead4;--b:#a78bfa"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Graphite" title="Graphite: Warm white and lime, round 6" data-p="graphite" style="--a:#e8e4d8;--b:#c8f542"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Ultraviolet" title="Ultraviolet: Indigo and magenta, round 6" data-p="ultraviolet" style="--a:#8b7cff;--b:#ff4fd8"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Glacier" title="Glacier: Ice and electric blue, round 6" data-p="glacier" style="--a:#d4ecff;--b:#38bdf8"></button>
  </div>
 </div>
 
@@ -519,7 +471,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <div class="copy">
    <span class="label rv">Software · Firmware · Hardware · AI</span>
    <h1><span class="l"><span>Pre-AI principles.</span></span><span class="l"><span>Post-AI speed.</span></span></h1>
-   <p class="sub rv" style="--d:3">We're a small engineering lab for founders and product teams. You bring the idea, the prototype that's half done, or the bug nobody can pin down. We build it the careful way, and use AI so you're not waiting months for it.</p>
+   <p class="sub rv" style="--d:3">We're a small engineering lab in India working with founders and product teams on software, firmware, circuit boards and AI. We plan carefully, and AI tools help us get a working version to you sooner.</p>
    <div class="cta rv" style="--d:4">
     <a class="btn primary" href="#contact">Book a consultation <span class="arr">→</span></a>
     <a class="btn" href="#services">What we do</a>
@@ -532,7 +484,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
 
 <section class="manifesto" id="manifesto" data-scene="0" data-side="0" data-fade="0.35" aria-label="How we think about AI">
  <div class="mstick"><div class="wrap">
-  <p class="mtext" id="mtext">We still write the spec. We still draw the schematic and test on the bench. Someone reads every line before it ships. <em>AI gets it to you sooner.</em></p>
+  <p class="mtext" id="mtext">People still write the spec, draw the schematic, test on a real bench and read every line before it ships. <em>AI makes each of those steps quicker.</em></p>
  </div></div>
 </section>
 
@@ -540,7 +492,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  <div class="wrap">
   <div class="sec-h">
    <span class="label rv">Services</span>
-   <h2 class="rv">Five areas of work.</h2>
+   <h2 class="rv">What we work on.</h2>
   </div>
   <div class="slist" id="slist">
    <a class="srow rv" href="#software" data-svc="1" style="--d:0"><span class="sn">01</span><span class="st">Software</span><span class="sd">Web apps, APIs, internal tools</span><span class="sa">→</span></a>
@@ -556,9 +508,9 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  <div class="wrap"><div class="copy">
   <span class="bignum" aria-hidden="true">01</span>
   <span class="num rv">01 Software</span>
-  <h2 class="rv">Software that keeps working after launch.</h2>
-  <p class="lead rv">Web apps, APIs, internal tools, and the code that ties your systems together. We plan it on paper first, then ship it in small pieces you can try as we go.</p>
-  <ul class="rv"><li>We agree the design before anyone writes code</li><li>A person reviews and tests every change</li><li>The code, docs and deploys live in your accounts</li></ul>
+  <h2 class="rv">Web apps, APIs and internal tools.</h2>
+  <p class="lead rv">Including the code that connects your systems to each other. We agree the design with you before writing code, then ship in small pieces you can try each week.</p>
+  <ul class="rv"><li>A person reviews and tests every change</li><li>Code, docs and deploys stay in your own accounts</li></ul>
  </div></div>
 </section>
 
@@ -566,9 +518,9 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  <div class="wrap"><div class="copy">
   <span class="bignum" aria-hidden="true">02</span>
   <span class="num rv">02 Firmware</span>
-  <h2 class="rv">Firmware you don't have to babysit.</h2>
-  <p class="lead rv">The code on the chip itself: drivers, real-time tasks, power budgets, and updates that won't brick a device sitting in a field somewhere.</p>
-  <ul class="rv"><li>From first bring-up to production</li><li>Safe over-the-air updates and low-power modes</li><li>Tested on real boards, not only in a simulator</li></ul>
+  <h2 class="rv">Firmware for devices out in the world.</h2>
+  <p class="lead rv">Drivers, real-time tasks and power budgets for the chip itself. Over-the-air updates are written so a bad one can roll back instead of leaving a device dead.</p>
+  <ul class="rv"><li>First board bring-up through to production</li><li>Low-power modes measured on the actual hardware</li><li>Tested on real boards as well as in a simulator</li><li>Update and rollback built in from the start</li></ul>
  </div></div>
 </section>
 
@@ -576,9 +528,9 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  <div class="wrap"><div class="copy">
   <span class="bignum" aria-hidden="true">03</span>
   <span class="num rv">03 Hardware design</span>
-  <h2 class="rv">Boards built to work on the first batch.</h2>
-  <p class="lead rv">Schematics and PCB layout, with cost, stock and manufacturing in mind from day one. The first run shouldn't be the expensive lesson.</p>
-  <ul class="rv"><li>Parts picked for price, stock and lifespan</li><li>Files a factory can build without guessing</li><li>First boards powered up and debugged on our bench</li></ul>
+  <h2 class="rv">Schematics and PCB layout.</h2>
+  <p class="lead rv">We choose parts for price, stock and how long they'll stay in production, so your first factory run has fewer surprises.</p>
+  <ul class="rv"><li>Build files a factory can work from without questions</li><li>We power up and debug the first boards on our own bench</li></ul>
  </div></div>
 </section>
 
@@ -586,9 +538,9 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  <div class="wrap"><div class="copy">
   <span class="bignum" aria-hidden="true">04</span>
   <span class="num rv">04 AI setups</span>
-  <h2 class="rv">AI that fits how your team already works.</h2>
-  <p class="lead rv">We look at how your team actually spends its day, pick a model for each step, and wire it in so it saves hours without a scary token bill.</p>
-  <ul class="rv"><li>A one-time setup, handed over with docs</li><li>Or ongoing care: tuning, new models, spend tracking</li><li>Small models where they're enough, big ones where they count</li></ul>
+  <h2 class="rv">AI set up around how your team works.</h2>
+  <p class="lead rv">We look at where your team's hours go, choose a model for each step and connect it to the tools you already use. Smaller models do the routine work, which keeps the token bill down.</p>
+  <ul class="rv"><li>Set up once and handed over with docs</li><li>Or looked after every month: tuning, model updates and spend tracking</li></ul>
  </div></div>
 </section>
 
@@ -596,9 +548,9 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  <div class="wrap"><div class="copy">
   <span class="bignum" aria-hidden="true">05</span>
   <span class="num rv">05 AI videos</span>
-  <h2 class="rv">AI-made videos, with a person in charge.</h2>
-  <p class="lead rv">Explainers, launch films and short clips. AI does the heavy lifting on visuals and voice. A person writes the script, directs it and makes the final cut.</p>
-  <ul class="rv"><li>The script and storyboard come first</li><li>More versions to choose from, sooner</li><li>Edited by hand for pacing, sound and brand</li></ul>
+  <h2 class="rv">AI videos, written and cut by a person.</h2>
+  <p class="lead rv">Explainers, launch films and short clips. AI generates the visuals and voice, and a person writes the script, directs and does the final edit.</p>
+  <ul class="rv"><li>Script and storyboard agreed before anything is generated</li><li>Edited by hand for pacing, sound and your brand</li></ul>
  </div></div>
 </section>
 
@@ -606,21 +558,21 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  <div class="wrap">
   <div class="sec-h center">
    <span class="label rv">The name</span>
-   <h2 class="rv">Settle first. Then switch fast.</h2>
-   <p class="rv">In a digital circuit, a signal has to be steady before the clock's rising edge arrives. Then everything switches at once, cleanly. That's how we work: get the thinking right, then move quickly.</p>
+   <h2 class="rv">Where the name comes from.</h2>
+   <p class="rv">In a digital circuit, a signal has to be steady before the clock's rising edge arrives, and on the edge everything switches together. We work the same way. We settle the design first and then build quickly.</p>
   </div>
   <div class="edge rv">
    <div>
     <span class="label">Before the edge</span>
     <h3>Pre-AI principles</h3>
     <svg class="wave" viewBox="0 0 400 46" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 38h400" opacity=".9"/></svg>
-    <ul><li><b>Specs before code.</b> <span>We agree what "done" means first.</span></li><li><b>Tests, reviews, docs.</b> <span>The dull parts that make things last.</span></li><li><b>Simple beats clever.</b> <span>Fewer moving parts, fewer surprises.</span></li><li><b>Risks up front.</b> <span>If something's shaky, you hear it early.</span></li></ul>
+    <ul><li>We agree what "done" means before any code is written</li><li>Tests, reviews and docs are part of every job</li><li>We keep designs simple and the parts count low</li><li>If something looks risky, you hear about it early</li></ul>
    </div>
    <div>
     <span class="label">After the edge</span>
     <h3>Post-AI speed</h3>
     <svg class="wave" viewBox="0 0 400 46" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 38h40l6-30h354"/></svg>
-    <ul><li><b>AI-assisted drafts.</b> <span>Code, tests and docs start further along.</span></li><li><b>Prototypes in days.</b> <span>So you choose with something real.</span></li><li><b>The right model per job.</b> <span>Not the biggest one for everything.</span></li><li><b>A demo every week.</b> <span>Less waiting, more steering.</span></li></ul>
+    <ul><li>AI drafts code, tests and docs, and we edit them</li><li>Prototypes in days, so you can decide with something you can hold</li><li>A model sized for each job, not the biggest one for everything</li><li>A demo every week</li></ul>
    </div>
   </div>
  </div>
@@ -630,14 +582,14 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  <div class="wrap">
   <div class="sec-h">
    <span class="label rv">How it works</span>
-   <h2 class="rv">It starts with a conversation.</h2>
-   <p class="rv">Many problems start before the first line of code or the first board. A consultation is where we catch that, before you've spent money on a build.</p>
+   <h2 class="rv">Most projects start with a call.</h2>
+   <p class="rv">A lot of product problems are set up before the first line of code or the first board. A consultation is a cheap place to find them.</p>
   </div>
   <ol class="steps">
    <li class="rv" style="--d:0"><span class="n">01</span><h3>Tell us the problem</h3><p>A few lines in the form below is plenty. We're happy to sign an NDA first.</p></li>
    <li class="rv" style="--d:1"><span class="n">02</span><h3>We talk it through</h3><p>You speak with the engineer who'd do the work, and we ask a lot of questions.</p></li>
    <li class="rv" style="--d:2"><span class="n">03</span><h3>You get a plan in writing</h3><p>What we'd do, the risks, a rough timeline and a price range.</p></li>
-   <li class="rv" style="--d:3"><span class="n">04</span><h3>You decide</h3><p>Build it with us, with someone else, or not at all. The plan is yours.</p></li>
+   <li class="rv" style="--d:3"><span class="n">04</span><h3>You decide</h3><p>Build it with us or with another team. You keep the plan either way.</p></li>
   </ol>
   <div class="asks rv">
    <p>People usually show up with something like:</p>
@@ -662,7 +614,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <div class="sec-h">
    <span class="label rv">Pricing</span>
    <h2 class="rv">Ways to work with us.</h2>
-   <p class="rv">Not sure which one you need? Book a consultation. That's what it's for.</p>
+   <p class="rv">If you're not sure which one fits, start with a consultation.</p>
   </div>
   <div class="plans">
    <div class="plan first rv" style="--d:0"><span class="tag">Start here</span><h3>Consultation</h3><p class="d">One focused session on your product or problem.</p><div class="price"><span>Per session</span><span class="ph">Price TBD</span></div><ul><li>A call with the engineer who'd do the work</li><li>A written plan with options and risks</li><li>No obligation to build with us</li></ul><a class="btn primary" href="#contact">Book a consultation</a></div>
@@ -708,7 +660,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <div>
    <span class="label rv">Book a consultation</span>
    <h2 class="rv">Tell us what you're building and where you're stuck.</h2>
-   <p class="lead rv">We'll reply with a time to talk and a straight answer, even if that answer is someone else.</p>
+   <p class="lead rv">We'll reply with a time to talk. If we're not the right fit, we'll tell you and suggest who might be.</p>
    <div class="direct rv">
     <div><span>Email</span><span>hello@yourdomain.com <span class="ph">Placeholder</span></span></div>
     <div><span>WhatsApp</span><span><span class="ph">Placeholder</span></span></div>
@@ -1238,7 +1190,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
  var fs=[
   'uniform float uLight,uGain;varying vec3 vC;varying float vA;varying float vB;',
   'void main(){vec2 q=gl_PointCoord-0.5;float d=length(q);if(d>0.5)discard;',
-  ' float core=1.-smoothstep(0.12+vB*0.07,0.27+vB*0.1,d);\n float a=uLight>0.5?(1.-smoothstep(max(0.12,0.26-vB*0.08),0.42,d))*0.92:(core+exp(-d*d*26./(1.+vB*1.6))*0.34)*uGain;',
+  ' float core=1.-smoothstep(0.12+vB*0.07,0.27+vB*0.1,d);\n float a=uLight>0.5?((1.-smoothstep(max(0.1,0.2-vB*0.06),0.34,d))*0.82+(1.-smoothstep(0.3,0.5,d))*0.1):(core+exp(-d*d*26./(1.+vB*1.6))*0.34)*uGain;',
   ' gl_FragColor=vec4(vC,a*vA);}'].join('\n');
  var mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,depthTest:false});
  var pts=new THREE.Points(geo,mat);pts.frustumCulled=false;
@@ -1356,6 +1308,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
   readPal();
   U.uAcc.value.set(ACC);U.uC3.value.set(ACC);
   U.uHDR.value=light?1:3.2;
+  U.uSize.value=(small?0.027:0.022)*(light?0.84:1);/* light: smaller dots read as ink, not dust */
   renderer.setClearColor(BG,1);
   bloom.enabled=!light;
   var b=hex3(ACC);FU.uTintB.value.set(b[0],b[1],b[2]);

@@ -91,3 +91,8 @@ Checked: jsdom test (15 palettes switch, 4 layouts, no errors), shaders parse. T
 - Phones and tablets get one "Book a consultation" button at the bottom once the hero scrolls away. It hides at the form and the footer.
 - The form can now open the visitor's mail app addressed to you: set `CONTACT_EMAIL` in src/ui.html. `FORM_ENDPOINT` still wins if set.
 - The page still has `noindex, nofollow` in src/head.html. Search engines won't list it until that line goes. Remove it once the contact details and prices are real.
+
+### Dec 15, night: Ember only, light mode, plainer copy
+- Ember is now the only colour theme (Kushal's pick). The colour swatches are gone from the menu; the button opens the layout picker only. Old palettes are in git history.
+- Light mode: lilac paper background, particles in a deep violet ink, drawn smaller (84%) with a softer edge so they read as ink rather than dust. Nothing seen on a real GPU yet; check it on a screen.
+- Copy rewritten against the humanizer skill (github.com/blader/humanizer): no forced lists of three, no one-line aphorism closers, no bold mini-slogans, plain headings that say what the section is.
