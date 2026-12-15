@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept C: the device, taken apart</title>
+<meta name="claude:search" content="Concept C for a consultancy website: one sleek device in 3D that comes apart in layers as you scroll, each layer a service. The glass screen shows a code editor for software and a playing video for AI videos, the glowing processor is firmware, the green circuit board and aluminium case are hardware design, and a floating violet halo with orbiting nodes is AI setups. It reassembles at the end. Studio lighting, reflections and glow; dark and light mode.">
+<script>
+(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('cx-theme')}catch(e){}
+d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.classList.add('js')})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f3;--ink:#111317;--mute:#565a63;--card:rgba(255,255,255,.8);--line:rgba(17,19,23,.13);--line2:rgba(17,19,23,.24);--acc:#e0531f;--nav:rgba(255,255,255,.7);--c:#e0531f}
+:root[data-theme=dark]{color-scheme:dark;--bg:#07080b;--ink:#e9edf3;--mute:#9aa1ad;--card:rgba(14,17,24,.74);--line:rgba(233,237,243,.1);--line2:rgba(233,237,243,.22);--acc:#ff6a2b;--nav:rgba(6,8,12,.66);--c:#ff6a2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Geist,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s,color .5s}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+@media (max-width:560px){.wrap{width:calc(100% - 32px)}body{font-size:16px}}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.top{position:fixed;inset:0 0 auto;z-index:50;background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{font-weight:600;text-decoration:none;font-size:17px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--acc);display:inline-block}
+.concept{font:500 11.5px/1 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px dashed var(--line2);padding:6px 8px;border-radius:6px;margin-left:auto;white-space:nowrap}
+.iconbtn{width:40px;height:40px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.iconbtn svg{width:18px;height:18px}.sun{display:none}:root[data-theme=dark] .sun{display:block}:root[data-theme=dark] .moon{display:none}
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 15px/1 Geist,sans-serif;text-decoration:none;border-radius:999px;padding:14px 22px;border:1px solid transparent;transition:transform .25s,background .25s;white-space:nowrap}
+.btn.primary{background:var(--acc);color:#fff}.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{border-color:var(--line2);background:color-mix(in srgb,var(--bg) 50%,transparent)}
+@media (max-width:520px){.concept{display:none}.top .wrap{justify-content:space-between}}
+.sec{min-height:120vh;display:flex;align-items:center;padding:14vh 0}
+.copy{max-width:33rem}
+.sec[data-side="-1"] .copy{margin-left:auto}
+.hero{min-height:100svh;padding-top:90px}
+.eyebrow,.num{font:500 12.5px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.hero h1{font-size:clamp(44px,8vw,108px);line-height:.95;letter-spacing:-.045em;font-weight:600;margin:20px 0 0;max-width:11ch}
+.hero h1 span{color:var(--acc)}
+.lead{color:var(--mute);font-size:clamp(17px,1.5vw,19.5px);margin:22px 0 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+h2{font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.04em;font-weight:600;margin:18px 0 0}
+h2 em{font-style:normal;color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.chips span{font:500 12px/1 "Geist Mono",monospace;padding:7px 10px;border-radius:8px;border:1px solid var(--line2)}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+ .sec{min-height:auto;padding:60vh 0 12vh;align-items:flex-end}
+ .hero{padding-top:52vh;align-items:flex-end;padding-bottom:12vh}
+ .copy,.sec[data-side="-1"] .copy{margin:0;max-width:none;background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+}
+.dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:40;display:grid;gap:12px}
+.dots i{width:8px;height:8px;border-radius:9px;border:1px solid var(--line2);display:block;transition:all .3s}
+.dots i.on{background:var(--acc);border-color:var(--acc);height:22px}
+@media (max-width:900px){.dots{display:none}}
+footer{padding:30px 0;border-top:1px solid var(--line);background:var(--nav);backdrop-filter:blur(10px);font-size:14px;color:var(--mute)}
+.no-gl #gl{display:none}
+@media (prefers-reduced-motion:reduce){.js .rv{transition:opacity .3s;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#s0"><i></i><span>Your Studio</span></a>
+ <span class="concept">Concept C · Exploded device</span>
+ <button class="iconbtn" id="theme" type="button" aria-label="Switch to dark or light mode">
+  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+ </button>
+</div></header>
+<div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main>
+<section class="sec hero" id="s0" data-ch data-side="1"><div class="wrap"><div class="copy">
+ <div class="eyebrow rv">Engineering consultancy</div>
+ <h1 class="rv">Pre-AI principles. <span>Post-AI speed.</span></h1>
+ <p class="lead rv">Software, firmware and hardware built the careful way, then delivered faster with AI. Plus AI setups for your team and videos made with AI.</p>
+ <div class="cta rv"><a class="btn primary" href="#s6">Book a consultation →</a><a class="btn ghost" href="#s1">See the work</a></div>
+</div></div></section>
+<section class="sec" id="s1" data-ch data-side="1" style="--c:#5fb4ff"><div class="wrap"><div class="copy">
+ <div class="num rv">01 · Software</div><h2 class="rv">Software that <em>holds up.</em></h2>
+ <p class="lead rv">Web apps, APIs, internal tools and integrations. Designed first, tested properly, shipped in short cycles.</p>
+ <div class="chips rv"><span>Web apps</span><span>APIs</span><span>Dashboards</span><span>Integrations</span></div>
+</div></div></section>
+<section class="sec" id="s2" data-ch data-side="-1" style="--c:#ffa040"><div class="wrap"><div class="copy">
+ <div class="num rv">02 · Firmware</div><h2 class="rv">Firmware you can <em>trust in the field.</em></h2>
+ <p class="lead rv">Drivers, real-time tasks, power budgets and updates that can't brick a device.</p>
+ <div class="chips rv"><span>Embedded C / C++</span><span>RTOS</span><span>OTA</span><span>Low power</span></div>
+</div></div></section>
+<section class="sec" id="s3" data-ch data-side="1" style="--c:#2fe0a0"><div class="wrap"><div class="copy">
+ <div class="num rv">03 · Hardware design</div><h2 class="rv">From schematic to a <em>board that works.</em></h2>
+ <p class="lead rv">Schematics, PCB layout, parts that are in stock, and files a factory can build.</p>
+ <div class="chips rv"><span>Schematics</span><span>PCB layout</span><span>DFM</span><span>Bring-up</span></div>
+</div></div></section>
+<section class="sec" id="s4" data-ch data-side="-1" style="--c:#9a7bff"><div class="wrap"><div class="copy">
+ <div class="num rv">04 · AI setups</div><h2 class="rv">AI that fits your work, <em>once or for good.</em></h2>
+ <p class="lead rv">Workflow design, model selection and token budgets. A one-time setup, or perpetual care that keeps it tuned.</p>
+ <div class="chips rv"><span>One-time setup</span><span>Perpetual care</span><span>Agents</span><span>Model routing</span></div>
+</div></div></section>
+<section class="sec" id="s5" data-ch data-side="1" style="--c:#ff5e9a"><div class="wrap"><div class="copy">
+ <div class="num rv">05 · AI videos</div><h2 class="rv">Videos made with AI, <em>directed by people.</em></h2>
+ <p class="lead rv">Explainers, launch films and social clips. AI for visuals and voice; a person writes, directs and edits.</p>
+ <div class="chips rv"><span>Explainers</span><span>Launch films</span><span>Shorts</span></div>
+</div></div></section>
+<section class="sec" id="s6" data-ch data-side="0"><div class="wrap"><div class="copy" style="margin-inline:auto;text-align:center">
+ <div class="eyebrow rv">Start a project</div><h2 class="rv">Bring us the hard part.</h2>
+ <p class="lead rv">This concept page shows only the 3D direction. The full site, with work, pricing and the booking form, stays on the main preview.</p>
+</div></div></section>
+</main>
+<footer><div class="wrap">Concept preview · placeholder name · nothing here is live</div></footer>
+<script>
+(function(){
+ var root=document.documentElement;
+ document.getElementById('theme').addEventListener('click',function(){var n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('cx-theme',n)}catch(e){}dispatchEvent(new Event('themechange'))});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+ document.querySelectorAll('.rv').forEach(function(e,i){e.style.transitionDelay=(i%4)*80+'ms';io.observe(e)});
+ var secs=[].slice.call(document.querySelectorAll('[data-ch]')),cs=[],dots=document.querySelectorAll('#dots i');
+ function measure(){cs=secs.map(function(s){var r=s.getBoundingClientRect();return r.top+scrollY+r.height/2})}
+ addEventListener('resize',measure);addEventListener('load',measure);if(document.fonts)document.fonts.ready.then(measure);measure();
+ if(window.ResizeObserver)new ResizeObserver(measure).observe(document.body);
+ window.storyG=function(y){var m=y+innerHeight/2,n=cs.length;if(m<=cs[0])return 0;if(m>=cs[n-1])return n-1;for(var i=0;i<n-1;i++)if(m<cs[i+1])return i+(m-cs[i])/(cs[i+1]-cs[i]);return n-1};
+ window.storySide=function(i){var s=secs[Math.max(0,Math.min(secs.length-1,i))];return +(s.dataset.side||0)};
+ var last=-1;addEventListener('scroll',function(){var k=Math.round(storyG(scrollY));if(k!==last){last=k;dots.forEach(function(d,i){d.classList.toggle('on',i===k)})}},{passive:true});
+ dots[0].classList.add('on');
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+/* Concept C: one product, taken apart. Each layer of the device is one service. */
+const doc = typeof document !== 'undefined' ? document : null;
+const root = doc ? doc.documentElement : {dataset: {theme: 'dark'}};
+const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const THEMES = {dark: {bg: 0x07080b, bloom: 0.75, exp: 1.0}, light: {bg: 0xeef0f3, bloom: 0.14, exp: 1.15}};
+const COL = {sw: 0x5fb4ff, fw: 0xffa040, hw: 0x2fe0a0, ai: 0x9a7bff, vid: 0xff5e9a, acc: 0xff6a2b};
+
+const device = new THREE.Group();
+const layers = {};
+const mats = [];
+function mat(o) { const m = new THREE.MeshStandardMaterial(Object.assign({transparent: true}, o)); mats.push(m); return m; }
+function layer(name, yA, yE, color) {
+  const g = new THREE.Group();
+  device.add(g);
+  const L = {name, g, yA, yE, color, meshes: [], edges: [], focus: 0};
+  layers[name] = L;
+  return L;
+}
+function add(L, geo, m, pos, rot, edge) {
+  const mesh = new THREE.Mesh(geo, m);
+  if (pos) mesh.position.set(...pos);
+  if (rot) mesh.rotation.set(...rot);
+  L.g.add(mesh);
+  L.meshes.push(mesh);
+  if (edge) {
+    const lm = new THREE.LineBasicMaterial({color: L.color, transparent: true, opacity: 0, depthWrite: false});
+    const ln = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), lm);
+    ln.position.copy(mesh.position); ln.rotation.copy(mesh.rotation);
+    L.g.add(ln);
+    L.edges.push(ln);
+  }
+  return mesh;
+}
+
+/* base enclosure (shown in hardware focus with the board) */
+const base = layer('base', 0, -2.5, COL.hw);
+{
+  const alu = mat({color: 0xb9bec6, metalness: 0.9, roughness: 0.32});
+  add(base, new RoundedBoxGeometry(4.8, 0.5, 3.2, 4, 0.18), alu, [0, 0, 0], null, true);
+  const port = mat({color: 0x0c0e12, metalness: 0.3, roughness: 0.6});
+  add(base, new RoundedBoxGeometry(0.5, 0.16, 0.1, 2, 0.04), port, [-1.4, 0, 1.6]);
+  add(base, new RoundedBoxGeometry(0.3, 0.12, 0.1, 2, 0.03), port, [-0.7, 0, 1.6]);
+  const led = mat({color: 0x103020, emissive: COL.hw, emissiveIntensity: 2.2});
+  add(base, new THREE.SphereGeometry(0.04, 10, 8), led, [1.9, 0.05, 1.6]);
+}
+/* circuit board */
+const pcb = layer('pcb', 0.32, -1.25, COL.hw);
+{
+  add(pcb, new RoundedBoxGeometry(4.4, 0.07, 2.9, 2, 0.03), mat({color: 0x0b5a3e, metalness: 0.15, roughness: 0.5}), null, null, true);
+  const ic = mat({color: 0x15181d, metalness: 0.3, roughness: 0.55});
+  [[1.3, -0.6, 0.8, 0.8], [1.5, 0.7, 0.6, 0.4], [-1.5, 0.8, 0.5, 0.5]].forEach(c => add(pcb, new RoundedBoxGeometry(c[2], 0.12, c[3], 2, 0.03), ic, [c[0], 0.09, c[1]]));
+  const cap = mat({color: 0x2a5fa8, metalness: 0.5, roughness: 0.35});
+  for (let k = 0; k < 5; k++) add(pcb, new THREE.CylinderGeometry(0.11, 0.11, 0.26, 16), cap, [-1.8 + k * 0.28, 0.16, -1.05]);
+  const gold = mat({color: 0xe0b860, metalness: 1, roughness: 0.3, emissive: 0x6a4a10, emissiveIntensity: 0});
+  pcb.gold = gold;
+  const tr = [[-0.6, 0, -0.6 + 0, 0, 1.2], [0.6, 0, 0.0, 0.0, 0.7], [-0.6, 0, 0.45, 0, -1.0]];
+  for (let k = 0; k < 9; k++) {
+    const z = -1.1 + k * 0.27, len = 0.6 + (k % 3) * 0.35;
+    add(pcb, new THREE.BoxGeometry(len, 0.01, 0.03), gold, [-0.75 - len / 2, 0.045, z]);
+    add(pcb, new THREE.BoxGeometry(len, 0.01, 0.03), gold, [0.75 + len / 2, 0.045, z * 0.8]);
+  }
+  void tr;
+  const ledc = mat({color: 0x103020, emissive: COL.hw, emissiveIntensity: 2});
+  for (let k = 0; k < 3; k++) add(pcb, new THREE.SphereGeometry(0.05, 10, 8), ledc, [-0.2 + k * 0.22, 0.06, 1.2]);
+}
+/* processor module (firmware) */
+const chip = layer('chip', 0.44, 0.0, COL.fw);
+{
+  add(chip, new RoundedBoxGeometry(1.3, 0.16, 1.3, 2, 0.05), mat({color: 0x14161b, metalness: 0.4, roughness: 0.45}), null, null, true);
+  const die = mat({color: 0x3a2008, emissive: COL.fw, emissiveIntensity: 0.4, metalness: 0.6, roughness: 0.2});
+  chip.die = die;
+  add(chip, new THREE.BoxGeometry(0.56, 0.03, 0.56), die, [0, 0.095, 0]);
+  const pin = mat({color: 0xdfe4ea, metalness: 1, roughness: 0.25});
+  for (let s = 0; s < 4; s++) for (let k = 0; k < 7; k++) {
+    const t = -0.5 + k * (1 / 6), a = s * Math.PI / 2;
+    const x = Math.cos(a) * 0.72 - Math.sin(a) * t, z = Math.sin(a) * 0.72 + Math.cos(a) * t;
+    add(chip, new THREE.BoxGeometry(0.16, 0.03, 0.05), pin, [x, -0.04, z], [0, -a, 0]);
+  }
+}
+/* screen and glass (software and video) */
+const screen = layer('screen', 0.62, 1.25, COL.sw);
+const cvs = doc ? doc.createElement('canvas') : null;
+let ctx = null, tex = null;
+if (cvs) { cvs.width = 1024; cvs.height = 672; ctx = cvs.getContext('2d'); tex = new THREE.CanvasTexture(cvs); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; }
+{
+  add(screen, new RoundedBoxGeometry(4.8, 0.08, 3.2, 4, 0.03), mat({color: 0x0a0c10, metalness: 0.2, roughness: 0.1, envMapIntensity: 1.5}), null, null, true);
+  const disp = mat({color: 0x000000, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 1, roughness: 0.15, metalness: 0});
+  screen.disp = disp;
+  add(screen, new THREE.PlaneGeometry(4.4, 2.88), disp, [0, 0.045, 0], [-Math.PI / 2, 0, 0]);
+}
+/* AI halo */
+const halo = layer('halo', 1.7, 2.7, COL.ai);
+{
+  add(halo, new THREE.TorusGeometry(2.4, 0.045, 10, 140), mat({color: 0xb7a6ff, emissive: COL.ai, emissiveIntensity: 1.2, metalness: 0.3, roughness: 0.3}), null, [Math.PI / 2, 0, 0], false);
+  add(halo, new THREE.TorusGeometry(1.95, 0.015, 6, 140), mat({color: 0xffffff, emissive: 0x9fd4ff, emissiveIntensity: 0.8}), null, [Math.PI / 2, 0, 0]);
+  halo.nodes = [];
+  for (let k = 0; k < 6; k++) {
+    const n = add(halo, new THREE.IcosahedronGeometry(k === 0 ? 0.2 : 0.14, 1), mat({color: k === 0 ? 0xffb08a : 0xe2dcff, emissive: k === 0 ? COL.acc : COL.ai, emissiveIntensity: 1.4, flatShading: true, roughness: 0.3}));
+    halo.nodes.push(n);
+  }
+}
+const ORDER = [base, pcb, chip, screen, halo];
+const FOCUS = [null, 'screen', 'chip', 'pcb', 'halo', 'screen', null];
+
+function drawScreen(t, mode) {
+  if (!ctx) return;
+  const w = cvs.width, h = cvs.height;
+  if (mode < 0.5) {
+    ctx.fillStyle = '#0b1018'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#121a26'; ctx.fillRect(0, 0, w, 56);
+    ['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(32 + i * 26, 28, 8, 0, 7); ctx.fill(); });
+    ctx.fillStyle = '#0f1621'; ctx.fillRect(0, 56, 220, h - 56);
+    for (let i = 0; i < 6; i++) { ctx.fillStyle = i === 1 ? '#5fb4ff' : '#2a3648'; ctx.fillRect(28, 90 + i * 44, 140 - (i % 3) * 30, 14); }
+    let seed = 3; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let row = 0; row < 11; row++) {
+      let x = 260 + Math.floor(r() * 4) * 26;
+      const n = 1 + Math.floor(r() * 3);
+      for (let s = 0; s < n; s++) { const len = 50 + r() * 150; ctx.fillStyle = ['#5fb4ff', '#ff8a52', '#c8d3e2', '#9a7bff'][Math.floor(r() * 4)]; ctx.globalAlpha = 0.85; ctx.fillRect(x, 92 + row * 34, len, 12); x += len + 18; }
+    }
+    ctx.globalAlpha = 1;
+    if (Math.floor(t * 2) % 2) { ctx.fillStyle = '#ffffff'; ctx.fillRect(560, 92 + 10 * 34 - 4, 10, 22); }
+    for (let i = 0; i < 9; i++) { const v = 0.3 + 0.6 * Math.abs(Math.sin(i * 1.3 + t * 0.8)); ctx.fillStyle = i === 6 ? '#ff6a2b' : '#2d4a6e'; ctx.fillRect(760 + i * 26, h - 70 - v * 160, 16, v * 160); }
+  } else {
+    const gr = ctx.createLinearGradient(0, 0, w, h);
+    const k = (Math.sin(t * 0.5) + 1) / 2;
+    gr.addColorStop(0, '#2a0a1e'); gr.addColorStop(0.5 + 0.3 * (k - 0.5), '#6b1d4a'); gr.addColorStop(1, '#ff6a2b');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 40; i++) { ctx.fillStyle = 'rgba(255,255,255,' + (0.05 + 0.05 * Math.sin(i + t)) + ')'; ctx.beginPath(); ctx.arc((i * 97 + t * 40) % w, (i * 53) % h, 2 + (i % 5), 0, 7); ctx.fill(); }
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.arc(w / 2, h / 2 - 20, 86, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(w / 2 - 26, h / 2 - 66); ctx.lineTo(w / 2 - 26, h / 2 + 26); ctx.lineTo(w / 2 + 50, h / 2 - 20); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(80, h - 70, w - 160, 8);
+    ctx.fillStyle = '#ff5e9a'; ctx.fillRect(80, h - 70, (w - 160) * ((t * 0.08) % 1), 8);
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '500 28px Geist, sans-serif'; ctx.fillText('Launch film · draft 3', 80, h - 100);
+  }
+  tex.needsUpdate = true;
+}
+
+function pose(E, fw, t) {
+  ORDER.forEach(L => {
+    const y = L.yA + (L.yE - L.yA) * E;
+    L.g.position.y = y;
+    const f = fw[L.name] || (L === base ? (fw.pcb || 0) * 0.6 : 0);
+    L.focus = f;
+    const anyFocus = Math.max(fw.screen || 0, fw.chip || 0, fw.pcb || 0, fw.halo || 0);
+    const op = 1 - E * anyFocus * (1 - f) * 0.82;
+    L.meshes.forEach(m => { m.material.opacity = op; m.material.transparent = op < 0.995; m.material.depthWrite = op > 0.6; });
+    L.edges.forEach(e => { e.material.opacity = f * E; });
+  });
+  chip.die.emissiveIntensity = 0.4 + (fw.chip || 0) * 2.2 * (0.75 + 0.25 * Math.sin(t * 3));
+  pcb.gold.emissiveIntensity = (fw.pcb || 0) * 1.2;
+  halo.g.rotation.y = t * (0.25 + (fw.halo || 0) * 0.6);
+  const s = 1 + (fw.halo || 0) * 0.15;
+  halo.g.scale.setScalar(s);
+  halo.nodes.forEach((n, k) => { const a = k / 6 * Math.PI * 2; n.position.set(Math.cos(a) * 2.4, Math.sin(t * 2 + k) * 0.12, Math.sin(a) * 2.4); n.rotation.set(t + k, t * 0.7, 0); });
+}
+
+function start() {
+  const canvas = doc.getElementById('gl');
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'}); }
+  catch (e) { doc.body.classList.add('no-gl'); return; }
+  window.__glok = true;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.4); key.position.set(4, 9, 5);
+  const rim = new THREE.DirectionalLight(0x9fc4ff, 0.8); rim.position.set(-6, 3, -6);
+  scene.add(key, rim, device);
+  /* soft floor glow */
+  const fc = doc.createElement('canvas'); fc.width = fc.height = 256;
+  const fx = fc.getContext('2d'), rg = fx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  rg.addColorStop(0, 'rgba(255,106,43,.55)'); rg.addColorStop(1, 'rgba(255,106,43,0)');
+  fx.fillStyle = rg; fx.fillRect(0, 0, 256, 256);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshBasicMaterial({map: new THREE.CanvasTexture(fc), transparent: true, depthWrite: false, opacity: 0.6}));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -3.2; device.add(floor);
+
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.75, 0.5, 0.7);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  function applyTheme() {
+    const T = THEMES[root.dataset.theme === 'light' ? 'light' : 'dark'];
+    scene.background = new THREE.Color(T.bg);
+    bloom.strength = T.bloom;
+    renderer.toneMappingExposure = T.exp;
+  }
+  applyTheme(); addEventListener('themechange', applyTheme);
+
+  let W = 1, H = 1, narrow = false;
+  function resize() {
+    W = innerWidth; H = innerHeight; narrow = W <= 900;
+    const pr = Math.min(devicePixelRatio || 1, narrow ? 1.5 : 1.75);
+    renderer.setPixelRatio(pr); renderer.setSize(W, H, false);
+    composer.setPixelRatio(pr); composer.setSize(W, H);
+    camera.aspect = W / H; camera.fov = narrow ? 50 : 35; camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+
+  const st = {intro: reduce ? 1 : 0};
+  if (window.gsap && !reduce) window.gsap.to(st, {intro: 1, duration: 2.4, delay: 0.2, ease: 'expo.out'}); else st.intro = 1;
+  const tm = {x: 0, y: 0}, m = {x: 0, y: 0};
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tm.x = e.clientX / W * 2 - 1; tm.y = e.clientY / H * 2 - 1; } }, {passive: true});
+  let gs = window.storyG ? window.storyG(scrollY) : 0, last = performance.now(), visible = true, mode = 0;
+  doc.addEventListener('visibilitychange', () => { visible = !doc.hidden; if (visible) { last = performance.now(); requestAnimationFrame(loop); } });
+  const look = new THREE.Vector3();
+  const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  function loop(now) {
+    if (!visible) return;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const t = reduce ? 0 : now / 1000;
+    gs += ((window.storyG ? window.storyG(scrollY) : 0) - gs) * Math.min(1, dt * (reduce ? 20 : 3.4));
+    m.x += (tm.x - m.x) * Math.min(1, dt * 3); m.y += (tm.y - m.y) * Math.min(1, dt * 3);
+    const E = sm(gs / 0.75) * (1 - sm((gs - 5.25) / 0.75));
+    const i0 = Math.max(0, Math.min(6, Math.floor(gs))), f = sm((gs - i0 - 0.25) / 0.5);
+    const fw = {};
+    const a = FOCUS[i0], b = FOCUS[Math.min(6, i0 + 1)];
+    if (a) fw[a] = (fw[a] || 0) + (1 - f);
+    if (b) fw[b] = (fw[b] || 0) + f;
+    pose(E, fw, t);
+    const target = i0 === 5 || (i0 === 4 && f > 0.5) ? 1 : 0;
+    mode += (target - mode) * Math.min(1, dt * 4);
+    if (screen.g.visible) drawScreen(t, mode);
+
+    let fy = 0, tot = 0;
+    ORDER.forEach(L => { fy += L.g.position.y * L.focus; tot += L.focus; });
+    fy = tot > 0.01 ? fy / Math.max(1, tot) : 0.3;
+    const side = window.storySide ? window.storySide(i0) * (1 - f) + window.storySide(Math.min(6, i0 + 1)) * f : 0;
+    const intro = st.intro;
+    device.rotation.y = -0.6 + (reduce ? 0 : t * 0.08) + m.x * 0.25 + (1 - intro) * 1.4;
+    const dist = (12.5 - E * 2.5 + (1 - intro) * 6) * (narrow ? 1.25 : 1);
+    if (narrow) {
+      look.set(0, fy - 2.4, 0);
+      camera.position.set(0, fy + 5.5, dist);
+    } else {
+      look.set(-side * 3.0, fy, 0);
+      camera.position.set(-side * 3.0 + m.x * 0.6, fy + 5.2 - E * 1.6 - m.y * 0.6, dist);
+    }
+    camera.lookAt(look);
+    composer.render();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+if (doc) start();
+
+</script>
+<script>setTimeout(function(){if(!window.__glok)document.body.classList.add('no-gl')},9000)</script>
+</body>
+</html>

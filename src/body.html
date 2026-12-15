@@ -1,0 +1,283 @@
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Rising Edge Labs, back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h7l3-12h10"/></svg><span data-brand>Rising Edge Labs</span></a>
+  <nav class="nav" id="nav" aria-label="Main">
+   <a href="#services">Services</a>
+   <a href="#how">How it works</a>
+   <a href="#work" hidden>Work</a>
+   <a href="#plans">Pricing</a>
+   <a href="#faq">FAQ</a>
+  </nav>
+  <div class="tools">
+   <button class="iconbtn" id="pal" type="button" aria-label="Change layout and colours" aria-haspopup="dialog" aria-expanded="false" aria-controls="palpop"><i class="sw"></i></button>
+   <button class="iconbtn" id="theme" type="button" aria-label="Switch between light and dark"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+   <a class="btn primary small book" href="#contact">Book a call</a>
+   <button class="iconbtn menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+ </div>
+ <div class="progress" id="progress"></div>
+</header>
+<div class="palpop" id="palpop" role="dialog" aria-label="Layout and colours">
+ <div class="pt"><span>Layout</span><b id="layname">Split</b></div>
+ <div class="lays" role="radiogroup" aria-label="Layout">
+  <button type="button" role="radio" aria-checked="false" data-l="split"><svg viewBox="0 0 42 28" aria-hidden="true"><rect x=".5" y=".5" width="41" height="27" rx="4" fill="none" stroke="currentColor" opacity=".5"/><path d="M6 9h12M6 13h9M6 17h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="14" r="6" fill="currentColor"/></svg>Split</button>
+  <button type="button" role="radio" aria-checked="false" data-l="centred"><svg viewBox="0 0 42 28" aria-hidden="true"><rect x=".5" y=".5" width="41" height="27" rx="4" fill="none" stroke="currentColor" opacity=".5"/><circle cx="21" cy="10" r="5.5" fill="currentColor"/><path d="M14 20h14M17 23.5h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Centred</button>
+  <button type="button" role="radio" aria-checked="false" data-l="stage"><svg viewBox="0 0 42 28" aria-hidden="true"><rect x=".5" y=".5" width="41" height="27" rx="4" fill="none" stroke="currentColor" opacity=".5"/><circle cx="23" cy="12" r="9" fill="currentColor" opacity=".9"/><rect x="4" y="17" width="13" height="7" rx="2" fill="var(--panel)" stroke="currentColor"/></svg>Stage</button>
+  <button type="button" role="radio" aria-checked="false" data-l="editorial"><svg viewBox="0 0 42 28" aria-hidden="true"><rect x=".5" y=".5" width="41" height="27" rx="4" fill="none" stroke="currentColor" opacity=".5"/><text x="5" y="15" font-size="11" font-family="Geist,sans-serif" font-weight="300" fill="none" stroke="currentColor" stroke-width=".7">01</text><path d="M6 20h11M6 23h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="31" cy="14" r="5" fill="currentColor"/></svg>Editorial</button>
+ </div>
+ <div class="pt"><span>Colours</span><b id="palname">Midnight</b></div>
+ <div class="sws" role="radiogroup" aria-label="Colours">
+%%SWATCHES%%
+ </div>
+</div>
+
+<nav class="rail" id="rail" aria-label="Services">
+ <a href="#top" data-i="0"><span>Intro</span><i></i></a>
+ <a href="#software" data-i="1"><span>Software</span><i></i></a>
+ <a href="#firmware" data-i="2"><span>Firmware</span><i></i></a>
+ <a href="#hardware" data-i="3"><span>Hardware</span><i></i></a>
+ <a href="#ai-setups" data-i="4"><span>AI setups</span><i></i></a>
+ <a href="#ai-video" data-i="5"><span>AI videos</span><i></i></a>
+</nav>
+<div class="pill" id="pill" aria-hidden="true"><b id="pillN">00</b><span id="pillT">Intro</span></div>
+
+<main id="main">
+
+<section class="hero" id="top" data-scene="0" data-side="1" data-fade="1" data-chapter="0">
+ <div class="wrap">
+  <div class="copy">
+   <span class="label rv">Software · Firmware · Hardware · AI</span>
+   <h1><span class="l"><span>Pre-AI principles.</span></span><span class="l"><span>Post-AI speed.</span></span></h1>
+   <p class="sub rv" style="--d:3">We're a small engineering lab. You bring the idea, the prototype that's half done, or the bug nobody can pin down. We build it the careful way, and use AI so you're not waiting months for it.</p>
+   <div class="cta rv" style="--d:4">
+    <a class="btn primary" href="#contact">Book a consultation <span class="arr">→</span></a>
+    <a class="btn" href="#services">What we do</a>
+   </div>
+   <div class="meta rv" style="--d:5"><span><i></i>Taking new projects</span><span>India · <span id="clock">--:--</span> IST</span></div>
+  </div>
+ </div>
+ <div class="cue" aria-hidden="true"></div>
+</section>
+
+<section class="manifesto" id="manifesto" data-scene="0" data-side="0" data-fade="0.35" aria-label="How we think about AI">
+ <div class="mstick"><div class="wrap">
+  <p class="mtext" id="mtext">We still write the spec. We still draw the schematic and test on the bench. Someone reads every line before it ships. <em>AI gets it to you sooner.</em></p>
+ </div></div>
+</section>
+
+<section class="sec" id="services" data-scene="0" data-side="1" data-fade="0.12">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="label rv"><b>01</b> Services</span>
+   <h2 class="rv">Five areas of work.</h2>
+  </div>
+  <div class="slist" id="slist">
+   <a class="srow rv" href="#software" data-svc="1" style="--d:0"><span class="sn">01</span><span class="st">Software</span><span class="sd">Web apps, APIs, internal tools</span><span class="sa">→</span></a>
+   <a class="srow rv" href="#firmware" data-svc="2" style="--d:1"><span class="sn">02</span><span class="st">Firmware</span><span class="sd">Embedded C, RTOS, drivers</span><span class="sa">→</span></a>
+   <a class="srow rv" href="#hardware" data-svc="3" style="--d:2"><span class="sn">03</span><span class="st">Hardware design</span><span class="sd">Schematics, PCBs, prototypes</span><span class="sa">→</span></a>
+   <a class="srow rv" href="#ai-setups" data-svc="4" style="--d:3"><span class="sn">04</span><span class="st">AI setups</span><span class="sd">Set up once, or looked after</span><span class="sa">→</span></a>
+   <a class="srow rv" href="#ai-video" data-svc="5" style="--d:4"><span class="sn">05</span><span class="st">AI videos</span><span class="sd">Explainers and launch films</span><span class="sa">→</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="chapter" id="software" data-scene="1" data-side="1" data-fade="1" data-chapter="1">
+ <div class="wrap"><div class="copy">
+  <span class="bignum" aria-hidden="true">01</span>
+  <span class="num rv">01 Software</span>
+  <h2 class="rv">Software that keeps working after launch.</h2>
+  <p class="lead rv">Web apps, APIs, internal tools, and the code that ties your systems together. We plan it on paper first, then ship it in small pieces you can try as we go.</p>
+  <ul class="rv"><li>We agree the design before anyone writes code</li><li>A person reviews and tests every change</li><li>The code, docs and deploys live in your accounts</li></ul>
+ </div></div>
+</section>
+
+<section class="chapter" id="firmware" data-scene="2" data-side="-1" data-fade="1" data-chapter="2">
+ <div class="wrap"><div class="copy">
+  <span class="bignum" aria-hidden="true">02</span>
+  <span class="num rv">02 Firmware</span>
+  <h2 class="rv">Firmware you don't have to babysit.</h2>
+  <p class="lead rv">The code on the chip itself: drivers, real-time tasks, power budgets, and updates that won't brick a device sitting in a field somewhere.</p>
+  <ul class="rv"><li>From first bring-up to production</li><li>Safe over-the-air updates and low-power modes</li><li>Tested on real boards, not only in a simulator</li></ul>
+ </div></div>
+</section>
+
+<section class="chapter" id="hardware" data-scene="3" data-side="1" data-fade="1" data-chapter="3">
+ <div class="wrap"><div class="copy">
+  <span class="bignum" aria-hidden="true">03</span>
+  <span class="num rv">03 Hardware design</span>
+  <h2 class="rv">Boards built to work on the first batch.</h2>
+  <p class="lead rv">Schematics and PCB layout, with cost, stock and manufacturing in mind from day one. The first run shouldn't be the expensive lesson.</p>
+  <ul class="rv"><li>Parts picked for price, stock and lifespan</li><li>Files a factory can build without guessing</li><li>First boards powered up and debugged on our bench</li></ul>
+ </div></div>
+</section>
+
+<section class="chapter" id="ai-setups" data-scene="4" data-side="-1" data-fade="1" data-chapter="4">
+ <div class="wrap"><div class="copy">
+  <span class="bignum" aria-hidden="true">04</span>
+  <span class="num rv">04 AI setups</span>
+  <h2 class="rv">AI that fits how your team already works.</h2>
+  <p class="lead rv">We look at how your team actually spends its day, pick a model for each step, and wire it in so it saves hours without a scary token bill.</p>
+  <ul class="rv"><li>A one-time setup, handed over with docs</li><li>Or ongoing care: tuning, new models, spend tracking</li><li>Small models where they're enough, big ones where they count</li></ul>
+ </div></div>
+</section>
+
+<section class="chapter" id="ai-video" data-scene="5" data-side="1" data-fade="1" data-chapter="5">
+ <div class="wrap"><div class="copy">
+  <span class="bignum" aria-hidden="true">05</span>
+  <span class="num rv">05 AI videos</span>
+  <h2 class="rv">AI-made videos, with a person in charge.</h2>
+  <p class="lead rv">Explainers, launch films and short clips. AI does the heavy lifting on visuals and voice. A person writes the script, directs it and makes the final cut.</p>
+  <ul class="rv"><li>The script and storyboard come first</li><li>More versions to choose from, sooner</li><li>Edited by hand for pacing, sound and brand</li></ul>
+ </div></div>
+</section>
+
+<section class="sec" id="principle" data-scene="0" data-side="0" data-fade="0.1">
+ <div class="wrap">
+  <div class="sec-h center">
+   <span class="label rv"><b>02</b> The name</span>
+   <h2 class="rv">Settle first. Then switch fast.</h2>
+   <p class="rv">In a digital circuit, a signal has to be steady before the clock's rising edge arrives. Then everything switches at once, cleanly. That's how we work: get the thinking right, then move quickly.</p>
+  </div>
+  <div class="edge rv">
+   <div>
+    <span class="label">Before the edge</span>
+    <h3>Pre-AI principles</h3>
+    <svg class="wave" viewBox="0 0 400 46" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 38h400" opacity=".9"/></svg>
+    <ul><li><b>Specs before code.</b> <span>We agree what "done" means first.</span></li><li><b>Tests, reviews, docs.</b> <span>The dull parts that make things last.</span></li><li><b>Simple beats clever.</b> <span>Fewer moving parts, fewer surprises.</span></li><li><b>Risks up front.</b> <span>If something's shaky, you hear it early.</span></li></ul>
+   </div>
+   <div>
+    <span class="label">After the edge</span>
+    <h3>Post-AI speed</h3>
+    <svg class="wave" viewBox="0 0 400 46" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 38h40l6-30h354"/></svg>
+    <ul><li><b>AI-assisted drafts.</b> <span>Code, tests and docs start further along.</span></li><li><b>Prototypes in days.</b> <span>So you choose with something real.</span></li><li><b>The right model per job.</b> <span>Not the biggest one for everything.</span></li><li><b>A demo every week.</b> <span>Less waiting, more steering.</span></li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="how" data-scene="0" data-side="-1" data-fade="0.05">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="label rv"><b>03</b> How it works</span>
+   <h2 class="rv">It starts with a conversation.</h2>
+   <p class="rv">Many problems start before the first line of code or the first board. A consultation is where we catch that, before you've spent money on a build.</p>
+  </div>
+  <ol class="steps">
+   <li class="rv" style="--d:0"><span class="n">01</span><h3>Tell us the problem</h3><p>A few lines in the form below is plenty. We're happy to sign an NDA first.</p></li>
+   <li class="rv" style="--d:1"><span class="n">02</span><h3>We talk it through</h3><p>You speak with the engineer who'd do the work, and we ask a lot of questions.</p></li>
+   <li class="rv" style="--d:2"><span class="n">03</span><h3>You get a plan in writing</h3><p>What we'd do, the risks, a rough timeline and a price range.</p></li>
+   <li class="rv" style="--d:3"><span class="n">04</span><h3>You decide</h3><p>Build it with us, with someone else, or not at all. The plan is yours.</p></li>
+  </ol>
+  <div class="asks rv">
+   <p>People usually show up with something like:</p>
+   <ul><li>Can this actually be built?</li><li>Is our architecture right?</li><li>It works on the bench, not in the field</li><li>Which chip or stack should we pick?</li><li>Where would AI really help us?</li><li>Our project's stuck. Now what?</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="work" hidden>
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="label rv"><b>04</b> Work</span>
+   <h2 class="rv">Selected projects.</h2>
+   <p class="rv">These six are samples to show the layout <span class="ph">Placeholder</span></p>
+  </div>
+  <div class="wgrid" id="workgrid"></div>
+ </div>
+</section>
+
+<section class="sec" id="plans" data-scene="0" data-side="-1" data-fade="0.05">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="label rv"><b>05</b> Pricing</span>
+   <h2 class="rv">Ways to work with us.</h2>
+   <p class="rv">Not sure which one you need? Book a consultation. That's what it's for.</p>
+  </div>
+  <div class="plans">
+   <div class="plan first rv" style="--d:0"><span class="tag">Start here</span><h3>Consultation</h3><p class="d">One focused session on your product or problem.</p><div class="price"><span>Per session</span><span class="ph">Price TBD</span></div><ul><li>A call with the engineer who'd do the work</li><li>A written plan with options and risks</li><li>No obligation to build with us</li></ul><a class="btn primary" href="#contact">Book a consultation</a></div>
+   <div class="plan rv" style="--d:1"><span class="tag"></span><h3>Design review</h3><p class="d">A close look at code, firmware or a board you already have.</p><div class="price"><span>Fixed fee</span><span class="ph">Price TBD</span></div><ul><li>Issues ranked by risk, with fixes</li><li>A walkthrough call with your team</li><li>Help with the fixes if you want it</li></ul><a class="btn" href="#contact">Ask for a review</a></div>
+   <div class="plan rv" style="--d:2"><span class="tag"></span><h3>Project build</h3><p class="d">Software, firmware or a board, built to a written scope.</p><div class="price"><span>Fixed quote</span><span class="ph">Price TBD</span></div><ul><li>Milestones and risks in writing</li><li>A demo every week</li><li>Everything handed over, with a fix period</li></ul><a class="btn" href="#contact">Discuss a project</a></div>
+   <div class="plan rv" style="--d:3"><span class="tag"></span><h3>AI setup and care</h3><p class="d">AI in your team's real work, set up once or looked after.</p><div class="price"><span>Fixed or monthly</span><span class="ph">Price TBD</span></div><ul><li>Workflow review and model choice</li><li>Agents and automations, built and tested</li><li>Monthly tuning and token tracking</li></ul><a class="btn" href="#contact">Talk about AI</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="about" data-scene="0" data-side="1" data-fade="0.06">
+ <div class="wrap about">
+  <div class="photo rv">Your photo here<br><span class="ph">Placeholder</span></div>
+  <div>
+   <span class="label rv"><b>06</b> About</span>
+   <h2 class="rv" style="margin-top:22px">Who you'll work with.</h2>
+   <p class="rv"><strong data-brand>Rising Edge Labs</strong> was started by Kushal, who works across everything from circuit boards to the cloud and spends a lot of time with AI models and workflows. <span class="ph">Draft bio</span></p>
+   <ul class="facts rv"><li><b>Based in India</b><span>Clients anywhere</span></li><li><b>Silicon to software</b><span>And video, too</span></li><li><b>AI-assisted</b><span>Reviewed by people</span></li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="faq" data-scene="0" data-side="0" data-fade="0.05">
+ <div class="wrap">
+  <div class="sec-h center">
+   <span class="label rv"><b>07</b> FAQ</span>
+   <h2 class="rv">Before you book.</h2>
+   <p class="rv"><span class="ph">Draft answers</span></p>
+  </div>
+  <div class="faq rv">
+   <details><summary>What happens on the consultation call?<i></i></summary><p>You walk us through the problem and what's already there. We ask questions, sketch a few options and point out the risks. Afterwards you get a short written plan.</p></details>
+   <details><summary>Do I have to hire you for the build afterwards?<i></i></summary><p>No. The plan is yours. Use it with us, with another team, or in-house.</p></details>
+   <details><summary>Can you work with our existing team?<i></i></summary><p>Yes. We can review their work, pair with your engineers, or take one part of the stack while your team owns the rest.</p></details>
+   <details><summary>How do you use AI, and does it see our code?<i></i></summary><p>AI helps us draft code, tests and docs faster, and a person reviews everything before it ships. We only use AI tools you've approved for your code and data.</p></details>
+   <details><summary>Who owns the work?<i></i></summary><p>You do. Code, design files and docs sit in your accounts from day one.</p></details>
+   <details><summary>Where are you based?<i></i></summary><p>India. We work with clients anywhere and agree overlap hours for your time zone at the start.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="contact" id="contact" data-scene="6" data-side="0" data-fade="0.55">
+ <div class="wrap cgrid">
+  <div>
+   <span class="label rv"><b>08</b> Book a consultation</span>
+   <h2 class="rv">Tell us what you're building and where you're stuck.</h2>
+   <p class="lead rv">We'll reply with a time to talk and a straight answer, even if that answer is someone else.</p>
+   <div class="direct rv">
+    <div><span>Email</span><span>hello@yourdomain.com <span class="ph">Placeholder</span></span></div>
+    <div><span>WhatsApp</span><span><span class="ph">Placeholder</span></span></div>
+    <div><span>Calendar</span><span><span class="ph">Placeholder</span></span></div>
+   </div>
+  </div>
+  <form id="book" class="rv" novalidate>
+   <div class="row">
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+   </div>
+   <fieldset><legend>What do you need?</legend><div class="chips">
+    <label><input type="checkbox" name="need" value="Consultation"><span>Consultation</span></label>
+    <label><input type="checkbox" name="need" value="Design review"><span>Design review</span></label>
+    <label><input type="checkbox" name="need" value="Software"><span>Software</span></label>
+    <label><input type="checkbox" name="need" value="Firmware"><span>Firmware</span></label>
+    <label><input type="checkbox" name="need" value="Hardware"><span>Hardware</span></label>
+    <label><input type="checkbox" name="need" value="AI setup"><span>AI setup</span></label>
+    <label><input type="checkbox" name="need" value="AI video"><span>AI video</span></label>
+   </div></fieldset>
+   <label>When?<select name="when"><option>As soon as possible</option><option>In the next month</option><option>In 1 to 3 months</option><option>Just exploring</option></select></label>
+   <label>Tell us about it<textarea name="msg" placeholder="What are you building, and where are you stuck?"></textarea></label>
+   <button class="btn primary" type="submit">Send <span class="arr">→</span></button>
+   <p class="note">Preview only. This form isn't connected yet, so nothing gets sent.</p>
+   <div class="done" id="done" role="status"><span id="doneT"></span><button class="btn small" type="button" id="copy">Copy my request</button></div>
+  </form>
+ </div>
+</section>
+
+</main>
+
+<footer data-scene="7" data-side="0" data-fade="0.9" data-y="-0.3">
+ <div class="wordmark" aria-hidden="true"><span data-brand>Rising Edge Labs</span></div>
+ <div class="wrap">
+  <span>© <span id="yr">2026</span> <span data-brand>Rising Edge Labs</span> · Pre-AI principles, post-AI speed</span>
+  <div><a href="#" aria-disabled="true">LinkedIn <span class="ph">Placeholder</span></a><a href="#" aria-disabled="true">GitHub <span class="ph">Placeholder</span></a><a href="#top">Back to top ↑</a></div>
+ </div>
+</footer>

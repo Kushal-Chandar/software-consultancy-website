@@ -1,0 +1,6 @@
+<script>
+(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('ks-theme')}catch(e){}
+d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+var p=null;try{p=localStorage.getItem('rel-pal')}catch(e){}d.dataset.pal=/^(midnight|cobalt|carbon|evergreen|slate|indigo|bordeaux|mono)$/.test(p||'')?p:'midnight';
+var l=null;try{l=localStorage.getItem('rel-layout')}catch(e){}d.dataset.layout=/^(split|centred|stage|editorial)$/.test(l||'')?l:'split';d.dataset.look='signal';d.classList.add('js')})();
+</script>
