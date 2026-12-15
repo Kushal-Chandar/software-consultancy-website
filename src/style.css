@@ -97,9 +97,9 @@ section{position:relative}
 .sec{padding:clamp(110px,16vh,180px) 0}
 .sec-h{display:grid;gap:22px;max-width:44rem;margin-bottom:56px}
 /* soft reading pad: keeps text legible where the 3D glows behind it */
-#principle .sec-h,#services .sec-h,.hero .copy,.chapter .copy,.cgrid>div:first-child{position:relative;isolation:isolate;text-shadow:0 1px 16px color-mix(in srgb,var(--bg) 92%,transparent)}
-#principle .sec-h:before,#services .sec-h:before,.hero .copy:before,.chapter .copy:before,.cgrid>div:first-child:before{content:"";position:absolute;inset:-70px -110px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 58%,transparent) 50%,transparent);border-radius:40px}
-html[data-theme=light] #principle .sec-h:before,html[data-theme=light] #services .sec-h:before,html[data-theme=light] .hero .copy:before,html[data-theme=light] .chapter .copy:before,html[data-theme=light] .cgrid>div:first-child:before{background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 70%,transparent) 55%,transparent)}
+.sec-h,#about .about>div:last-child,.hero .copy,.chapter .copy,.cgrid>div:first-child{position:relative;isolation:isolate;text-shadow:0 1px 16px color-mix(in srgb,var(--bg) 92%,transparent)}
+.sec-h:before,#about .about>div:last-child:before,.hero .copy:before,.chapter .copy:before,.cgrid>div:first-child:before{content:"";position:absolute;inset:-70px -110px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 58%,transparent) 50%,transparent);border-radius:40px}
+html[data-theme=light] .sec-h:before,html[data-theme=light] #about .about>div:last-child:before,html[data-theme=light] .hero .copy:before,html[data-theme=light] .chapter .copy:before,html[data-theme=light] .cgrid>div:first-child:before{background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 70%,transparent) 55%,transparent)}
 .sec-h h2{font-size:clamp(38px,5.4vw,72px)}
 .sec-h p{color:var(--soft);font-size:clamp(17px,1.4vw,19px);max-width:36rem}
 .sec-h.center{margin-left:auto;margin-right:auto;text-align:center;justify-items:center}
@@ -365,7 +365,7 @@ html[data-layout=centred] .backdrop:after,html[data-layout=stage] .backdrop:afte
    and then back in as you scroll. Reading pads stay inside the screen width. */
 main,.ftr,footer{overflow-x:clip}
 @media (max-width:900px){
- #principle .sec-h:before,#services .sec-h:before,.hero .copy:before,.chapter .copy:before,.cgrid>div:first-child:before{inset:-40px -12px}
+ .sec-h:before,#about .about>div:last-child:before,.hero .copy:before,.chapter .copy:before,.cgrid>div:first-child:before{inset:-40px -12px}
 }
 
 /* Ember: a faint dark-purple haze over the particles, darker in the corners */
@@ -395,3 +395,9 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
 
 /* phone booking button: a soft halo so content fades out behind it instead of being cut */
 @media (max-width:720px){.mcta{box-shadow:0 0 22px 20px color-mix(in srgb,var(--bg) 86%,transparent),0 0 60px 44px color-mix(in srgb,var(--bg) 55%,transparent)}}
+
+/* steps and FAQ rows sit on a feathered plate so the 3D never cuts through the words */
+.steps,.faq{position:relative;isolation:isolate}
+.steps:before,.faq:before{content:"";position:absolute;inset:-50px -70px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 50%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent),linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent),linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
+.mtext{position:relative;isolation:isolate;text-shadow:0 0 22px var(--bg),0 1px 3px color-mix(in srgb,var(--bg) 80%,transparent)}
+.mtext:before{content:"";position:absolute;inset:-60px -90px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg) 62%,transparent) 55%,transparent)}

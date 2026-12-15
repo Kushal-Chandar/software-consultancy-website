@@ -58,7 +58,7 @@ def price(k):
     return '<span>%s</span>' % esc(v) if v else '<span class="ask">Price on request</span>'
 
 layout = S.get('layout') if S.get('layout') in ('split', 'centred', 'stage', 'editorial') else 'split'
-picker = not launch   # visitors never see the layout switcher once the site is live
+picker = False   # Split is final: no layout switcher for visitors (layout comes from site.json)
 
 # ---- pull the page's own words, so structured data and llms.txt never drift from the page ----
 body_src = read('body.html')

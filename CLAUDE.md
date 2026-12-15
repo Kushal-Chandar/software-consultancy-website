@@ -224,3 +224,8 @@ All contact details, prices, photo, links, the site URL and the launch switch ar
 - Phone: header bar is now a gradient pseudo-element (solid behind the logo, fading over about 30 px, no border line); the sticky "Book a consultation" pill has a soft shadow halo so content fades under it. Do not put a negative z-index child inside `.mcta`: it paints above the button's own background.
 - Launch (`src/site.json` `launch: true`): build now also writes `index, follow, max-image-preview:large, max-snippet:-1`, replaces the "Preview website for" wording in the `claude:search` meta, writes the AI-friendly `robots.txt`, `sitemap.xml`, and canonical and og:url from `url`. Checked in a throwaway copy with fake values: all 31 checks in `npm test` passed.
 - Cross-browser: Firefox (Playwright, software 3D) runs the page at desktop and phone sizes with no console errors. WebKit could not run here (needs `sudo playwright install-deps`), so iOS Safari is untested.
+
+## Split is final (Dec 16)
+
+- Visitors get the Split layout only: `picker` is always false in `src/build.py`, so the layout button is hidden and stored `rel-layout` values are ignored. The other three layouts still exist in code (`applyLayout()`), reachable by setting `"layout"` in `src/site.json`.
+- Desktop readability: calm sections have `data-fade` 0.1 to 0.14 again (the evening values of 0.25 to 0.35 let the waveform cut through headings). All `.sec-h` headings, the About text and the manifesto have a soft radial pad; steps and FAQ sit on a feathered plate (`.steps:before`, `.faq:before`). The manifesto now puts the shape on the right (`data-side="1"`, fade 0.12).
