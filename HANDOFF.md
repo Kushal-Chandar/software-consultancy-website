@@ -83,3 +83,4 @@ Two commits on top of `handover-palettes`, not pushed yet (this session can't pu
 2. **3D strength**: the readability pass had dropped the field to about 0.05 in most text sections on desktop, with bloom 0.4 and a 0.85 scale, so the particles mostly vanished after the chapters. Restored the v10 desktop values and bloom. Phones keep the calm text sections: outside chapters the field is capped at 0.2 before the phone factor.
 
 Checked: jsdom test (15 palettes switch, 4 layouts, no errors), shaders parse. The live site was viewed in a browser with no WebGL, so only the no-3D look was seen by eye; the 3D itself was not seen.
+3. **Phone zoom** (Kushal: the mobile site zooms in and out): the canvas is now 100lvh and sized to its own box, so the address bar no longer resizes the 3D while scrolling; reading pads no longer stick out sideways on phones (they made the page wider than the screen); double-tap zoom off, pinch zoom kept.
