@@ -25,8 +25,23 @@ P={
  'mono':('Monochrome','Black, white and grey','#111111','#f2f2f2',
   ['#070707','#0f0f0f','#f2f2f2','#9a9a9a','#121212','#bdbdbd','#ffffff','#ffffff','#0a0a0a','#f5f5f5','#e5e5e5','#cfcfcf','#b8b8b8','#ffffff','#d9d9d9'],
   ['#f7f7f6','#ececeb','#0a0a0a','#5f5f5f','#ffffff','#404040','#0a0a0a','#0a0a0a','#ffffff','#111111','#262626','#404040','#525252','#0a0a0a','#737373']),
+ 'aurora':('Aurora','Mint and violet','#5eead4','#a78bfa',
+  ['#03080a', '#08100f', '#ecf6f4', '#8fa3a0', '#0a1413', '#5eead4', '#a78bfa', '#c4b5fd', '#0b0618', '#e6fbf7', '#67e8f9', '#5eead4', '#bef264', '#a78bfa', '#f0abfc'],
+  ['#f2f5f3', '#e7ece9', '#0a1514', '#52615e', '#fbfdfc', '#0f766e', '#6d28d9', '#5b21b6', '#ffffff', '#0d1a18', '#0e7490', '#0f766e', '#4d7c0f', '#6d28d9', '#a21caf']),
+ 'graphite':('Graphite','Warm white and lime','#e8e4d8','#c8f542',
+  ['#0a0a0a', '#111111', '#f1efe8', '#9a978f', '#141414', '#e8e4d8', '#c8f542', '#d9fb6e', '#0d1200', '#f4f1e8', '#e8e4d8', '#f5e7a1', '#c8f542', '#d6d3ff', '#ffc9b8'],
+  ['#f0eee8', '#e6e3db', '#0d0d0c', '#5d5b55', '#faf9f6', '#1c1c1a', '#4d7c0f', '#3f6212', '#ffffff', '#121211', '#262624', '#8a6d00', '#4d7c0f', '#4338ca', '#b4381f']),
+ 'ultraviolet':('Ultraviolet','Indigo and magenta','#8b7cff','#ff4fd8',
+  ['#06040d', '#0d0918', '#f1eefb', '#a29cb8', '#110c1f', '#8b7cff', '#ff4fd8', '#ff8ae6', '#1a0214', '#ece8ff', '#8b7cff', '#c084fc', '#67e8f9', '#ff4fd8', '#fb7185'],
+  ['#f5f3fa', '#ebe7f4', '#110d1c', '#5e5873', '#fdfcff', '#4f3fd6', '#be1f8f', '#9d1774', '#ffffff', '#150f27', '#4f3fd6', '#7e22ce', '#0e7490', '#be1f8f', '#be123c']),
+ 'glacier':('Glacier','Ice and electric blue','#d4ecff','#38bdf8',
+  ['#02060b', '#07101a', '#eaf4fb', '#8ea2b3', '#0a1622', '#d4ecff', '#38bdf8', '#7dd3fc', '#01121c', '#eef7ff', '#7dd3fc', '#a5f3fc', '#99f6e4', '#c7d2fe', '#e0f2fe'],
+  ['#f1f5f8', '#e5ecf1', '#0a1622', '#50606e', '#fbfdfe', '#0f2a44', '#0369a1', '#075985', '#ffffff', '#0b1a2a', '#0369a1', '#0e7490', '#0f766e', '#4338ca', '#334155']),
+ 'ember':('Ember','Cool blue and ember orange','#2f55c4','#ff7a33',
+  ['#05060a', '#0b0d13', '#eef1f6', '#99a0ad', '#0e1118', '#8db4ff', '#ff7a33', '#ff9a5e', '#140a03', '#e6ecf7', '#7fb0ff', '#ffb15e', '#5fe3bd', '#b49bff', '#ff7f9e'],
+  ['#f1efe9', '#e9e6de', '#0e1014', '#5a5e66', '#fbfaf7', '#2f55c4', '#c9440f', '#a8360a', '#ffffff', '#12151c', '#2c63c9', '#b95a0c', '#0d8460', '#6a45d4', '#c3315f']),
 }
-ORDER=['midnight','cobalt','carbon','evergreen','slate','indigo','bordeaux','mono']
+ORDER=['midnight','cobalt','carbon','evergreen','slate','indigo','bordeaux','mono','ember','aurora','graphite','ultraviolet','glacier']
 def css():
   out=['/* ---------- palettes: pick one live from the swatch button in the header ---------- */',
   ':root{color-scheme:light;--card:color-mix(in srgb,var(--solid) 78%,transparent);--line:color-mix(in srgb,var(--ink) 10%,transparent);--line2:color-mix(in srgb,var(--ink) 18%,transparent);',

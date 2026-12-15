@@ -23,7 +23,7 @@
 <script>
 (function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('ks-theme')}catch(e){}
 d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-var p=null;try{p=localStorage.getItem('rel-pal')}catch(e){}d.dataset.pal=/^(midnight|cobalt|carbon|evergreen|slate|indigo|bordeaux|mono)$/.test(p||'')?p:'midnight';
+var p=null;try{p=localStorage.getItem('rel-pal')}catch(e){}d.dataset.pal=/^(midnight|cobalt|carbon|evergreen|slate|indigo|bordeaux|mono|ember|aurora|graphite|ultraviolet|glacier)$/.test(p||'')?p:'midnight';
 var l=null;try{l=localStorage.getItem('rel-layout')}catch(e){}d.dataset.layout=/^(split|centred|stage|editorial)$/.test(l||'')?l:'split';d.dataset.look='signal';d.classList.add('js')})();
 </script>
 
@@ -65,6 +65,16 @@ var l=null;try{l=localStorage.getItem('rel-layout')}catch(e){}d.dataset.layout=/
 :root[data-theme=dark][data-pal=bordeaux]{--bg:#0c0708;--bg2:#150c0e;--ink:#f3ece9;--mute:#a6979a;--solid:#190f12;--cool:#eadbd2;--acc:#d0505f;--accink:#e8848f;--onacc:#ffffff;--pbase:#f6eeea;--c-sw:#eadbd2;--c-fw:#e3a6a3;--c-hw:#d0505f;--c-ai:#c98f74;--c-vid:#f0c9b8}
 :root[data-pal=mono]{--bg:#f7f7f6;--bg2:#ececeb;--ink:#0a0a0a;--mute:#5f5f5f;--solid:#ffffff;--cool:#404040;--acc:#0a0a0a;--accink:#0a0a0a;--onacc:#ffffff;--pbase:#111111;--c-sw:#262626;--c-fw:#404040;--c-hw:#525252;--c-ai:#0a0a0a;--c-vid:#737373}
 :root[data-theme=dark][data-pal=mono]{--bg:#070707;--bg2:#0f0f0f;--ink:#f2f2f2;--mute:#9a9a9a;--solid:#121212;--cool:#bdbdbd;--acc:#ffffff;--accink:#ffffff;--onacc:#0a0a0a;--pbase:#f5f5f5;--c-sw:#e5e5e5;--c-fw:#cfcfcf;--c-hw:#b8b8b8;--c-ai:#ffffff;--c-vid:#d9d9d9}
+:root[data-pal=ember]{--bg:#f1efe9;--bg2:#e9e6de;--ink:#0e1014;--mute:#5a5e66;--solid:#fbfaf7;--cool:#2f55c4;--acc:#c9440f;--accink:#a8360a;--onacc:#ffffff;--pbase:#12151c;--c-sw:#2c63c9;--c-fw:#b95a0c;--c-hw:#0d8460;--c-ai:#6a45d4;--c-vid:#c3315f}
+:root[data-theme=dark][data-pal=ember]{--bg:#05060a;--bg2:#0b0d13;--ink:#eef1f6;--mute:#99a0ad;--solid:#0e1118;--cool:#8db4ff;--acc:#ff7a33;--accink:#ff9a5e;--onacc:#140a03;--pbase:#e6ecf7;--c-sw:#7fb0ff;--c-fw:#ffb15e;--c-hw:#5fe3bd;--c-ai:#b49bff;--c-vid:#ff7f9e}
+:root[data-pal=aurora]{--bg:#f2f5f3;--bg2:#e7ece9;--ink:#0a1514;--mute:#52615e;--solid:#fbfdfc;--cool:#0f766e;--acc:#6d28d9;--accink:#5b21b6;--onacc:#ffffff;--pbase:#0d1a18;--c-sw:#0e7490;--c-fw:#0f766e;--c-hw:#4d7c0f;--c-ai:#6d28d9;--c-vid:#a21caf}
+:root[data-theme=dark][data-pal=aurora]{--bg:#03080a;--bg2:#08100f;--ink:#ecf6f4;--mute:#8fa3a0;--solid:#0a1413;--cool:#5eead4;--acc:#a78bfa;--accink:#c4b5fd;--onacc:#0b0618;--pbase:#e6fbf7;--c-sw:#67e8f9;--c-fw:#5eead4;--c-hw:#bef264;--c-ai:#a78bfa;--c-vid:#f0abfc}
+:root[data-pal=graphite]{--bg:#f0eee8;--bg2:#e6e3db;--ink:#0d0d0c;--mute:#5d5b55;--solid:#faf9f6;--cool:#1c1c1a;--acc:#4d7c0f;--accink:#3f6212;--onacc:#ffffff;--pbase:#121211;--c-sw:#262624;--c-fw:#8a6d00;--c-hw:#4d7c0f;--c-ai:#4338ca;--c-vid:#b4381f}
+:root[data-theme=dark][data-pal=graphite]{--bg:#0a0a0a;--bg2:#111111;--ink:#f1efe8;--mute:#9a978f;--solid:#141414;--cool:#e8e4d8;--acc:#c8f542;--accink:#d9fb6e;--onacc:#0d1200;--pbase:#f4f1e8;--c-sw:#e8e4d8;--c-fw:#f5e7a1;--c-hw:#c8f542;--c-ai:#d6d3ff;--c-vid:#ffc9b8}
+:root[data-pal=ultraviolet]{--bg:#f5f3fa;--bg2:#ebe7f4;--ink:#110d1c;--mute:#5e5873;--solid:#fdfcff;--cool:#4f3fd6;--acc:#be1f8f;--accink:#9d1774;--onacc:#ffffff;--pbase:#150f27;--c-sw:#4f3fd6;--c-fw:#7e22ce;--c-hw:#0e7490;--c-ai:#be1f8f;--c-vid:#be123c}
+:root[data-theme=dark][data-pal=ultraviolet]{--bg:#06040d;--bg2:#0d0918;--ink:#f1eefb;--mute:#a29cb8;--solid:#110c1f;--cool:#8b7cff;--acc:#ff4fd8;--accink:#ff8ae6;--onacc:#1a0214;--pbase:#ece8ff;--c-sw:#8b7cff;--c-fw:#c084fc;--c-hw:#67e8f9;--c-ai:#ff4fd8;--c-vid:#fb7185}
+:root[data-pal=glacier]{--bg:#f1f5f8;--bg2:#e5ecf1;--ink:#0a1622;--mute:#50606e;--solid:#fbfdfe;--cool:#0f2a44;--acc:#0369a1;--accink:#075985;--onacc:#ffffff;--pbase:#0b1a2a;--c-sw:#0369a1;--c-fw:#0e7490;--c-hw:#0f766e;--c-ai:#4338ca;--c-vid:#334155}
+:root[data-theme=dark][data-pal=glacier]{--bg:#02060b;--bg2:#07101a;--ink:#eaf4fb;--mute:#8ea2b3;--solid:#0a1622;--cool:#d4ecff;--acc:#38bdf8;--accink:#7dd3fc;--onacc:#01121c;--pbase:#eef7ff;--c-sw:#7dd3fc;--c-fw:#a5f3fc;--c-hw:#99f6e4;--c-ai:#c7d2fe;--c-vid:#e0f2fe}
 /* ---------- Rising Edge Labs v9: clean, minimal, 3D ---------- */
 *,*:before,*:after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:auto;scroll-padding-top:84px}
@@ -441,6 +451,11 @@ html[data-layout=editorial] .mtext{font-weight:300}
   <button type="button" role="radio" aria-checked="false" aria-label="Indigo" title="Indigo: Deep indigo and silver" data-p="indigo" style="--a:#1e1b4b;--b:#8b93ff"></button>
   <button type="button" role="radio" aria-checked="false" aria-label="Bordeaux" title="Bordeaux: Wine red and ivory" data-p="bordeaux" style="--a:#3b1f27;--b:#d0505f"></button>
   <button type="button" role="radio" aria-checked="false" aria-label="Monochrome" title="Monochrome: Black, white and grey" data-p="mono" style="--a:#111111;--b:#f2f2f2"></button>
+  <button type="button" role="radio" aria-checked="false" aria-label="Ember" title="Ember: Cool blue and ember orange" data-p="ember" style="--a:#2f55c4;--b:#ff7a33"></button>
+  <button type="button" role="radio" aria-checked="false" aria-label="Aurora" title="Aurora: Mint and violet" data-p="aurora" style="--a:#5eead4;--b:#a78bfa"></button>
+  <button type="button" role="radio" aria-checked="false" aria-label="Graphite" title="Graphite: Warm white and lime" data-p="graphite" style="--a:#e8e4d8;--b:#c8f542"></button>
+  <button type="button" role="radio" aria-checked="false" aria-label="Ultraviolet" title="Ultraviolet: Indigo and magenta" data-p="ultraviolet" style="--a:#8b7cff;--b:#ff4fd8"></button>
+  <button type="button" role="radio" aria-checked="false" aria-label="Glacier" title="Glacier: Ice and electric blue" data-p="glacier" style="--a:#d4ecff;--b:#38bdf8"></button>
  </div>
 </div>
 
