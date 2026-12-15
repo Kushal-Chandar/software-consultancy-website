@@ -105,3 +105,7 @@ Checked: jsdom test (15 palettes switch, 4 layouts, no errors), shaders parse. T
 - Opening particle shape (scene 0, `shapeEdge`): replaced the logic-analyzer chart with a sheet of 30 signal lines that all step up together, with a little ringing after the edge. Scene 0 is tilted to look down onto the sheet (`ROT[0]` x 0.14 -> 0.5).
 - Intro: the field now draws in from left to right over 2.6 s, like a trace on a scope, instead of flying in from all sides.
 - Logo: an ember tile with the rising-edge step cut into it (header and favicon). `og.html`/`og.png` still use the old line mark and Midnight gold; regenerate the social image with a browser when convenient.
+
+### Dec 15, late night: the opening is the logo, copy speaks to client problems
+- Scene 0 is now the logo in 3D: the rounded tile outline with the mark's step pulled forward into a ribbon of signal lines (same proportions as the header mark). `ROT[0]` is [0.22,-0.38,0] so the logo still reads.
+- Copy rewritten around client problems in plain words (no RTOS/DFM/OTA-style terms), with more detail back: hero, manifesto, each service, how it works, plans, about, FAQ (6 questions) and contact.

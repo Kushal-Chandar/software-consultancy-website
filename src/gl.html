@@ -40,16 +40,24 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
  function seg(A,B){var t=R();return [lerp(A[0],B[0],t),lerp(A[1],B[1],t)]}
  function transform(arr,s,dx,dy,dz){for(var i=0;i<arr.length;i+=3){arr[i]=arr[i]*s+(dx||0);arr[i+1]=arr[i+1]*s+(dy||0);arr[i+2]=arr[i+2]*s+(dz||0)}return arr}
 
- /* 0 rising edge: a sheet of signal lines that all step up together, with a little ringing after the edge */
+ /* 0 the logo in 3D: the rounded tile, and the rising-edge step from the mark pulled out into a ribbon of signal lines */
  function shapeEdge(){
-  var L=30,X0=-3.7,X1=3.7;
-  function line(j){var t=j/(L-1);return {t:t,z:lerp(1.4,-3.2,t),x0:-0.3+1.4*(t-0.5)*(t-0.5),yb:-1.3+0.55*t,H:2.05-0.4*t}}
-  function yAt(q,x){var d=x-q.x0,s=1/(1+Math.exp(-d*8)),ring=d>0?0.12*Math.exp(-d*2.2)*Math.sin(d*9):0;return q.yb+q.H*(s+ring)+0.03*Math.sin(x*2.2+q.t*6.)}
-  function xs(){for(var n=0;n<8;n++){var x=X0+R()*(X1-X0),e=Math.min(x-X0,X1-x);if(R()<Math.min(1,e/1.1))return x}return 0}
+  var L=22,X0=-2.0,X1=2.0,XA=-0.5,XB=-0.07,YL=-1.17,YH=1.17,TW=6.2,TH=6.2,CR=1.79,TZ=-1.4;
+  /* the mark's step: flat, a short slanted rise, flat (same proportions as the logo path) */
+  function yAt(x){if(x<=XA)return YL;if(x>=XB)return YH;var u=(x-XA)/(XB-XA);u=u*u*(3-2*u);return YL+(YH-YL)*u}
+  function xs(){for(var n=0;n<8;n++){var x=X0+R()*(X1-X0),e=Math.min(x-X0,X1-x);if(R()<Math.min(1,0.35+e/0.6))return x}return 0}
+  function zl(){var j=R()*L|0;return {z:lerp(1.25,-1.25,j/(L-1)),f:j===0}}
+  /* rounded-rectangle outline of the tile */
+  function tile(){var hw=TW/2-CR,hh=TH/2-CR,per=4*hw+4*hh+2*Math.PI*CR,r=R()*per,x,y;
+   if(r<2*hw){x=-hw+r;y=TH/2}else if((r-=2*hw)<2*hh){x=TW/2;y=hh-r}else if((r-=2*hh)<2*hw){x=hw-r;y=-TH/2}else if((r-=2*hw)<2*hh){x=-TW/2;y=-hh+r}
+   else{r-=2*hh;var q=r/(CR*Math.PI/2)|0,a=(r%(CR*Math.PI/2))/CR,cx=[hw,hw,-hw,-hw][q&3],cy=[hh,-hh,-hh,hh][q&3],a0=[0,-Math.PI/2,Math.PI,Math.PI/2][q&3];x=cx+Math.cos(a0+a)*CR;y=cy+Math.sin(a0+a)*CR}
+   return [x+(R()-.5)*.02,y+(R()-.5)*.02,TZ+(R()-.5)*.02]}
   return sampleParts([
-   [70,function(){var q=line(R()*L|0),x=xs();return [x,yAt(q,x),q.z+(R()-.5)*.01]}],
-   [22,function(){var q=line(R()*L|0),x=q.x0+(R()-.5)*0.5;return [x,yAt(q,x),q.z+(R()-.5)*.01]}],
-   [8,function(){var x=X0+R()*(X1-X0),z=lerp(1.4,-3.2,R());return [x,-1.4+R()*3.8,z]}]
+   [52,function(){var q=zl(),x=xs();return [x,yAt(x),q.z+(R()-.5)*.01]}],
+   [16,function(){var q=zl(),x=lerp(XA-0.08,XB+0.08,R());return [x,yAt(x),q.z+(R()-.5)*.01]}],
+   [12,function(){var x=xs();return [x,yAt(x)+(R()-.5)*.025,1.25+(R()-.5)*.02]}],
+   [14,tile],
+   [6,function(){return [(R()-.5)*TW*0.95,(R()-.5)*TH*0.95,TZ-0.05+(R()-.5)*.05]}]
   ]);
  }
  /* 1 software panels */
@@ -387,7 +395,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
  addEventListener('themechange',function(){applyTheme();if(ready)composer.render()});
 
  /* scene rotations [rx,ry,rz] and scale */
- var ROT=[[0.5,-0.45,0],[-0.12,-0.42,0.04],[-0.95,0.0,0.55],[-0.95,0.0,-0.32],[0.42,-0.3,0],[-0.08,0.38,0],[0.06,0.12,0],[0.04,0,0]];
+ var ROT=[[0.22,-0.38,0],[-0.12,-0.42,0.04],[-0.95,0.0,0.55],[-0.95,0.0,-0.32],[0.42,-0.3,0],[-0.08,0.38,0],[0.06,0.12,0],[0.04,0,0]];
  var SCL=[1,1,1.05,0.95,0.86,0.92,1,0.95];
 
  var W=1,H=1,pr=1,halfW=1,halfH=1,narrow=false;
