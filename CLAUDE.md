@@ -199,3 +199,10 @@ Design preview published as a private claude.ai page: https://claude.ai/artifact
 ## GitHub (Dec 15)
 
 Public repo: https://github.com/Kushal-Chandar/software-consultancy-website (branch `main`). Remote `origin` uses SSH (`git@github.com:Kushal-Chandar/software-consultancy-website.git`). `gh` is not logged in. SSH works with the key `~/.ssh/id_ed25519_github`; this machine had no github.com entry in known_hosts, so pushes used a temporary known_hosts file built from `https://api.github.com/meta`. `docs/company-setup.md` is git-ignored on purpose (personal tax research, never push it). GitHub Pages must be switched on by the owner: Settings, Pages, deploy from branch `main`, folder `/ (root)`. The page is `noindex` and `robots.txt` disallows everything until launch.
+
+## Phone pass (Dec 15)
+
+- Kushal said mobile looked bad. First real phone pass (390x844 emulated touch, every section, dark and light) found: the particle field bright behind the "We still write the spec" statement, the services list and the contact details; and muddy brown clumps in light mode.
+- Fix in `src/gl.html` (narrow branch of the loop): on phones, sections without `data-chapter` get field strength x0.1 in dark and x0.4 in light, light mode a further x0.8; manifesto fade 0.2; contact fade 0.3; constellation lines are off on phones. Chapter cards (shape on top, words in a card) were already fine.
+- `tests/phone-sweep.py` takes the phone screenshots (`uv run --with playwright python tests/phone-sweep.py <tag>`, files in `/tmp/rel-phone-*`). It waits until `window.__dbg[0]` (the field strength) stops changing. Without that wait you screenshot a half-faded field and chase problems that are not there, because software rendering runs at about 1 fps.
+- Not tested: real iOS Safari or Android Chrome on a physical phone.

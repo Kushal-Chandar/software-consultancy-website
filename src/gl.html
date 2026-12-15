@@ -516,7 +516,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
    }
    tintCur=lerp3(tintCur,tg,Math.min(1,dt*4));FU.uTintA.value.set(tintCur[0],tintCur[1],tintCur[2]);
    var ox,oy,fit;
-   if(narrow){ox=0;oy=(A.ch!=null||B.ch!=null)?halfH*0.3*lerp(A.ch!=null?1:0,B.ch!=null?1:0,te):0;fit=Math.min(1,halfW/2.9);fade*=0.9}
+   if(narrow){ox=0;oy=(A.ch!=null||B.ch!=null)?halfH*0.3*lerp(A.ch!=null?1:0,B.ch!=null?1:0,te):0;fit=Math.min(1,halfW/2.9);var q=theme==='light'?0.4:0.1;fade*=lerp(A.ch!=null?0.9:q,B.ch!=null?0.9:q,te)*(theme==='light'?0.8:1)}
    else{ox=side*halfW*0.42;oy=0;fit=Math.min(1.08,halfW*0.55/2.6,halfH/2.7)}
    oy+=lerp(A.y,B.y,te)*halfH;if(A.s===7||B.s===7)fit=lerp(A.s===7?Math.min(1,halfW/4):fit,B.s===7?Math.min(1,halfW/4):fit,te);
    if(A.s===6&&B.s===6){fit=Math.max(fit,0.9)}
@@ -526,7 +526,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
    var k=Math.min(1,dt*5);
    offCur[0]+=(ox-offCur[0])*k;offCur[1]+=(oy-offCur[1])*k;sclCur+=(scl*fit-sclCur)*k;fadeCur+=(fade-fadeCur)*k;
    rotCur=tr;
-   U.uFade.value=fadeCur*(theme==='light'?0.85:0.85);
+   U.uFade.value=fadeCur*(theme==='light'?0.85:0.85);window.__dbg=[fadeCur];
    chapterUI(A,B,t);
    var dom=hovOn?hTo:(t<0.5?A.s:B.s);
    if(dom!==lastDom){if(lastDom>=0&&!reduce&&U.uIntro.value>=1&&now-lastPulse>900){U.uShock.value.set(offCur[0],offCur[1],0.75,U.uClock.value);lastPulse=now}lastDom=dom}
