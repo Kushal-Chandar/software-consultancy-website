@@ -180,8 +180,20 @@
   requestAnimationFrame(frame);
  })(fprev);
 
+ // phones: one booking button at the bottom, shown once the hero has scrolled away, hidden at the form and the footer
+ (function(){var m=document.getElementById('mcta');if(!m||!('IntersectionObserver' in window))return;
+  var seen={top:true,contact:false,foot:false};
+  function upd(){m.classList.toggle('show',!seen.top&&!seen.contact&&!seen.foot)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id==='top'?'top':e.target.id==='contact'?'contact':'foot']=e.isIntersecting});upd()},{threshold:0});
+  ['top','contact'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  var ft=document.querySelector('footer');if(ft)io.observe(ft);
+  m.addEventListener('click',function(){m.classList.remove('show')});
+ })();
+
  // form. Set FORM_ENDPOINT to a Formspree/Web3Forms-style URL that accepts a POST to turn it on. Empty = preview only, nothing is sent.
  var FORM_ENDPOINT='';
+ // Or set CONTACT_EMAIL to your address: Send then opens the visitor's own mail app with the request filled in, addressed to you.
+ var CONTACT_EMAIL='';
  var f=document.getElementById('book'),done=document.getElementById('done'),dtx=document.getElementById('doneT'),summary='';
  f.addEventListener('submit',function(e){
   e.preventDefault();
@@ -189,6 +201,7 @@
   var name=(d.get('name')||'').trim(),mail=(d.get('email')||'').trim();
   if(!name||!mail||mail.indexOf('@')<1){dtx.textContent='Please add your name and a valid email.';done.classList.add('show');return}
   summary='Name: '+name+'\nEmail: '+mail+'\nNeeds: '+(needs.join(', ')||'Not sure yet')+'\nWhen: '+d.get('when')+'\n\n'+(d.get('msg')||'');
+  if(!FORM_ENDPOINT&&CONTACT_EMAIL){location.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('Consultation request from '+name)+'&body='+encodeURIComponent(summary);dtx.textContent='Thanks, '+name+'. Your mail app should open with the request filled in. If it doesn\u2019t, copy it below and email '+CONTACT_EMAIL+'.';done.classList.add('show');return}
   if(!FORM_ENDPOINT){dtx.textContent='Thanks, '+name+'. This preview isn’t connected yet, so nothing was sent. You can copy your request below.';done.classList.add('show');return}
   var btn=f.querySelector('[type=submit]');btn.disabled=true;
   fetch(FORM_ENDPOINT,{method:'POST',body:d,headers:{Accept:'application/json'}}).then(function(r){

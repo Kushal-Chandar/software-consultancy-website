@@ -84,3 +84,10 @@ Two commits on top of `handover-palettes`, not pushed yet (this session can't pu
 
 Checked: jsdom test (15 palettes switch, 4 layouts, no errors), shaders parse. The live site was viewed in a browser with no WebGL, so only the no-3D look was seen by eye; the 3D itself was not seen.
 3. **Phone zoom** (Kushal: the mobile site zooms in and out): the canvas is now 100lvh and sized to its own box, so the address bar no longer resizes the 3D while scrolling; reading pads no longer stick out sideways on phones (they made the page wider than the screen); double-tap zoom off, pinch zoom kept.
+
+### Dec 15, late evening
+- Ember now has dark purple worked in (violet-black background, lavender particles, purple AI colour) and a faint purple haze over the 3D. Light Ember uses a lilac paper and indigo ink.
+- Section labels no longer carry numbers. They jumped from 03 to 05 because Work is hidden.
+- Phones and tablets get one "Book a consultation" button at the bottom once the hero scrolls away. It hides at the form and the footer.
+- The form can now open the visitor's mail app addressed to you: set `CONTACT_EMAIL` in src/ui.html. `FORM_ENDPOINT` still wins if set.
+- The page still has `noindex, nofollow` in src/head.html. Search engines won't list it until that line goes. Remove it once the contact details and prices are real.
