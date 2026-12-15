@@ -108,13 +108,16 @@ llms = '\n'.join(['# Rising Edge Labs', '',
     ['', '## Questions people ask', ''] + ['### %s\n%s\n' % (q, a) for q, a in faq] +
     ['## Contact', ''] + contact + ['', 'Full site: ' + url, ''])
 
-robots = '' if launch else '<meta name="robots" content="noindex, nofollow">\n'
+robots = ('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">\n' if launch else '<meta name="robots" content="noindex, nofollow">\n')
 T = {'{{URL}}': esc(url), '{{JSONLD}}': jsonld, '{{LAYOUT}}': json.dumps(layout), '{{LAYOUT_PICKER}}': 'true' if picker else 'false', '{{PAL_HIDDEN}}': '' if picker else ' hidden', '{{ROBOTS}}': robots, '{{DIRECT}}': direct, '{{FORM_NOTE}}': note, '{{SOCIAL}}': social, '{{PHOTO}}': ph,
      '{{FORM_ENDPOINT}}': json.dumps(endpoint), '{{CONTACT_EMAIL}}': json.dumps(email)}
 for k in ('consultation', 'review', 'build', 'ai'):
     T['{{PRICE:%s}}' % k] = price(k)
 for k, v in T.items():
     out = out.replace(k, v)
+if launch:   # the preview wording must not ship on the live site
+    assert 'Preview website for Rising Edge Labs, a small' in out
+    out = out.replace('Preview website for Rising Edge Labs, a small', 'Rising Edge Labs is a small')
 left = re.findall(r'\{\{[A-Z_:a-z]+\}\}', out)
 if left:
     raise SystemExit('build: unfilled ' + ', '.join(sorted(set(left))))

@@ -93,7 +93,7 @@ main,footer{position:relative;z-index:1}
 /* header */
 .hdr{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
 .hdr.scrolled,html[data-layout=centred] .hdr,html[data-layout=stage] .hdr{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom-color:var(--line)}
-@media (max-width:720px){.hdr,.hdr.scrolled{background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 92%,transparent) 0,color-mix(in srgb,var(--bg) 80%,transparent) 55%,transparent 100%);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}.brand{font-weight:700;color:var(--ink);text-shadow:0 0 12px var(--bg)}}
+@media (max-width:720px){.hdr,.hdr.scrolled{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}.hdr:before{content:"";position:absolute;left:0;right:0;top:0;height:100px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 95%,transparent) 0,color-mix(in srgb,var(--bg) 93%,transparent) 62%,color-mix(in srgb,var(--bg) 55%,transparent) 82%,transparent 100%)}.brand{font-weight:700;color:var(--ink);text-shadow:0 0 12px var(--bg)}}
 .hdr .wrap{height:68px;display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.02em;font-size:16px;white-space:nowrap}
 .brand svg{width:24px;height:24px;color:var(--acc);flex:none;filter:drop-shadow(0 4px 14px color-mix(in srgb,var(--acc) 35%,transparent))}
@@ -453,6 +453,9 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
 .proj .ptags li{font-size:12.5px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
 /* buttons keep crisp text inside reading pads */
 .hero .copy .btn,.hero .copy a.btn,.chapter .copy .btn,.cgrid .btn{text-shadow:none}
+
+/* phone booking button: a soft halo so content fades out behind it instead of being cut */
+@media (max-width:720px){.mcta{box-shadow:0 0 22px 20px color-mix(in srgb,var(--bg) 86%,transparent),0 0 60px 44px color-mix(in srgb,var(--bg) 55%,transparent)}}
 </style>
 </head>
 <body>

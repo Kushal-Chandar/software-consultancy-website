@@ -218,3 +218,9 @@ All contact details, prices, photo, links, the site URL and the launch switch ar
 - `tests/perf-probe.py` prints long tasks and frame times (phone at 4x CPU slowdown, and desktop). Before to after on the phone case: worst long task 1.6 s to about 0.5 s, total blocked time 3.2 s to about 1.6 s, median frame 33 ms to 17 ms. Numbers come from software 3D in headless Chromium, so use them to compare, not as real-device figures.
 - Lighthouse here (software 3D, shared machine): mobile performance about 49, desktop about 61, accessibility 100, best practices 100. SEO shows 66 only because of the intentional `noindex` and `Disallow`. In headless software 3D the first paint comes about 2.5 s in even with all network done in 0.3 s; that looks like a test-environment cost, not the page.
 - Footer name (scene 7) now has a `uWord` weight: solid accent colour, no blur, exempt from the phone dimming.
+
+## Phone edges and launch checks (Dec 16)
+
+- Phone: header bar is now a gradient pseudo-element (solid behind the logo, fading over about 30 px, no border line); the sticky "Book a consultation" pill has a soft shadow halo so content fades under it. Do not put a negative z-index child inside `.mcta`: it paints above the button's own background.
+- Launch (`src/site.json` `launch: true`): build now also writes `index, follow, max-image-preview:large, max-snippet:-1`, replaces the "Preview website for" wording in the `claude:search` meta, writes the AI-friendly `robots.txt`, `sitemap.xml`, and canonical and og:url from `url`. Checked in a throwaway copy with fake values: all 31 checks in `npm test` passed.
+- Cross-browser: Firefox (Playwright, software 3D) runs the page at desktop and phone sizes with no console errors. WebKit could not run here (needs `sudo playwright install-deps`), so iOS Safari is untested.
