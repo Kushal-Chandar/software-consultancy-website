@@ -74,3 +74,12 @@ All in headless Chromium with software 3D (about 1 frame per second), so timings
 ## Do not publish
 
 `docs/company-setup.md` (personal research) is git-ignored and must stay out of this public repo.
+
+## Dec 15, evening: picked up in Claude Duet (branch `palettes-and-fixes`)
+
+Two commits on top of `handover-palettes`, not pushed yet (this session can't push to the repo):
+
+1. **Palettes and fixes**: added Workshop (the very first design, grey and safety orange) and Kiln (round 3, warm paper and orange). That makes 15: the current 8, then 7 under "From earlier rounds" in an 8-column grid that fits a 320px phone, with a one-line description of the chosen palette. Header icons now sit at the right on screens up to 980px (they sat next to the name). The phone hero fade is full-width and soft, with no hard-edged box. The no-3D backdrop is now the rising-edge traces in dots, tinted by the palette. `__pycache__` untracked.
+2. **3D strength**: the readability pass had dropped the field to about 0.05 in most text sections on desktop, with bloom 0.4 and a 0.85 scale, so the particles mostly vanished after the chapters. Restored the v10 desktop values and bloom. Phones keep the calm text sections: outside chapters the field is capped at 0.2 before the phone factor.
+
+Checked: jsdom test (15 palettes switch, 4 layouts, no errors), shaders parse. The live site was viewed in a browser with no WebGL, so only the no-3D look was seen by eye; the 3D itself was not seen.
