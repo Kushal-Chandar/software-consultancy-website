@@ -36,7 +36,7 @@
 
  // colour palettes
  var pbtn=document.getElementById('pal'),ppop=document.getElementById('palpop'),pname=document.getElementById('palname');
- function markPal(){ppop.querySelectorAll('[data-p]').forEach(function(b){var on=b.dataset.p===root.dataset.pal;b.setAttribute('aria-checked',on?'true':'false');if(on)pname.textContent=b.getAttribute('aria-label')})}
+ function markPal(){ppop.querySelectorAll('[data-p]').forEach(function(b){var on=b.dataset.p===root.dataset.pal;b.setAttribute('aria-checked',on?'true':'false');if(on){pname.textContent=b.getAttribute('aria-label');var pd=document.getElementById('paldesc');if(pd)pd.textContent=(b.title||'').split(': ').slice(1).join(': ')}})}
  function closePal(back){ppop.classList.remove('open');pbtn.setAttribute('aria-expanded','false');if(back===true)pbtn.focus()}
  pbtn.addEventListener('click',function(e){e.stopPropagation();var o=ppop.classList.toggle('open');pbtn.setAttribute('aria-expanded',o?'true':'false');if(o&&e.detail===0){var f=ppop.querySelector('[aria-checked=true]')||ppop.querySelector('button');setTimeout(function(){f.focus()},30)}});
  /* keyboard: arrows move inside a group, Tab leaving the panel closes it */

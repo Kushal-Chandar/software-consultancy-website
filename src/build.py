@@ -13,9 +13,13 @@ def read(name):
     with open(os.path.join(here, name), encoding='utf-8') as f:
         return f.read()
 
-swatches = '\n'.join(
-    '  <button type="button" role="radio" aria-checked="false" aria-label="%s" title="%s: %s" data-p="%s" style="--a:%s;--b:%s"></button>'
-    % (P[k][0], P[k][0], P[k][1], k, P[k][2], P[k][3]) for k in ORDER)
+from palettes import CURRENT, EARLIER
+def sw(k):
+    return ('  <button type="button" role="radio" aria-checked="false" aria-label="%s" title="%s: %s" data-p="%s" style="--a:%s;--b:%s"></button>'
+            % (P[k][0], P[k][0], P[k][1], k, P[k][2], P[k][3]))
+swatches = ('\n'.join(sw(k) for k in CURRENT)
+            + '\n  <span class="swl" aria-hidden="true">From earlier rounds</span>\n'
+            + '\n'.join(sw(k) for k in EARLIER))
 lenis = '<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" async onload="window.__lenisReady&&window.__lenisReady()"></script>\n'
 
 out = (read('head.html') + read('boot.html') + read('preload.html')

@@ -23,7 +23,7 @@
 <script>
 (function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('ks-theme')}catch(e){}
 d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-var p=null;try{p=localStorage.getItem('rel-pal')}catch(e){}d.dataset.pal=/^(midnight|cobalt|carbon|evergreen|slate|indigo|bordeaux|mono|ember|aurora|graphite|ultraviolet|glacier)$/.test(p||'')?p:'midnight';
+var p=null;try{p=localStorage.getItem('rel-pal')}catch(e){}d.dataset.pal=/^(midnight|cobalt|carbon|evergreen|slate|indigo|bordeaux|mono|workshop|kiln|ember|aurora|graphite|ultraviolet|glacier)$/.test(p||'')?p:'midnight';
 var l=null;try{l=localStorage.getItem('rel-layout')}catch(e){}d.dataset.layout=/^(split|centred|stage|editorial)$/.test(l||'')?l:'split';d.dataset.look='signal';d.classList.add('js')})();
 </script>
 
@@ -65,6 +65,10 @@ var l=null;try{l=localStorage.getItem('rel-layout')}catch(e){}d.dataset.layout=/
 :root[data-theme=dark][data-pal=bordeaux]{--bg:#0c0708;--bg2:#150c0e;--ink:#f3ece9;--mute:#a6979a;--solid:#190f12;--cool:#eadbd2;--acc:#d0505f;--accink:#e8848f;--onacc:#ffffff;--pbase:#f6eeea;--c-sw:#eadbd2;--c-fw:#e3a6a3;--c-hw:#d0505f;--c-ai:#c98f74;--c-vid:#f0c9b8}
 :root[data-pal=mono]{--bg:#f7f7f6;--bg2:#ececeb;--ink:#0a0a0a;--mute:#5f5f5f;--solid:#ffffff;--cool:#404040;--acc:#0a0a0a;--accink:#0a0a0a;--onacc:#ffffff;--pbase:#111111;--c-sw:#262626;--c-fw:#404040;--c-hw:#525252;--c-ai:#0a0a0a;--c-vid:#737373}
 :root[data-theme=dark][data-pal=mono]{--bg:#070707;--bg2:#0f0f0f;--ink:#f2f2f2;--mute:#9a9a9a;--solid:#121212;--cool:#bdbdbd;--acc:#ffffff;--accink:#ffffff;--onacc:#0a0a0a;--pbase:#f5f5f5;--c-sw:#e5e5e5;--c-fw:#cfcfcf;--c-hw:#b8b8b8;--c-ai:#ffffff;--c-vid:#d9d9d9}
+:root[data-pal=workshop]{--bg:#e9eaec;--bg2:#dfe0e3;--ink:#0d0e10;--mute:#4a4d54;--solid:#ffffff;--cool:#2a2c30;--acc:#d94400;--accink:#c23a00;--onacc:#ffffff;--pbase:#101112;--c-sw:#2a2c30;--c-fw:#c23a00;--c-hw:#4a4d54;--c-ai:#d94400;--c-vid:#8a8e95}
+:root[data-theme=dark][data-pal=workshop]{--bg:#131416;--bg2:#1b1d20;--ink:#ededef;--mute:#a3a6ad;--solid:#1b1d20;--cool:#c3c7cd;--acc:#ff4f00;--accink:#ff7a3d;--onacc:#160800;--pbase:#eeeef0;--c-sw:#c3c7cd;--c-fw:#ff7a3d;--c-hw:#a9adb4;--c-ai:#ff4f00;--c-vid:#ffb08a}
+:root[data-pal=kiln]{--bg:#f3f1ec;--bg2:#e9e6de;--ink:#111317;--mute:#565a63;--solid:#ffffff;--cool:#3a5a9a;--acc:#e0531f;--accink:#b93d0e;--onacc:#ffffff;--pbase:#1b2230;--c-sw:#2b6fb0;--c-fw:#b4570f;--c-hw:#13875f;--c-ai:#6a4ad0;--c-vid:#c43d73}
+:root[data-theme=dark][data-pal=kiln]{--bg:#06080c;--bg2:#10131a;--ink:#e9edf3;--mute:#9aa1ad;--solid:#10131a;--cool:#8fb8ff;--acc:#ff6a2b;--accink:#ff8a52;--onacc:#160700;--pbase:#e8eef8;--c-sw:#7cc4ff;--c-fw:#ffb066;--c-hw:#4fe0b0;--c-ai:#a58bff;--c-vid:#ff7aa8}
 :root[data-pal=ember]{--bg:#f1efe9;--bg2:#e9e6de;--ink:#0e1014;--mute:#5a5e66;--solid:#fbfaf7;--cool:#2f55c4;--acc:#c9440f;--accink:#a8360a;--onacc:#ffffff;--pbase:#12151c;--c-sw:#2c63c9;--c-fw:#b95a0c;--c-hw:#0d8460;--c-ai:#6a45d4;--c-vid:#c3315f}
 :root[data-theme=dark][data-pal=ember]{--bg:#05060a;--bg2:#0b0d13;--ink:#eef1f6;--mute:#99a0ad;--solid:#0e1118;--cool:#8db4ff;--acc:#ff7a33;--accink:#ff9a5e;--onacc:#140a03;--pbase:#e6ecf7;--c-sw:#7fb0ff;--c-fw:#ffb15e;--c-hw:#5fe3bd;--c-ai:#b49bff;--c-vid:#ff7f9e}
 :root[data-pal=aurora]{--bg:#f2f5f3;--bg2:#e7ece9;--ink:#0a1514;--mute:#52615e;--solid:#fbfdfc;--cool:#0f766e;--acc:#6d28d9;--accink:#5b21b6;--onacc:#ffffff;--pbase:#0d1a18;--c-sw:#0e7490;--c-fw:#0f766e;--c-hw:#4d7c0f;--c-ai:#6d28d9;--c-vid:#a21caf}
@@ -133,8 +137,8 @@ main,footer{position:relative;z-index:1}
  .nav{position:fixed;top:68px;left:0;right:0;flex-direction:column;gap:0;padding:8px 18px 18px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
  .nav.open{transform:none;opacity:1;visibility:visible}
  .nav a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}
- .menu{display:grid;margin-left:auto}
- .tools{margin-left:0}
+ .menu{display:grid}
+ .tools{margin-left:auto}
  .hdr .book{display:none}
 }
 .progress{position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
@@ -144,8 +148,11 @@ main,footer{position:relative;z-index:1}
 .palpop.open{opacity:1;visibility:visible;transform:none}
 .palpop .pt{display:flex;justify-content:space-between;gap:16px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
 .palpop .pt b{font-weight:500;color:var(--ink);letter-spacing:.04em;text-transform:none;font-family:Geist,sans-serif;font-size:13px}
-.palpop .sws{display:flex;flex-wrap:wrap;gap:8px}
-.palpop .sws button{width:32px;height:32px;padding:0;border:0;border-radius:99px;cursor:pointer;background:conic-gradient(from 225deg,var(--a) 0 50%,var(--b) 0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .2s var(--ease)}
+.palpop{max-height:calc(100svh - 92px);overflow:auto;overscroll-behavior:contain}
+.palpop .pdesc{margin:-4px 0 12px;font-size:13px;line-height:1.35;color:var(--mute)}
+.palpop .sws{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;justify-items:center}
+.palpop .swl{grid-column:1/-1;justify-self:start;margin:8px 0 0;font-size:12px;color:var(--mute)}
+.palpop .sws button{width:100%;max-width:32px;height:auto;aspect-ratio:1;padding:0;border:0;border-radius:99px;cursor:pointer;background:conic-gradient(from 225deg,var(--a) 0 50%,var(--b) 0);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .2s var(--ease)}
 .palpop .sws button:hover{transform:scale(1.08)}
 .palpop .sws button[aria-checked=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
 
@@ -400,13 +407,23 @@ html[data-layout=editorial] .mtext{font-weight:300}
 /* phones: the shape shows in full up top, the words sit underneath on a soft card */
 @media (max-width:900px){
  .hero{align-items:flex-end;padding-bottom:96px}
- .hero .copy{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 78%,transparent) 26%);padding-top:30vh;margin:0 -18px;padding-left:18px;padding-right:18px}
+ .hero{position:relative}
+ .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:78%;z-index:0;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--bg) 74%,transparent) 34%,color-mix(in srgb,var(--bg) 74%,transparent) 82%,transparent)}
+ .hero>.wrap{position:relative;z-index:1}
+ .hero .copy{padding-top:30vh}
  .hero .meta{display:none}
  .chapter,html[data-layout] .chapter{min-height:auto;padding:60vh 0 12vh;align-items:flex-end}
  .chapter .copy,.chapter[data-side="-1"] .copy,html[data-layout] .chapter .copy{margin:0;max-width:none;text-align:left;background:var(--card);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--line);border-radius:22px;padding:24px 20px}
  .chapter .bignum{display:none}
  .manifesto{height:190vh}
 }
+
+/* no-3D backdrop: the rising-edge traces drawn in dots, so the page still has its picture
+   when WebGL is off, and the 3D fades in over the same shape when it is on */
+.backdrop:after{content:"";position:absolute;right:4%;top:16%;width:min(54vw,780px);aspect-ratio:3/2;background:linear-gradient(100deg,var(--cool),var(--acc));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='.35' stop-opacity='.55'/%3E%3Cstop offset='.55' stop-opacity='1'/%3E%3Cstop offset='1' stop-opacity='.25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url%28%23f%29' stroke-width='3' stroke-linecap='round' stroke-dasharray='0 9'%3E%3Cpath d='M8 70H330V40H592'/%3E%3Cpath d='M8 122H330V92H592'/%3E%3Cpath d='M8 174H330V144H592'/%3E%3Cpath d='M8 226H330V196H592'/%3E%3Cpath d='M8 278H330V248H592'/%3E%3Cpath d='M8 330H330V300H592'/%3E%3C/g%3E%3Cpath d='M330 8V392' stroke='%23000' stroke-opacity='.35' stroke-width='1.4' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='.35' stop-opacity='.55'/%3E%3Cstop offset='.55' stop-opacity='1'/%3E%3Cstop offset='1' stop-opacity='.25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url%28%23f%29' stroke-width='3' stroke-linecap='round' stroke-dasharray='0 9'%3E%3Cpath d='M8 70H330V40H592'/%3E%3Cpath d='M8 122H330V92H592'/%3E%3Cpath d='M8 174H330V144H592'/%3E%3Cpath d='M8 226H330V196H592'/%3E%3Cpath d='M8 278H330V248H592'/%3E%3Cpath d='M8 330H330V300H592'/%3E%3C/g%3E%3Cpath d='M330 8V392' stroke='%23000' stroke-opacity='.35' stroke-width='1.4' stroke-linecap='round' stroke-dasharray='0 6'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.55}
+html[data-theme=light] .backdrop:after{opacity:.7}
+html[data-layout=centred] .backdrop:after,html[data-layout=stage] .backdrop:after{right:auto;left:50%;transform:translateX(-50%);top:12%}
+@media (max-width:900px){.backdrop:after,html[data-layout] .backdrop:after{left:50%;right:auto;transform:translateX(-50%);top:9%;width:92vw;opacity:.42}}
 </style>
 </head>
 <body>
@@ -442,6 +459,7 @@ html[data-layout=editorial] .mtext{font-weight:300}
   <button type="button" role="radio" aria-checked="false" data-l="editorial"><svg viewBox="0 0 42 28" aria-hidden="true"><rect x=".5" y=".5" width="41" height="27" rx="4" fill="none" stroke="currentColor" opacity=".5"/><text x="5" y="15" font-size="11" font-family="Geist,sans-serif" font-weight="300" fill="none" stroke="currentColor" stroke-width=".7">01</text><path d="M6 20h11M6 23h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="31" cy="14" r="5" fill="currentColor"/></svg>Editorial</button>
  </div>
  <div class="pt"><span>Colours</span><b id="palname">Midnight</b></div>
+ <p class="pdesc" id="paldesc"></p>
  <div class="sws" role="radiogroup" aria-label="Colours">
   <button type="button" role="radio" aria-checked="false" aria-label="Midnight" title="Midnight: Navy and champagne gold" data-p="midnight" style="--a:#1b2a4a;--b:#e2b86b"></button>
   <button type="button" role="radio" aria-checked="false" aria-label="Cobalt" title="Cobalt: Ink and electric blue" data-p="cobalt" style="--a:#0b1020;--b:#4f7cff"></button>
@@ -451,11 +469,14 @@ html[data-layout=editorial] .mtext{font-weight:300}
   <button type="button" role="radio" aria-checked="false" aria-label="Indigo" title="Indigo: Deep indigo and silver" data-p="indigo" style="--a:#1e1b4b;--b:#8b93ff"></button>
   <button type="button" role="radio" aria-checked="false" aria-label="Bordeaux" title="Bordeaux: Wine red and ivory" data-p="bordeaux" style="--a:#3b1f27;--b:#d0505f"></button>
   <button type="button" role="radio" aria-checked="false" aria-label="Monochrome" title="Monochrome: Black, white and grey" data-p="mono" style="--a:#111111;--b:#f2f2f2"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Ember" title="Ember: Cool blue and ember orange" data-p="ember" style="--a:#2f55c4;--b:#ff7a33"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Aurora" title="Aurora: Mint and violet" data-p="aurora" style="--a:#5eead4;--b:#a78bfa"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Graphite" title="Graphite: Warm white and lime" data-p="graphite" style="--a:#e8e4d8;--b:#c8f542"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Ultraviolet" title="Ultraviolet: Indigo and magenta" data-p="ultraviolet" style="--a:#8b7cff;--b:#ff4fd8"></button>
-  <button type="button" role="radio" aria-checked="false" aria-label="Glacier" title="Glacier: Ice and electric blue" data-p="glacier" style="--a:#d4ecff;--b:#38bdf8"></button>
+  <span class="swl" aria-hidden="true">From earlier rounds</span>
+  <button type="button" role="radio" aria-checked="false" aria-label="Workshop" title="Workshop: Grey and safety orange, the very first design" data-p="workshop" style="--a:#2a2c30;--b:#ff4f00"></button>
+  <button type="button" role="radio" aria-checked="false" aria-label="Kiln" title="Kiln: Warm paper, near black and orange, round 3" data-p="kiln" style="--a:#06080c;--b:#ff6a2b"></button>
+  <button type="button" role="radio" aria-checked="false" aria-label="Ember" title="Ember: Cool blue and ember orange, round 4" data-p="ember" style="--a:#2f55c4;--b:#ff7a33"></button>
+  <button type="button" role="radio" aria-checked="false" aria-label="Aurora" title="Aurora: Mint and violet, round 6" data-p="aurora" style="--a:#5eead4;--b:#a78bfa"></button>
+  <button type="button" role="radio" aria-checked="false" aria-label="Graphite" title="Graphite: Warm white and lime, round 6" data-p="graphite" style="--a:#e8e4d8;--b:#c8f542"></button>
+  <button type="button" role="radio" aria-checked="false" aria-label="Ultraviolet" title="Ultraviolet: Indigo and magenta, round 6" data-p="ultraviolet" style="--a:#8b7cff;--b:#ff4fd8"></button>
+  <button type="button" role="radio" aria-checked="false" aria-label="Glacier" title="Glacier: Ice and electric blue, round 6" data-p="glacier" style="--a:#d4ecff;--b:#38bdf8"></button>
  </div>
 </div>
 
@@ -743,7 +764,7 @@ html[data-layout=editorial] .mtext{font-weight:300}
 
  // colour palettes
  var pbtn=document.getElementById('pal'),ppop=document.getElementById('palpop'),pname=document.getElementById('palname');
- function markPal(){ppop.querySelectorAll('[data-p]').forEach(function(b){var on=b.dataset.p===root.dataset.pal;b.setAttribute('aria-checked',on?'true':'false');if(on)pname.textContent=b.getAttribute('aria-label')})}
+ function markPal(){ppop.querySelectorAll('[data-p]').forEach(function(b){var on=b.dataset.p===root.dataset.pal;b.setAttribute('aria-checked',on?'true':'false');if(on){pname.textContent=b.getAttribute('aria-label');var pd=document.getElementById('paldesc');if(pd)pd.textContent=(b.title||'').split(': ').slice(1).join(': ')}})}
  function closePal(back){ppop.classList.remove('open');pbtn.setAttribute('aria-expanded','false');if(back===true)pbtn.focus()}
  pbtn.addEventListener('click',function(e){e.stopPropagation();var o=ppop.classList.toggle('open');pbtn.setAttribute('aria-expanded',o?'true':'false');if(o&&e.detail===0){var f=ppop.querySelector('[aria-checked=true]')||ppop.querySelector('button');setTimeout(function(){f.focus()},30)}});
  /* keyboard: arrows move inside a group, Tab leaving the panel closes it */

@@ -2,3 +2,4 @@ node_modules/
 .DS_Store
 docs/company-setup.md
 *.log
+__pycache__/
