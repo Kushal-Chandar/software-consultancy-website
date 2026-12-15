@@ -1,0 +1,55 @@
+# Rising Edge Labs
+
+> A small engineering consultancy based in India that works with clients anywhere. It builds apps, device firmware, circuit boards, AI setups and AI product videos. Its line is "Pre-AI principles, post-AI speed": plan and test like engineers always have, and use AI to remove the waiting.
+
+Is your product stuck, running late or costing more than it should? We're a small engineering team that builds apps, electronics and AI tools the careful way, and uses AI so you aren't kept waiting.
+
+Rising Edge Labs was started by Kushal, who works on everything from circuit boards to cloud software and spends a lot of time with AI tools. You talk to the person doing the work.
+
+## Services
+
+- **Software**: Your app shouldn't take a year. Most software runs late because nobody agreed what was being built. We agree it with you first, then you get something working to try every week. (https://kushal-chandar.github.io/software-consultancy-website/#software)
+- **Firmware**: Devices that keep working after they ship. A device that freezes, drains its battery or breaks after an update costs you customers. We write the code inside your product so it runs reliably and can be fixed remotely. (https://kushal-chandar.github.io/software-consultancy-website/#firmware)
+- **Hardware design**: Circuit boards that work on the first order. A board redesign can cost you months and a whole production run. We design with parts that are affordable and in stock, and test the first boards ourselves before you order in bulk. (https://kushal-chandar.github.io/software-consultancy-website/#hardware)
+- **AI setups**: Get hours back from repetitive work. If your team spends its day copying data, writing the same replies or chasing reports, AI can take much of that over. We set it up inside the tools you already use and keep the running costs predictable. (https://kushal-chandar.github.io/software-consultancy-website/#ai-setups)
+- **AI videos**: Product videos without a studio budget. Explaining what you do shouldn't need a film crew. AI handles the visuals and voice, and a person writes the script and makes the final cut so it still sounds like you. (https://kushal-chandar.github.io/software-consultancy-website/#ai-video)
+
+## How a project starts
+
+1. Tell us the problem. A few lines in the form is plenty. We're happy to sign an NDA first.
+2. We talk it through. You speak with the engineer who would do the work, not a salesperson.
+3. You get a written plan. What we'd build, what could go wrong, how long it takes and roughly what it costs.
+4. You decide. Build it with us or with someone else. The plan is yours to keep.
+
+## Ways to work together
+
+- **Consultation** (price on request): One focused session on your product or problem.
+- **Design review** (price on request): A second opinion on code, firmware or a board you already have.
+- **Project build** (price on request): Software, firmware or a board, built to a written scope.
+- **AI setup and care** (price on request): AI in your team's daily work, set up once or looked after monthly.
+
+## Questions people ask
+
+### What happens on the consultation call?
+You walk us through the problem. We ask questions and sketch options. You get a short written plan afterwards.
+
+### Do I have to hire you for the build afterwards?
+No. The plan is yours. Use it with us, with another team, or in-house.
+
+### How do you use AI, and does it see our code?
+AI helps us write first drafts faster. A person checks everything before it reaches you, and we only use AI tools you've approved for your code and data.
+
+### What if I don't know exactly what I need?
+That's normal. Most projects start with a problem, not a plan. Working that out together is what the first call is for.
+
+### Can you work with our existing team?
+Yes. We can review their work, help them get unstuck, or take on one part while your team keeps the rest.
+
+### Who owns the work?
+You do. Code, design files and docs sit in your accounts from day one.
+
+## Contact
+
+- Booking form: https://kushal-chandar.github.io/software-consultancy-website/#contact
+
+Full site: https://kushal-chandar.github.io/software-consultancy-website/

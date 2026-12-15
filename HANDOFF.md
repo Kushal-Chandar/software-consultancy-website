@@ -120,3 +120,10 @@ Checked: jsdom test (15 palettes switch, 4 layouts, no errors), shaders parse. T
 - `tests/prod-check.mjs`: axe accessibility rules in both themes, ids, links, headings, leftover placeholder words, em dashes, alt text, head tags, structured data, page size, palette contrast. `npm test` in tests/ runs all three checks.
 
 To go live: fill src/site.json (at least email), set launch to true, `python3 src/build.py`, `cd tests && npm test`, commit, push to main.
+
+### Dec 15, night: review of phones, accessibility, SEO, AI search and UX
+- Phones: hero headline sized to fit one line per phrase on small phones (12vw under 560px); tighter header under 400px; 44px tap targets on touch screens.
+- Accessibility: theme button is a proper toggle (aria-pressed), header icons hidden from screen readers, form marks the missing field, says what is wrong and moves focus to it; spam trap field for the form service.
+- SEO: keyword title (66 chars) and description (144), Twitter tags, apple-touch-icon and logo.png, one JSON-LD graph (Organization + ProfessionalService with every service and plan, WebSite, FAQPage) built from the page's own words so it can't drift; sitemap lastmod.
+- AI assistants: `llms.txt` built from the page (summary, services, steps, plans, FAQ, contact); on launch robots.txt welcomes GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and others.
+- UX: `layout` in site.json; the layout switcher disappears and the layout is fixed once `launch` is true. "People usually come to us asking" became "Good questions to bring to a first call" so it makes no claim about past clients.

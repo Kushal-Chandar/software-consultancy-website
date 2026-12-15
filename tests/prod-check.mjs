@@ -23,7 +23,12 @@ for(const theme of ['dark','light']){
   const ext=[...html.matchAll(/(?:src|href)="(https?:[^"]+)"/g)].map(m=>new URL(m[1]).host);ok('outside hosts: '+[...new Set(ext)].join(', '));
   const head=d.head;for(const [sel,name] of [['title','title'],['meta[name=description]','description'],['link[rel=canonical]','canonical'],['meta[property="og:image"]','og:image'],['meta[name=viewport]','viewport'],['link[rel=icon]','favicon'],['html[lang]','lang']]){(d.querySelector(sel))?0:bad('missing '+name)}
   const og=d.querySelector('meta[property="og:image"]').content;/^https:\/\//.test(og)?ok('share image link is absolute'):bad('share image link not absolute');
-  try{JSON.parse(d.querySelector('script[type="application/ld+json"]')?.textContent||'{}');ok('structured data parses')}catch(e){bad('structured data '+e.message)}
+  try{const g=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];const fq=g.find(x=>x['@type']==='FAQPage');const n=d.querySelectorAll('.faq details').length;
+   (fq&&fq.mainEntity.length===n?ok:bad)('structured data parses; FAQ schema has '+(fq?fq.mainEntity.length:0)+' of '+n+' questions');
+   const o=g.find(x=>[].concat(x['@type']).includes('Organization'));(o&&o.hasOfferCatalog.itemListElement.length>=9?ok:bad)('organisation schema lists '+(o?o.hasOfferCatalog.itemListElement.length:0)+' services and plans')}catch(e){bad('structured data '+e.message)}
+  const tl=d.title.length,dl=d.querySelector('meta[name=description]').content.length;(tl<=70?ok:bad)('title '+tl+' characters');(dl>=110&&dl<=160?ok:bad)('description '+dl+' characters');
+  fs.existsSync(new URL('../llms.txt',import.meta.url))?ok('llms.txt present'):bad('llms.txt missing');
+  const svgs=[...d.querySelectorAll('button svg,a svg')].filter(x=>x.getAttribute('aria-hidden')!=='true');svgs.length?bad(svgs.length+' icons inside buttons or links not hidden from screen readers'):ok('icons inside buttons and links are hidden from screen readers');
   ok('page size '+(Buffer.byteLength(html)/1024).toFixed(0)+' KB, gzip about '+(require('zlib').gzipSync(html).length/1024).toFixed(0)+' KB');
  }
 }

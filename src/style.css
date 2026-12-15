@@ -243,6 +243,12 @@ html[data-theme=light] #principle .sec-h:before,html[data-theme=light] #services
 .direct{margin-top:34px;border-top:1px solid var(--line);max-width:30rem}
 .direct div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;flex-wrap:wrap}
 .direct span:first-child{color:var(--mute)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done.err #copy{display:none}
+[aria-invalid=true]{border-color:var(--acc)!important}
+@media (max-width:560px){.hero h1{font-size:12vw}}
+@media (max-width:400px){.hdr .wrap{gap:12px}.tools{gap:6px}.brand{gap:8px;font-size:15px}}
+@media (pointer:coarse){.iconbtn{width:44px;height:44px}.btn.small{height:44px}.faq summary{min-height:44px}}
 .direct a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 55%,transparent);text-underline-offset:4px}
 .direct a:hover{color:var(--acc)}
 .plan .price .ask{color:var(--ink);font-weight:500}
