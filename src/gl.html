@@ -406,8 +406,12 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
  var SCL=[1,1,1.05,0.95,0.86,0.92,1,0.95];
 
  var W=1,H=1,pr=1,halfW=1,halfH=1,narrow=false;
- function resize(){
-  W=innerWidth;H=innerHeight;if(W<1||H<1)return;
+ var lastW=0,lastH=0;
+ function resize(force){
+  /* size to the canvas box (100lvh), not innerHeight: on phones innerHeight changes every
+     time the address bar slides in or out, which made the shapes grow and shrink while scrolling */
+  W=canvas.clientWidth||innerWidth;H=canvas.clientHeight||innerHeight;if(W<1||H<1)return;
+  if(force!==true&&W===lastW&&H===lastH)return;lastW=W;lastH=H;
   chk=30;
   pr=Math.min(devicePixelRatio||1,lowQ?1:(small?1.5:1.75));
   /* never ask for a buffer bigger than this GPU allows */
@@ -549,7 +553,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
   try{composer.render()}catch(e){kill(e);return}
   if(chk>0){chk--;if(GLC.getError&&GLC.getError()!==0){if(++errFrames>=3){kill('GPU errors');return}}else errFrames=0}
   /* adaptive quality: drop resolution on slow machines */
-  if(!lowQ&&introStart!==null){perfN++;if(perfN>40&&perfN<=160)perfSum+=dt;if(perfN===160&&perfSum/120>0.026){lowQ=true;if(perfSum/120>0.034){linesOff=true;if(lines)lines.visible=false}resize()}}
+  if(!lowQ&&introStart!==null){perfN++;if(perfN>40&&perfN<=160)perfSum+=dt;if(perfN===160&&perfSum/120>0.026){lowQ=true;if(perfSum/120>0.034){linesOff=true;if(lines)lines.visible=false}resize(true)}}
   if(!ready){ready=true;mark('gl-ready');window.__glReady=true;beginIntro();body.classList.remove('no-gl');body.classList.add('gl-on');window.dispatchEvent(new Event('gl:ready'));(function(fn){if(window.requestIdleCallback)requestIdleCallback(fn,{timeout:2600});else setTimeout(fn,1400)})(function(){try{var t1=performance.now();buildLines();window.__linesMs=performance.now()-t1}catch(e){if(window.console)console.warn('lines off',e)}})}
   requestAnimationFrame(loop);
  }
