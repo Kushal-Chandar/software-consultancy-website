@@ -105,15 +105,14 @@
  function onScroll(){var y=scrollY,h=root.scrollHeight-innerHeight;hdr.classList.toggle('scrolled',y>20);pg.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')'}
  addEventListener('scroll',onScroll,{passive:true});onScroll();
 
- // sample projects (placeholders)
- var P=[
-  ['Field sensor gateway','Firmware and a dashboard for a fleet of low-power sensors.','var(--c-fw)','Firmware · BLE · Cloud','chip'],
-  ['Motor controller board','A 4-layer board, from schematic to the first working batch.','var(--c-hw)','Hardware · PCB · DFM','pcb'],
-  ['Ops tools','Internal tools that turned a weekly manual report into a few minutes.','var(--c-sw)','Software · APIs','code'],
-  ['Support agent setup','Model routing and evals for a support team.','var(--c-ai)','AI setup · Agents · Evals','loop'],
-  ['Launch film','A 60-second explainer with AI visuals and a human edit.','var(--c-vid)','AI video · Script · Edit','play'],
-  ['Monthly AI care','Ongoing tuning and model swaps for a small team.','var(--c-ai)','AI care · Tokens','loop']
+ // PROJECTS: add real ones here, newest first. The Work section and its menu link only appear once this list has one.
+ // media: a photo (.jpg .png .webp) or a short silent loop (.mp4 .webm) next to index.html, e.g. 'work/motor-board.mp4'. Leave it out to use a line drawing.
+ // kind: sw, fw, hw, ai or vid. result: one line on what changed for the client.
+ var PROJECTS=[
+  // {title:'Motor controller board',result:'Four-layer board, working on the first factory batch.',tags:['Hardware','PCB'],kind:'hw',media:'work/motor-board.jpg'},
  ];
+ var KIND={sw:['var(--c-sw)','code'],fw:['var(--c-fw)','chip'],hw:['var(--c-hw)','pcb'],ai:['var(--c-ai)','loop'],vid:['var(--c-vid)','play']};
+ function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  var art={
   chip:'<svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="120" y="60" width="80" height="80" rx="6"/><rect x="142" y="82" width="36" height="36"/>'+Array.from({length:6},function(_,i){var x=128+i*13;return '<path d="M'+x+' 60v-16M'+x+' 140v16M120 '+(68+i*13)+'h-16M200 '+(68+i*13)+'h16"/>'}).join('')+'</svg>',
   pcb:'<svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="40" y="30" width="240" height="140" rx="8"/><path d="M60 60h60l20 20h80M60 100h40l30-30h60M70 140h90l20-20h70M220 80v50"/><circle cx="60" cy="60" r="4"/><circle cx="60" cy="100" r="4"/><circle cx="70" cy="140" r="4"/><rect x="200" y="50" width="50" height="30"/></svg>',
@@ -122,10 +121,15 @@
   play:'<svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="70" y="44" width="180" height="112" rx="8"/><path d="M148 82v36l30-18z" fill="currentColor"/><path d="M90 140h140"/><circle cx="130" cy="140" r="4" fill="currentColor"/></svg>'
  };
  var g=document.getElementById('workgrid'),out='';
- P.forEach(function(p,i){
-  out+='<article class="proj rv" style="--c:'+p[2]+';--d:'+(i%3)+'"><div class="art"><span class="ph">Sample</span>'+art[p[4]]+'</div><h3>'+p[0]+'</h3><p>'+p[1]+'</p><div class="meta">'+p[3]+'</div></article>';
+ PROJECTS.forEach(function(p,i){
+  var k=KIND[p.kind]||KIND.sw,m=p.media||'',media;
+  if(/\.(mp4|webm)$/i.test(m))media='<video src="'+esc(m)+'" muted loop playsinline autoplay preload="metadata" aria-label="'+esc(p.title)+'"></video>';
+  else if(m)media='<img src="'+esc(m)+'" alt="'+esc(p.title)+'" loading="lazy">';
+  else media=art[k[1]];
+  out+='<article class="proj rv" style="--c:'+k[0]+';--d:'+(i%3)+'"><div class="art'+(m?' media':'')+'">'+media+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.result)+'</p><ul class="ptags">'+(p.tags||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></article>';
  });
  g.innerHTML=out;
+ if(PROJECTS.length){document.getElementById('work').hidden=false;var wl=document.querySelector('.nav a[href="#work"]');if(wl)wl.hidden=false}
 
  // fade things in as they scroll into view
  root.classList.add('ready');window.__siteReady=true;

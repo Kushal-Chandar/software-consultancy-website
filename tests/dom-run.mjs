@@ -1,7 +1,7 @@
 import {JSDOM} from 'jsdom';
 import fs from 'fs';
 import * as THREEreal from 'three';
-const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const html=fs.readFileSync(process.env.PAGE||new URL('../index.html',import.meta.url),'utf8');
 const dom=new JSDOM(html,{pretendToBeVisual:true,url:'https://example.test/',runScripts:'outside-only'});
 const w=dom.window,d=w.document;const errs=[];
 w.matchMedia=(q)=>({matches:/hover:hover|pointer:fine|dark/.test(q),addEventListener(){},removeEventListener(){}});
@@ -38,5 +38,6 @@ for(const L of ['centred','stage','editorial','split']){d.getElementById('pal').
  const sw=d.getElementById('software'),fw=d.getElementById('firmware'),hero=d.getElementById('top');
  console.log('layout',d.documentElement.dataset.layout,w.localStorage.getItem('rel-layout'),'name',d.getElementById('layname').textContent,'hero',hero.dataset.side,hero.dataset.y,hero.dataset.fade,'sw',sw.dataset.side,sw.dataset.y,'fw',fw.dataset.side,'checked',d.querySelector('[data-l='+L+']').getAttribute('aria-checked'));}
 console.log('bignums',d.querySelectorAll('.bignum').length,'lays',d.querySelectorAll('[data-l]').length);
+console.log('work hidden',d.getElementById('work').hidden,'cards',d.querySelectorAll('.proj').length,'videos',d.querySelectorAll('.proj video').length,'first',d.querySelector('.proj h3')&&d.querySelector('.proj h3').innerHTML,'tags',d.querySelectorAll('.chapter .tags li').length);
 console.log('errors',errs.slice(0,8));
 process.exit(0);

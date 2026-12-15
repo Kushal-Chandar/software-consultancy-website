@@ -363,3 +363,13 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  .mcta.show{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
 }
 @media (prefers-reduced-motion:reduce){.mcta{transition:none}}
+
+/* show more, say less: short tag chips under each service instead of bullet lists */
+.chapter ul.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;border-top:0}
+.chapter ul.tags li{display:block;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.chapter ul.tags li:before{display:none}
+/* project cards: the picture or clip does the talking */
+.proj .art.media{display:block}
+.proj .art.media img,.proj .art.media video{width:100%;height:100%;object-fit:cover;display:block}
+.proj .ptags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.proj .ptags li{font-size:12.5px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 10px}

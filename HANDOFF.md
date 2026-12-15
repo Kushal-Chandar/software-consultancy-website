@@ -96,3 +96,7 @@ Checked: jsdom test (15 palettes switch, 4 layouts, no errors), shaders parse. T
 - Ember is now the only colour theme (Kushal's pick). The colour swatches are gone from the menu; the button opens the layout picker only. Old palettes are in git history.
 - Light mode: lilac paper background, particles in a deep violet ink, drawn smaller (84%) with a softer edge so they read as ink rather than dust. Nothing seen on a real GPU yet; check it on a screen.
 - Copy rewritten against the humanizer skill (github.com/blader/humanizer): no forced lists of three, no one-line aphorism closers, no bold mini-slogans, plain headings that say what the section is.
+
+### Dec 15, night: talk less, show more
+- Copy cut hard: one-line hero, one line per service with tag chips instead of bullet lists, shorter steps, plans, about and FAQ (6 questions down to 4).
+- The made-up sample projects are gone. Add real ones to `PROJECTS` in src/ui.html (title, one-line result, tags, kind, and a photo or short silent loop in a `work/` folder). The Work section and its menu link appear by themselves once the list has one.

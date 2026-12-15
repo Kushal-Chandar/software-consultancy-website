@@ -416,6 +416,16 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  .mcta.show{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
 }
 @media (prefers-reduced-motion:reduce){.mcta{transition:none}}
+
+/* show more, say less: short tag chips under each service instead of bullet lists */
+.chapter ul.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;border-top:0}
+.chapter ul.tags li{display:block;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.chapter ul.tags li:before{display:none}
+/* project cards: the picture or clip does the talking */
+.proj .art.media{display:block}
+.proj .art.media img,.proj .art.media video{width:100%;height:100%;object-fit:cover;display:block}
+.proj .ptags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.proj .ptags li{font-size:12.5px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
 </style>
 </head>
 <body>
@@ -471,7 +481,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <div class="copy">
    <span class="label rv">Software · Firmware · Hardware · AI</span>
    <h1><span class="l"><span>Pre-AI principles.</span></span><span class="l"><span>Post-AI speed.</span></span></h1>
-   <p class="sub rv" style="--d:3">We're a small engineering lab in India working with founders and product teams on software, firmware, circuit boards and AI. We plan carefully, and AI tools help us get a working version to you sooner.</p>
+   <p class="sub rv" style="--d:3">Software, firmware, circuit boards and AI for founders and product teams.</p>
    <div class="cta rv" style="--d:4">
     <a class="btn primary" href="#contact">Book a consultation <span class="arr">→</span></a>
     <a class="btn" href="#services">What we do</a>
@@ -484,7 +494,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
 
 <section class="manifesto" id="manifesto" data-scene="0" data-side="0" data-fade="0.35" aria-label="How we think about AI">
  <div class="mstick"><div class="wrap">
-  <p class="mtext" id="mtext">People still write the spec, draw the schematic, test on a real bench and read every line before it ships. <em>AI makes each of those steps quicker.</em></p>
+  <p class="mtext" id="mtext">People design it, test it and review it. <em>AI makes it quicker.</em></p>
  </div></div>
 </section>
 
@@ -509,8 +519,8 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <span class="bignum" aria-hidden="true">01</span>
   <span class="num rv">01 Software</span>
   <h2 class="rv">Web apps, APIs and internal tools.</h2>
-  <p class="lead rv">Including the code that connects your systems to each other. We agree the design with you before writing code, then ship in small pieces you can try each week.</p>
-  <ul class="rv"><li>A person reviews and tests every change</li><li>Code, docs and deploys stay in your own accounts</li></ul>
+  <p class="lead rv">Designed with you first, shipped in small pieces you can try each week.</p>
+  <ul class="tags rv"><li>Web apps</li><li>APIs</li><li>Integrations</li><li>Internal tools</li></ul>
  </div></div>
 </section>
 
@@ -519,8 +529,8 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <span class="bignum" aria-hidden="true">02</span>
   <span class="num rv">02 Firmware</span>
   <h2 class="rv">Firmware for devices out in the world.</h2>
-  <p class="lead rv">Drivers, real-time tasks and power budgets for the chip itself. Over-the-air updates are written so a bad one can roll back instead of leaving a device dead.</p>
-  <ul class="rv"><li>First board bring-up through to production</li><li>Low-power modes measured on the actual hardware</li><li>Tested on real boards as well as in a simulator</li><li>Update and rollback built in from the start</li></ul>
+  <p class="lead rv">Drivers, real-time tasks and updates that can roll back.</p>
+  <ul class="tags rv"><li>Embedded C</li><li>RTOS</li><li>Low power</li><li>OTA updates</li></ul>
  </div></div>
 </section>
 
@@ -529,8 +539,8 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <span class="bignum" aria-hidden="true">03</span>
   <span class="num rv">03 Hardware design</span>
   <h2 class="rv">Schematics and PCB layout.</h2>
-  <p class="lead rv">We choose parts for price, stock and how long they'll stay in production, so your first factory run has fewer surprises.</p>
-  <ul class="rv"><li>Build files a factory can work from without questions</li><li>We power up and debug the first boards on our own bench</li></ul>
+  <p class="lead rv">Parts chosen for price and stock, first boards debugged on our bench.</p>
+  <ul class="tags rv"><li>Schematics</li><li>PCB layout</li><li>Bring-up</li><li>DFM</li></ul>
  </div></div>
 </section>
 
@@ -539,8 +549,8 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <span class="bignum" aria-hidden="true">04</span>
   <span class="num rv">04 AI setups</span>
   <h2 class="rv">AI set up around how your team works.</h2>
-  <p class="lead rv">We look at where your team's hours go, choose a model for each step and connect it to the tools you already use. Smaller models do the routine work, which keeps the token bill down.</p>
-  <ul class="rv"><li>Set up once and handed over with docs</li><li>Or looked after every month: tuning, model updates and spend tracking</li></ul>
+  <p class="lead rv">The right model for each step, wired into the tools you already use.</p>
+  <ul class="tags rv"><li>Workflows</li><li>Agents</li><li>Model choice</li><li>Token spend</li></ul>
  </div></div>
 </section>
 
@@ -549,8 +559,8 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <span class="bignum" aria-hidden="true">05</span>
   <span class="num rv">05 AI videos</span>
   <h2 class="rv">AI videos, written and cut by a person.</h2>
-  <p class="lead rv">Explainers, launch films and short clips. AI generates the visuals and voice, and a person writes the script, directs and does the final edit.</p>
-  <ul class="rv"><li>Script and storyboard agreed before anything is generated</li><li>Edited by hand for pacing, sound and your brand</li></ul>
+  <p class="lead rv">AI makes the visuals and voice. A person writes, directs and edits.</p>
+  <ul class="tags rv"><li>Explainers</li><li>Launch films</li><li>Short clips</li></ul>
  </div></div>
 </section>
 
@@ -559,20 +569,20 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <div class="sec-h center">
    <span class="label rv">The name</span>
    <h2 class="rv">Where the name comes from.</h2>
-   <p class="rv">In a digital circuit, a signal has to be steady before the clock's rising edge arrives, and on the edge everything switches together. We work the same way. We settle the design first and then build quickly.</p>
+   <p class="rv">In a circuit, a signal settles before the clock's rising edge, then everything switches at once. We settle the design, then build fast.</p>
   </div>
   <div class="edge rv">
    <div>
     <span class="label">Before the edge</span>
     <h3>Pre-AI principles</h3>
     <svg class="wave" viewBox="0 0 400 46" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 38h400" opacity=".9"/></svg>
-    <ul><li>We agree what "done" means before any code is written</li><li>Tests, reviews and docs are part of every job</li><li>We keep designs simple and the parts count low</li><li>If something looks risky, you hear about it early</li></ul>
+    <ul><li>Specs before code</li><li>Tests, reviews and docs</li><li>Simple designs</li><li>Risks raised early</li></ul>
    </div>
    <div>
     <span class="label">After the edge</span>
     <h3>Post-AI speed</h3>
     <svg class="wave" viewBox="0 0 400 46" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 38h40l6-30h354"/></svg>
-    <ul><li>AI drafts code, tests and docs, and we edit them</li><li>Prototypes in days, so you can decide with something you can hold</li><li>A model sized for each job, not the biggest one for everything</li><li>A demo every week</li></ul>
+    <ul><li>AI-drafted code, tests and docs</li><li>Prototypes in days</li><li>The right model for each job</li><li>A demo every week</li></ul>
    </div>
   </div>
  </div>
@@ -583,16 +593,15 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <div class="sec-h">
    <span class="label rv">How it works</span>
    <h2 class="rv">Most projects start with a call.</h2>
-   <p class="rv">A lot of product problems are set up before the first line of code or the first board. A consultation is a cheap place to find them.</p>
-  </div>
+     </div>
   <ol class="steps">
-   <li class="rv" style="--d:0"><span class="n">01</span><h3>Tell us the problem</h3><p>A few lines in the form below is plenty. We're happy to sign an NDA first.</p></li>
-   <li class="rv" style="--d:1"><span class="n">02</span><h3>We talk it through</h3><p>You speak with the engineer who'd do the work, and we ask a lot of questions.</p></li>
-   <li class="rv" style="--d:2"><span class="n">03</span><h3>You get a plan in writing</h3><p>What we'd do, the risks, a rough timeline and a price range.</p></li>
-   <li class="rv" style="--d:3"><span class="n">04</span><h3>You decide</h3><p>Build it with us or with another team. You keep the plan either way.</p></li>
+   <li class="rv" style="--d:0"><span class="n">01</span><h3>Tell us the problem</h3><p>A few lines is plenty. NDA first if you like.</p></li>
+   <li class="rv" style="--d:1"><span class="n">02</span><h3>We talk it through</h3><p>With the engineer who'd do the work.</p></li>
+   <li class="rv" style="--d:2"><span class="n">03</span><h3>You get a written plan</h3><p>Approach, risks, timeline and a price range.</p></li>
+   <li class="rv" style="--d:3"><span class="n">04</span><h3>You decide</h3><p>The plan is yours to keep.</p></li>
   </ol>
   <div class="asks rv">
-   <p>People usually show up with something like:</p>
+   <p>Common first questions</p>
    <ul><li>Can this actually be built?</li><li>Is our architecture right?</li><li>It works on the bench, not in the field</li><li>Which chip or stack should we pick?</li><li>Where would AI really help us?</li><li>Our project's stuck. Now what?</li></ul>
   </div>
  </div>
@@ -602,8 +611,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  <div class="wrap">
   <div class="sec-h">
    <span class="label rv">Work</span>
-   <h2 class="rv">Selected projects.</h2>
-   <p class="rv">These six are samples to show the layout <span class="ph">Placeholder</span></p>
+   <h2 class="rv">Recent projects.</h2>
   </div>
   <div class="wgrid" id="workgrid"></div>
  </div>
@@ -614,13 +622,12 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <div class="sec-h">
    <span class="label rv">Pricing</span>
    <h2 class="rv">Ways to work with us.</h2>
-   <p class="rv">If you're not sure which one fits, start with a consultation.</p>
-  </div>
+     </div>
   <div class="plans">
-   <div class="plan first rv" style="--d:0"><span class="tag">Start here</span><h3>Consultation</h3><p class="d">One focused session on your product or problem.</p><div class="price"><span>Per session</span><span class="ph">Price TBD</span></div><ul><li>A call with the engineer who'd do the work</li><li>A written plan with options and risks</li><li>No obligation to build with us</li></ul><a class="btn primary" href="#contact">Book a consultation</a></div>
-   <div class="plan rv" style="--d:1"><span class="tag"></span><h3>Design review</h3><p class="d">A close look at code, firmware or a board you already have.</p><div class="price"><span>Fixed fee</span><span class="ph">Price TBD</span></div><ul><li>Issues ranked by risk, with fixes</li><li>A walkthrough call with your team</li><li>Help with the fixes if you want it</li></ul><a class="btn" href="#contact">Ask for a review</a></div>
+   <div class="plan first rv" style="--d:0"><span class="tag">Start here</span><h3>Consultation</h3><p class="d">One session on your product or problem.</p><div class="price"><span>Per session</span><span class="ph">Price TBD</span></div><ul><li>A call with the engineer who'd do the work</li><li>A written plan with options and risks</li><li>No obligation to build with us</li></ul><a class="btn primary" href="#contact">Book a consultation</a></div>
+   <div class="plan rv" style="--d:1"><span class="tag"></span><h3>Design review</h3><p class="d">A close look at code, firmware or a board.</p><div class="price"><span>Fixed fee</span><span class="ph">Price TBD</span></div><ul><li>Issues ranked by risk, with fixes</li><li>A walkthrough call with your team</li><li>Help with the fixes if you want it</li></ul><a class="btn" href="#contact">Ask for a review</a></div>
    <div class="plan rv" style="--d:2"><span class="tag"></span><h3>Project build</h3><p class="d">Software, firmware or a board, built to a written scope.</p><div class="price"><span>Fixed quote</span><span class="ph">Price TBD</span></div><ul><li>Milestones and risks in writing</li><li>A demo every week</li><li>Everything handed over, with a fix period</li></ul><a class="btn" href="#contact">Discuss a project</a></div>
-   <div class="plan rv" style="--d:3"><span class="tag"></span><h3>AI setup and care</h3><p class="d">AI in your team's real work, set up once or looked after.</p><div class="price"><span>Fixed or monthly</span><span class="ph">Price TBD</span></div><ul><li>Workflow review and model choice</li><li>Agents and automations, built and tested</li><li>Monthly tuning and token tracking</li></ul><a class="btn" href="#contact">Talk about AI</a></div>
+   <div class="plan rv" style="--d:3"><span class="tag"></span><h3>AI setup and care</h3><p class="d">Set up once, or looked after monthly.</p><div class="price"><span>Fixed or monthly</span><span class="ph">Price TBD</span></div><ul><li>Workflow review and model choice</li><li>Agents and automations, built and tested</li><li>Monthly tuning and token tracking</li></ul><a class="btn" href="#contact">Talk about AI</a></div>
   </div>
  </div>
 </section>
@@ -631,7 +638,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <div>
    <span class="label rv">About</span>
    <h2 class="rv" style="margin-top:22px">Who you'll work with.</h2>
-   <p class="rv"><strong data-brand>Rising Edge Labs</strong> was started by Kushal, who works across everything from circuit boards to the cloud and spends a lot of time with AI models and workflows. <span class="ph">Draft bio</span></p>
+   <p class="rv">Kushal works from circuit boards to the cloud, with a lot of time spent on AI models and workflows. <span class="ph">Draft bio</span></p>
    <ul class="facts rv"><li><b>Based in India</b><span>Clients anywhere</span></li><li><b>Silicon to software</b><span>And video, too</span></li><li><b>AI-assisted</b><span>Reviewed by people</span></li></ul>
   </div>
  </div>
@@ -645,12 +652,10 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
    <p class="rv"><span class="ph">Draft answers</span></p>
   </div>
   <div class="faq rv">
-   <details><summary>What happens on the consultation call?<i></i></summary><p>You walk us through the problem and what's already there. We ask questions, sketch a few options and point out the risks. Afterwards you get a short written plan.</p></details>
+   <details><summary>What happens on the consultation call?<i></i></summary><p>You walk us through the problem. We ask questions and sketch options. You get a short written plan afterwards.</p></details>
    <details><summary>Do I have to hire you for the build afterwards?<i></i></summary><p>No. The plan is yours. Use it with us, with another team, or in-house.</p></details>
-   <details><summary>Can you work with our existing team?<i></i></summary><p>Yes. We can review their work, pair with your engineers, or take one part of the stack while your team owns the rest.</p></details>
-   <details><summary>How do you use AI, and does it see our code?<i></i></summary><p>AI helps us draft code, tests and docs faster, and a person reviews everything before it ships. We only use AI tools you've approved for your code and data.</p></details>
+   <details><summary>How do you use AI, and does it see our code?<i></i></summary><p>It drafts, a person reviews everything. We only use AI tools you've approved for your code.</p></details>
    <details><summary>Who owns the work?<i></i></summary><p>You do. Code, design files and docs sit in your accounts from day one.</p></details>
-   <details><summary>Where are you based?<i></i></summary><p>India. We work with clients anywhere and agree overlap hours for your time zone at the start.</p></details>
   </div>
  </div>
 </section>
@@ -659,8 +664,8 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  <div class="wrap cgrid">
   <div>
    <span class="label rv">Book a consultation</span>
-   <h2 class="rv">Tell us what you're building and where you're stuck.</h2>
-   <p class="lead rv">We'll reply with a time to talk. If we're not the right fit, we'll tell you and suggest who might be.</p>
+   <h2 class="rv">Tell us what you're building.</h2>
+   <p class="lead rv">We'll reply with a time to talk.</p>
    <div class="direct rv">
     <div><span>Email</span><span>hello@yourdomain.com <span class="ph">Placeholder</span></span></div>
     <div><span>WhatsApp</span><span><span class="ph">Placeholder</span></span></div>
@@ -807,15 +812,14 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  function onScroll(){var y=scrollY,h=root.scrollHeight-innerHeight;hdr.classList.toggle('scrolled',y>20);pg.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')'}
  addEventListener('scroll',onScroll,{passive:true});onScroll();
 
- // sample projects (placeholders)
- var P=[
-  ['Field sensor gateway','Firmware and a dashboard for a fleet of low-power sensors.','var(--c-fw)','Firmware · BLE · Cloud','chip'],
-  ['Motor controller board','A 4-layer board, from schematic to the first working batch.','var(--c-hw)','Hardware · PCB · DFM','pcb'],
-  ['Ops tools','Internal tools that turned a weekly manual report into a few minutes.','var(--c-sw)','Software · APIs','code'],
-  ['Support agent setup','Model routing and evals for a support team.','var(--c-ai)','AI setup · Agents · Evals','loop'],
-  ['Launch film','A 60-second explainer with AI visuals and a human edit.','var(--c-vid)','AI video · Script · Edit','play'],
-  ['Monthly AI care','Ongoing tuning and model swaps for a small team.','var(--c-ai)','AI care · Tokens','loop']
+ // PROJECTS: add real ones here, newest first. The Work section and its menu link only appear once this list has one.
+ // media: a photo (.jpg .png .webp) or a short silent loop (.mp4 .webm) next to index.html, e.g. 'work/motor-board.mp4'. Leave it out to use a line drawing.
+ // kind: sw, fw, hw, ai or vid. result: one line on what changed for the client.
+ var PROJECTS=[
+  // {title:'Motor controller board',result:'Four-layer board, working on the first factory batch.',tags:['Hardware','PCB'],kind:'hw',media:'work/motor-board.jpg'},
  ];
+ var KIND={sw:['var(--c-sw)','code'],fw:['var(--c-fw)','chip'],hw:['var(--c-hw)','pcb'],ai:['var(--c-ai)','loop'],vid:['var(--c-vid)','play']};
+ function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  var art={
   chip:'<svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="120" y="60" width="80" height="80" rx="6"/><rect x="142" y="82" width="36" height="36"/>'+Array.from({length:6},function(_,i){var x=128+i*13;return '<path d="M'+x+' 60v-16M'+x+' 140v16M120 '+(68+i*13)+'h-16M200 '+(68+i*13)+'h16"/>'}).join('')+'</svg>',
   pcb:'<svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="40" y="30" width="240" height="140" rx="8"/><path d="M60 60h60l20 20h80M60 100h40l30-30h60M70 140h90l20-20h70M220 80v50"/><circle cx="60" cy="60" r="4"/><circle cx="60" cy="100" r="4"/><circle cx="70" cy="140" r="4"/><rect x="200" y="50" width="50" height="30"/></svg>',
@@ -824,10 +828,15 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   play:'<svg viewBox="0 0 320 200" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="70" y="44" width="180" height="112" rx="8"/><path d="M148 82v36l30-18z" fill="currentColor"/><path d="M90 140h140"/><circle cx="130" cy="140" r="4" fill="currentColor"/></svg>'
  };
  var g=document.getElementById('workgrid'),out='';
- P.forEach(function(p,i){
-  out+='<article class="proj rv" style="--c:'+p[2]+';--d:'+(i%3)+'"><div class="art"><span class="ph">Sample</span>'+art[p[4]]+'</div><h3>'+p[0]+'</h3><p>'+p[1]+'</p><div class="meta">'+p[3]+'</div></article>';
+ PROJECTS.forEach(function(p,i){
+  var k=KIND[p.kind]||KIND.sw,m=p.media||'',media;
+  if(/\.(mp4|webm)$/i.test(m))media='<video src="'+esc(m)+'" muted loop playsinline autoplay preload="metadata" aria-label="'+esc(p.title)+'"></video>';
+  else if(m)media='<img src="'+esc(m)+'" alt="'+esc(p.title)+'" loading="lazy">';
+  else media=art[k[1]];
+  out+='<article class="proj rv" style="--c:'+k[0]+';--d:'+(i%3)+'"><div class="art'+(m?' media':'')+'">'+media+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.result)+'</p><ul class="ptags">'+(p.tags||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></article>';
  });
  g.innerHTML=out;
+ if(PROJECTS.length){document.getElementById('work').hidden=false;var wl=document.querySelector('.nav a[href="#work"]');if(wl)wl.hidden=false}
 
  // fade things in as they scroll into view
  root.classList.add('ready');window.__siteReady=true;
