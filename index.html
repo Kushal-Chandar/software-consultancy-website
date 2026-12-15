@@ -508,13 +508,13 @@ html[data-layout=centred] .backdrop:after,html[data-layout=stage] .backdrop:afte
  <div class="cue" aria-hidden="true"></div>
 </section>
 
-<section class="manifesto" id="manifesto" data-scene="0" data-side="0" data-fade="0.2" aria-label="How we think about AI">
+<section class="manifesto" id="manifesto" data-scene="0" data-side="0" data-fade="0.35" aria-label="How we think about AI">
  <div class="mstick"><div class="wrap">
   <p class="mtext" id="mtext">We still write the spec. We still draw the schematic and test on the bench. Someone reads every line before it ships. <em>AI gets it to you sooner.</em></p>
  </div></div>
 </section>
 
-<section class="sec" id="services" data-scene="0" data-side="1" data-fade="0.12">
+<section class="sec" id="services" data-scene="0" data-side="1" data-fade="0.9">
  <div class="wrap">
   <div class="sec-h">
    <span class="label rv"><b>01</b> Services</span>
@@ -580,7 +580,7 @@ html[data-layout=centred] .backdrop:after,html[data-layout=stage] .backdrop:afte
  </div></div>
 </section>
 
-<section class="sec" id="principle" data-scene="0" data-side="0" data-fade="0.1">
+<section class="sec" id="principle" data-scene="0" data-side="0" data-fade="0.3">
  <div class="wrap">
   <div class="sec-h center">
    <span class="label rv"><b>02</b> The name</span>
@@ -604,7 +604,7 @@ html[data-layout=centred] .backdrop:after,html[data-layout=stage] .backdrop:afte
  </div>
 </section>
 
-<section class="sec" id="how" data-scene="0" data-side="-1" data-fade="0.05">
+<section class="sec" id="how" data-scene="0" data-side="-1" data-fade="0.3">
  <div class="wrap">
   <div class="sec-h">
    <span class="label rv"><b>03</b> How it works</span>
@@ -635,7 +635,7 @@ html[data-layout=centred] .backdrop:after,html[data-layout=stage] .backdrop:afte
  </div>
 </section>
 
-<section class="sec" id="plans" data-scene="0" data-side="-1" data-fade="0.05">
+<section class="sec" id="plans" data-scene="0" data-side="-1" data-fade="0.25">
  <div class="wrap">
   <div class="sec-h">
    <span class="label rv"><b>05</b> Pricing</span>
@@ -651,7 +651,7 @@ html[data-layout=centred] .backdrop:after,html[data-layout=stage] .backdrop:afte
  </div>
 </section>
 
-<section class="sec" id="about" data-scene="0" data-side="1" data-fade="0.06">
+<section class="sec" id="about" data-scene="0" data-side="1" data-fade="0.3">
  <div class="wrap about">
   <div class="photo rv">Your photo here<br><span class="ph">Placeholder</span></div>
   <div>
@@ -663,7 +663,7 @@ html[data-layout=centred] .backdrop:after,html[data-layout=stage] .backdrop:afte
  </div>
 </section>
 
-<section class="sec" id="faq" data-scene="0" data-side="0" data-fade="0.05">
+<section class="sec" id="faq" data-scene="0" data-side="0" data-fade="0.25">
  <div class="wrap">
   <div class="sec-h center">
    <span class="label rv"><b>07</b> FAQ</span>
@@ -681,7 +681,7 @@ html[data-layout=centred] .backdrop:after,html[data-layout=stage] .backdrop:afte
  </div>
 </section>
 
-<section class="contact" id="contact" data-scene="6" data-side="0" data-fade="0.3">
+<section class="contact" id="contact" data-scene="6" data-side="0" data-fade="0.9">
  <div class="wrap cgrid">
   <div>
    <span class="label rv"><b>08</b> Book a consultation</span>
@@ -1287,7 +1287,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
  /* post: bloom glow, then a finishing pass (background glow in the scene's colour, lens fringe on fast scroll, vignette, grain) */
  var composer=new EffectComposer(renderer);
  composer.addPass(new RenderPass(scene,camera));
- var bloom=new UnrealBloomPass(new THREE.Vector2(256,256),small?0.34:0.4,0.35,0.78);
+ var bloom=new UnrealBloomPass(new THREE.Vector2(256,256),small?0.42:0.6,0.4,0.72);
  composer.addPass(bloom);
  composer.addPass(new OutputPass());
  var FIN={
@@ -1447,7 +1447,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
    }
    tintCur=lerp3(tintCur,tg,Math.min(1,dt*4));FU.uTintA.value.set(tintCur[0],tintCur[1],tintCur[2]);
    var ox,oy,fit;
-   if(narrow){ox=0;oy=(A.ch!=null||B.ch!=null)?halfH*0.3*lerp(A.ch!=null?1:0,B.ch!=null?1:0,te):0;fit=Math.min(1,halfW/2.9);var q=theme==='light'?0.4:0.1;fade*=lerp(A.ch!=null?0.9:q,B.ch!=null?0.9:q,te)*(theme==='light'?0.8:1)}
+   if(narrow){ox=0;oy=(A.ch!=null||B.ch!=null)?halfH*0.3*lerp(A.ch!=null?1:0,B.ch!=null?1:0,te):0;fit=Math.min(1,halfW/2.9);var q=theme==='light'?0.4:0.1;fade=Math.min(fade,0.2+0.7*lerp(A.ch!=null?1:0,B.ch!=null?1:0,te));/* phones keep the calm text sections even though desktop is stronger again */fade*=lerp(A.ch!=null?0.9:q,B.ch!=null?0.9:q,te)*(theme==='light'?0.8:1)}
    else{ox=side*halfW*0.42;oy=0;fit=Math.min(1.08,halfW*0.55/2.6,halfH/2.7)}
    oy+=lerp(A.y,B.y,te)*halfH;if(A.s===7||B.s===7)fit=lerp(A.s===7?Math.min(1,halfW/4):fit,B.s===7?Math.min(1,halfW/4):fit,te);
    if(A.s===6&&B.s===6){fit=Math.max(fit,0.9)}
@@ -1457,7 +1457,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
    var k=Math.min(1,dt*5);
    offCur[0]+=(ox-offCur[0])*k;offCur[1]+=(oy-offCur[1])*k;sclCur+=(scl*fit-sclCur)*k;fadeCur+=(fade-fadeCur)*k;
    rotCur=tr;
-   U.uFade.value=fadeCur*(theme==='light'?0.85:0.85);window.__dbg=[fadeCur];
+   U.uFade.value=fadeCur*(theme==='light'?1:0.95);window.__dbg=[fadeCur];
    chapterUI(A,B,t);
    var dom=hovOn?hTo:(t<0.5?A.s:B.s);
    if(dom!==lastDom){if(lastDom>=0&&!reduce&&U.uIntro.value>=1&&now-lastPulse>900){U.uShock.value.set(offCur[0],offCur[1],0.75,U.uClock.value);lastPulse=now}lastDom=dom}
