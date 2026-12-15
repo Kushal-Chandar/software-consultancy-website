@@ -1,0 +1,76 @@
+# Handoff: Rising Edge Labs site (Dec 15, 2026)
+
+Read `CLAUDE.md` first. This file covers what changed since the original handoff, what was checked, and what is still open.
+
+## Branches and commits
+
+| Branch | Commit | What |
+|---|---|---|
+| `main` | `b0ef638` | First commit: whole site, tests, `noindex` while content is placeholder |
+| `main` | `4a23694` | CLAUDE.md note about the GitHub remote and Pages |
+| `main` | `e8f65d5` | Phone readability pass (field strength behind text, `tests/phone-sweep.py`) |
+| `handover-palettes` | `5056002` | Five earlier palettes added (Ember, Aurora, Graphite, Ultraviolet, Glacier) |
+| `handover-palettes` | this file | HANDOFF.md |
+
+`main` is what GitHub Pages serves. The palette branch is not merged and not live.
+
+## What changed since the original handoff
+
+- **3D safety on every device** (`src/gl.html`): pixel ratio capped to GPU texture and renderbuffer limits, `kill()` falls back to the plain backdrop on repeated GL errors, shapes build one per task so text paints first.
+- **Readability over the 3D**: bloom 0.4, grain cut, per-section `data-fade` values, soft reading pads, `--soft` colour for small text (`src/style.css`, `src/body.html`).
+- **Phones**: sections without `data-chapter` get field strength x0.1 in dark and x0.4 in light (a further x0.8 in light). Manifesto fade 0.2, contact fade 0.3. Constellation lines are off on phones.
+- **Text**: humanizer edits in `src/body.html`. The Work section is hidden until there are real projects.
+- **Accessibility**: colour panel is a dialog with radio groups and keyboard support, bigger touch targets, focus rings.
+- **Head and SEO**: favicon, Open Graph tags, `og.png`, JSON-LD, `robots.txt`. The page is `noindex` and `robots.txt` disallows all until launch. Remove both at launch.
+- **Security**: SRI hash on the Lenis script, referrer meta tag.
+- **Form**: `FORM_ENDPOINT` in `src/ui.html`, empty means preview only.
+- **Palettes**: five added (below).
+
+## Where things are
+
+- Palettes: `src/palettes.py`. Each entry has a label, blurb, two swatch colours, then dark and light values in the key order `K`. Display order is `ORDER`; the new five come after Monochrome. Allowed keys are also listed in the regex in `src/boot.html`. Palette sources: `archive/concept-a-v4.html` (Ember) and `archive/concept-a-v6.html` (the other four).
+- Build: `uv run python src/build.py` rebuilds `index.html`.
+- Tests (all in `tests/`):
+  - `npm test` in `tests/`: shader parse check and jsdom smoke test. Reports `glReady true` and `errors []`.
+  - `device-stress.py`: 7 device cases (small GPU limits, 4K at 3x, 320px, no WebGL, GPU errors). Needs the local server and a Chromium path in `EXE`.
+  - `phone-sweep.py`: phone screenshots of every section, dark and light. It waits for the field strength (`window.__dbg[0]`) to settle.
+- Local server: `uv run python -m http.server 8080` in the repo root.
+- Run Python with `uv`, never `python` or `pip`.
+
+## What was checked and how
+
+All in headless Chromium with software 3D (about 1 frame per second), so timings are pessimistic and screenshots must wait for fades to settle.
+
+- **Live site** (`https://kushal-chandar.github.io/software-consultancy-website/`, built from `main`): loaded at 1440x900 and at a 390x844 touch phone. 3D ran (`gl-on`, ready), no console errors, no failed requests, Work section hidden. Looked at three screenshots per size.
+- **Phone**: emulated iPhone viewport with touch, scrolled every section in dark and light, no sideways overflow. Fixed the findings listed above and re-shot. The last change (contact fade 0.3) was verified by numbers and tests, not re-shot.
+- **Contrast and touch targets**: axe sweep over layouts x palettes x themes with 3D off. 64 combinations on the original eight: 0 violations. 40 combinations on the five new palettes: 0 violations.
+- **Palettes by eye**: hero only, dark and light, desktop width.
+- **Lighthouse** (earlier today): accessibility 100, SEO 100, best practices 96 to 100, performance 50 to 60 (noisy on a shared machine).
+- **Keyboard**: colour panel opens, arrows move, Escape returns focus.
+- Device stress: all 7 cases correct. jsdom test: no errors.
+
+## Still broken or untested
+
+- New palettes: only the hero was looked at. Not checked on phone, in the service chapters, the form or the palette menu (13 entries now, may not fit a small screen). Ember, Graphite and Ultraviolet glow brightly in dark; readability over the 3D is not measured for any of them.
+- The "text over live 3D" contrast measurement has not been re-run since the latest fade and bloom changes. Last result: 2 of 352 dark samples below 4.5:1, worst 4.0:1.
+- Light mode: Kushal said it looked "a little weird" earlier. The fixes since then are not confirmed by Kushal. Ask which part.
+- No real iPhone, Android phone, Safari or Firefox test. Kushal's own Firefox showed WebGL buffer-size errors earlier; the cap and fallback were added but the fix is not confirmed there.
+- Inside the claude.ai preview frame: not opened from the CLI.
+- Centred and Stage layouts: hero shape moved up, only partly re-checked by eye.
+- `src/__pycache__/palettes.cpython-312.pyc` is tracked by mistake. Remove it and add `__pycache__/` to `.gitignore`.
+- No-3D fallback backdrop (`body.no-gl`) is still a plain gradient and needs a redesign once the look is final.
+- GitHub: the default branch on the remote may still say `master` (empty). Pages must deploy from `main`; the owner sets both in repo Settings.
+
+## Open decisions (Kushal's)
+
+- Which palettes to keep. 13 is probably too many for a public review; pick a shortlist. Midnight stays the default until told otherwise.
+- Default layout. Split was chosen on Kushal's behalf.
+- Whether and how to collect reviewer picks (a small feedback note or form on the page).
+- Real content, never invented: contact email, WhatsApp, calendar link, prices, bio and photo, social links, FAQ answers, real sample projects.
+- Form endpoint (Formspree, Web3Forms or own backend).
+- Domain and hosting. `risingedgelabs.com` was about $11.81 a year on Porkbun on Dec 15. Not bought, nothing deployed beyond the GitHub Pages review copy. Do not buy or deploy without Kushal's say-so.
+- At launch: remove `noindex` and the `Disallow`, add canonical, sitemap, `og:url`, absolute `og:image`, real JSON-LD details.
+
+## Do not publish
+
+`docs/company-setup.md` (personal research) is git-ignored and must stay out of this public repo.
