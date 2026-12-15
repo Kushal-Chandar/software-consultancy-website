@@ -253,18 +253,18 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
   ' colr=mix(colr,uAcc*uHDR,max(acc,pulse*0.9));',
   ' colr+=uAcc*uHDR*0.5*(near*0.9+ring*1.2)*(1.-uLight);',
   ' colr=mix(colr,uAcc,clamp(near*0.6+ring*0.9,0.,1.)*uLight);',
-  ' vC=colr;',
-  ' float a=(0.6+0.4*sin(uTime*1.3+rnd.x*40.))*(0.55+0.45*rnd.w);',
+  ' vC=colr*(1.-0.15*uLight);',
+  ' float a=(0.6+0.4*sin(uTime*1.3+rnd.x*40.))*(0.55+0.45*rnd.w);a=mix(a,0.72+0.28*a,uLight);',
   ' vA=mix(a,1.,max(pulse,ring))*uFade*(k*k);',
   ' float blur=clamp(abs(-mv.z-uFocus)*0.28,0.,1.4);vB=blur;',
-  ' vA*=1./(1.+blur*blur*0.8);',
+  ' vA*=1./(1.+blur*blur*mix(0.8,0.5,uLight));',
   ' vA*=smoothstep(0.35,1.8,-mv.z)*mix(1.,exp(-max(0.,-mv.z-uFocus)*0.32),uFog);',
   ' gl_PointSize=uSize*(0.55+0.9*rnd.w)*(1.+pulse*0.9+acc*0.7+ring*0.9+near*0.8+blur*0.6)*uScale/max(0.2,-mv.z);gl_PointSize=min(gl_PointSize,72.);',
   '}'].join('\n');
  var fs=[
   'uniform float uLight,uGain;varying vec3 vC;varying float vA;varying float vB;',
   'void main(){vec2 q=gl_PointCoord-0.5;float d=length(q);if(d>0.5)discard;',
-  ' float core=1.-smoothstep(0.12+vB*0.07,0.27+vB*0.1,d);\n float a=uLight>0.5?((1.-smoothstep(max(0.1,0.2-vB*0.06),0.34,d))*0.82+(1.-smoothstep(0.3,0.5,d))*0.1):(core+exp(-d*d*26./(1.+vB*1.6))*0.34)*uGain;',
+  ' float core=1.-smoothstep(0.12+vB*0.07,0.27+vB*0.1,d);\n float a=uLight>0.5?((1.-smoothstep(max(0.1,0.2-vB*0.06),0.34,d))*0.95+(1.-smoothstep(0.3,0.5,d))*0.14):(core+exp(-d*d*26./(1.+vB*1.6))*0.34)*uGain;',
   ' gl_FragColor=vec4(vC,a*vA);}'].join('\n');
  var mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,depthTest:false});
  var pts=new THREE.Points(geo,mat);pts.frustumCulled=false;
@@ -382,13 +382,13 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
   readPal();
   U.uAcc.value.set(ACC);U.uC3.value.set(ACC);
   U.uHDR.value=light?1:3.2;
-  U.uSize.value=(small?0.027:0.022)*(light?0.84:1);/* light: smaller dots read as ink, not dust */
+  U.uSize.value=(small?0.027:0.022)*(light?1.05:1);/* light: no glow to carry the shape, so dots stay full size and solid */
   renderer.setClearColor(BG,1);
   bloom.enabled=!light;
   var b=hex3(ACC);FU.uTintB.value.set(b[0],b[1],b[2]);
   SU.uS1.value.set(BASE.dark);SU.uS2.value.set(COOL);
   starMat.blending=light?THREE.NormalBlending:THREE.AdditiveBlending;starMat.needsUpdate=true;
-  if(lineMat){lineMat.blending=light?THREE.NormalBlending:THREE.AdditiveBlending;LU.uLineA.value=light?0.2:0.34;lineMat.needsUpdate=true}
+  if(lineMat){lineMat.blending=light?THREE.NormalBlending:THREE.AdditiveBlending;LU.uLineA.value=light?0.28:0.34;lineMat.needsUpdate=true}
   mat.needsUpdate=true;
  }
  applyTheme();

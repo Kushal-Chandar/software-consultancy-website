@@ -196,21 +196,21 @@
    <p class="rv">Not sure where to start? A consultation is the cheapest way to find out what you need.</p>
      </div>
   <div class="plans">
-   <div class="plan first rv" style="--d:0"><span class="tag">Start here</span><h3>Consultation</h3><p class="d">One focused session on your product or problem.</p><div class="price"><span>Per session</span><span class="ph">Price TBD</span></div><ul><li>A call with the engineer who'd do the work</li><li>A written plan with options and risks</li><li>No obligation to build with us</li></ul><a class="btn primary" href="#contact">Book a consultation</a></div>
-   <div class="plan rv" style="--d:1"><span class="tag"></span><h3>Design review</h3><p class="d">A second opinion on code, firmware or a board you already have.</p><div class="price"><span>Fixed fee</span><span class="ph">Price TBD</span></div><ul><li>Problems ranked by how much they could hurt</li><li>A walkthrough call with your team</li><li>Help with the fixes if you want it</li></ul><a class="btn" href="#contact">Ask for a review</a></div>
-   <div class="plan rv" style="--d:2"><span class="tag"></span><h3>Project build</h3><p class="d">Software, firmware or a board, built to a written scope.</p><div class="price"><span>Fixed quote</span><span class="ph">Price TBD</span></div><ul><li>Milestones and risks in writing</li><li>A demo every week</li><li>Everything handed over, plus a period for fixes</li></ul><a class="btn" href="#contact">Discuss a project</a></div>
-   <div class="plan rv" style="--d:3"><span class="tag"></span><h3>AI setup and care</h3><p class="d">AI in your team's daily work, set up once or looked after monthly.</p><div class="price"><span>Fixed or monthly</span><span class="ph">Price TBD</span></div><ul><li>We find the work AI can take off your team</li><li>Set up and tested in your own tools</li><li>Monthly check-ups so costs don't creep up</li></ul><a class="btn" href="#contact">Talk about AI</a></div>
+   <div class="plan first rv" style="--d:0"><span class="tag">Start here</span><h3>Consultation</h3><p class="d">One focused session on your product or problem.</p><div class="price"><span>Per session</span>{{PRICE:consultation}}</div><ul><li>A call with the engineer who'd do the work</li><li>A written plan with options and risks</li><li>No obligation to build with us</li></ul><a class="btn primary" href="#contact">Book a consultation</a></div>
+   <div class="plan rv" style="--d:1"><span class="tag"></span><h3>Design review</h3><p class="d">A second opinion on code, firmware or a board you already have.</p><div class="price"><span>Fixed fee</span>{{PRICE:review}}</div><ul><li>Problems ranked by how much they could hurt</li><li>A walkthrough call with your team</li><li>Help with the fixes if you want it</li></ul><a class="btn" href="#contact">Ask for a review</a></div>
+   <div class="plan rv" style="--d:2"><span class="tag"></span><h3>Project build</h3><p class="d">Software, firmware or a board, built to a written scope.</p><div class="price"><span>Fixed quote</span>{{PRICE:build}}</div><ul><li>Milestones and risks in writing</li><li>A demo every week</li><li>Everything handed over, plus a period for fixes</li></ul><a class="btn" href="#contact">Discuss a project</a></div>
+   <div class="plan rv" style="--d:3"><span class="tag"></span><h3>AI setup and care</h3><p class="d">AI in your team's daily work, set up once or looked after monthly.</p><div class="price"><span>Fixed or monthly</span>{{PRICE:ai}}</div><ul><li>We find the work AI can take off your team</li><li>Set up and tested in your own tools</li><li>Monthly check-ups so costs don't creep up</li></ul><a class="btn" href="#contact">Talk about AI</a></div>
   </div>
  </div>
 </section>
 
 <section class="sec" id="about" data-scene="0" data-side="1" data-fade="0.3">
  <div class="wrap about">
-  <div class="photo rv">Your photo here<br><span class="ph">Placeholder</span></div>
+  {{PHOTO}}
   <div>
    <span class="label rv">About</span>
    <h2 class="rv" style="margin-top:22px">Who you'll work with.</h2>
-   <p class="rv"><strong data-brand>Rising Edge Labs</strong> was started by Kushal, who works on everything from circuit boards to cloud software and spends a lot of time with AI tools. You talk to the person doing the work. <span class="ph">Draft bio</span></p>
+   <p class="rv"><strong data-brand>Rising Edge Labs</strong> was started by Kushal, who works on everything from circuit boards to cloud software and spends a lot of time with AI tools. You talk to the person doing the work.</p>
    <ul class="facts rv"><li><b>Based in India</b><span>Clients anywhere</span></li><li><b>Silicon to software</b><span>And video, too</span></li><li><b>AI-assisted</b><span>Reviewed by people</span></li></ul>
   </div>
  </div>
@@ -221,7 +221,6 @@
   <div class="sec-h center">
    <span class="label rv">FAQ</span>
    <h2 class="rv">Before you book.</h2>
-   <p class="rv"><span class="ph">Draft answers</span></p>
   </div>
   <div class="faq rv">
    <details><summary>What happens on the consultation call?<i></i></summary><p>You walk us through the problem. We ask questions and sketch options. You get a short written plan afterwards.</p></details>
@@ -240,12 +239,7 @@
    <span class="label rv">Book a consultation</span>
    <h2 class="rv">Tell us what's stuck.</h2>
    <p class="lead rv">A few lines is enough. We'll reply with a time to talk, and if we're not the right fit, we'll say so.</p>
-   <div class="direct rv">
-    <div><span>Email</span><span>hello@yourdomain.com <span class="ph">Placeholder</span></span></div>
-    <div><span>WhatsApp</span><span><span class="ph">Placeholder</span></span></div>
-    <div><span>Calendar</span><span><span class="ph">Placeholder</span></span></div>
-   </div>
-  </div>
+{{DIRECT}}  </div>
   <form id="book" class="rv" novalidate>
    <div class="row">
     <label>Your name<input name="name" autocomplete="name" required></label>
@@ -263,7 +257,7 @@
    <label>When?<select name="when"><option>As soon as possible</option><option>In the next month</option><option>In 1 to 3 months</option><option>Just exploring</option></select></label>
    <label>Tell us about it<textarea name="msg" placeholder="What are you building, and what's getting in the way?"></textarea></label>
    <button class="btn primary" type="submit">Send <span class="arr">→</span></button>
-   <p class="note">Preview only. This form isn't connected yet, so nothing gets sent.</p>
+{{FORM_NOTE}}
    <div class="done" id="done" role="status"><span id="doneT"></span><button class="btn small" type="button" id="copy">Copy my request</button></div>
   </form>
  </div>
@@ -275,6 +269,6 @@
  <div class="wordmark" aria-hidden="true"><span data-brand>Rising Edge Labs</span></div>
  <div class="wrap">
   <span>© <span id="yr">2026</span> <span data-brand>Rising Edge Labs</span> · Pre-AI principles, post-AI speed</span>
-  <div><a href="#" aria-disabled="true">LinkedIn <span class="ph">Placeholder</span></a><a href="#" aria-disabled="true">GitHub <span class="ph">Placeholder</span></a><a href="#top">Back to top ↑</a></div>
+  <div>{{SOCIAL}}<a href="#top">Back to top ↑</a></div>
  </div>
 </footer>

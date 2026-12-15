@@ -206,3 +206,6 @@ Public repo: https://github.com/Kushal-Chandar/software-consultancy-website (bra
 - Fix in `src/gl.html` (narrow branch of the loop): on phones, sections without `data-chapter` get field strength x0.1 in dark and x0.4 in light, light mode a further x0.8; manifesto fade 0.2; contact fade 0.3; constellation lines are off on phones. Chapter cards (shape on top, words in a card) were already fine.
 - `tests/phone-sweep.py` takes the phone screenshots (`uv run --with playwright python tests/phone-sweep.py <tag>`, files in `/tmp/rel-phone-*`). It waits until `window.__dbg[0]` (the field strength) stops changing. Without that wait you screenshot a half-faded field and chase problems that are not there, because software rendering runs at about 1 fps.
 - Not tested: real iOS Safari or Android Chrome on a physical phone.
+
+## Real details and launch
+All contact details, prices, photo, links, the site URL and the launch switch are in `src/site.json`. Empty values are left off the page. Set `launch` to true only when Kushal says the site is ready to be found by search engines. Run `cd tests && npm test` before every push.

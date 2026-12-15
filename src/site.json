@@ -1,0 +1,18 @@
+{
+  "_help": "Fill these in and run: python3 src/build.py. Anything left empty is simply left off the page, so nothing half-finished shows.",
+  "url": "https://kushal-chandar.github.io/software-consultancy-website/",
+  "launch": false,
+  "email": "",
+  "form_endpoint": "",
+  "whatsapp": "",
+  "calendar": "",
+  "linkedin": "",
+  "github": "",
+  "photo": "",
+  "prices": {
+    "consultation": "",
+    "review": "",
+    "build": "",
+    "ai": ""
+  }
+}

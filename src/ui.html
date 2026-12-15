@@ -21,7 +21,7 @@
   var vt=document.startViewTransition(swap);
   vt.ready.then(function(){root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:750,easing:'cubic-bezier(.77,0,.18,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});
  }
- function tcol(){var m=document.getElementById('tcol');if(m)m.setAttribute('content',getComputedStyle(root).getPropertyValue('--bg').trim()||'#060a14')}
+ function tcol(){var m=document.getElementById('tcol');if(m)m.setAttribute('content',getComputedStyle(root).getPropertyValue('--bg').trim()||"#08060d")}
 
  // light and dark
  var tbtn=document.getElementById('theme');
@@ -194,10 +194,10 @@
   m.addEventListener('click',function(){m.classList.remove('show')});
  })();
 
- // form. Set FORM_ENDPOINT to a Formspree/Web3Forms-style URL that accepts a POST to turn it on. Empty = preview only, nothing is sent.
- var FORM_ENDPOINT='';
- // Or set CONTACT_EMAIL to your address: Send then opens the visitor's own mail app with the request filled in, addressed to you.
- var CONTACT_EMAIL='';
+ // form. Both values come from src/site.json at build time. Set form_endpoint to a Formspree/Web3Forms-style URL that accepts a POST to turn it on. Empty = preview only, nothing is sent.
+ var FORM_ENDPOINT={{FORM_ENDPOINT}};
+ // Or set email: Send then opens the visitor's own mail app with the request filled in, addressed to you.
+ var CONTACT_EMAIL={{CONTACT_EMAIL}};
  var f=document.getElementById('book'),done=document.getElementById('done'),dtx=document.getElementById('doneT'),summary='';
  f.addEventListener('submit',function(e){
   e.preventDefault();

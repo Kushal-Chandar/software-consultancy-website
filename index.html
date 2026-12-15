@@ -11,7 +11,9 @@
 <meta property="og:site_name" content="Rising Edge Labs">
 <meta property="og:title" content="Rising Edge Labs: pre-AI principles, post-AI speed">
 <meta property="og:description" content="A small engineering lab for software, firmware, hardware and AI. Start with a consultation and get a written plan.">
-<meta property="og:image" content="og.png">
+<link rel="canonical" href="https://kushal-chandar.github.io/software-consultancy-website/">
+<meta property="og:url" content="https://kushal-chandar.github.io/software-consultancy-website/">
+<meta property="og:image" content="https://kushal-chandar.github.io/software-consultancy-website/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rising Edge Labs: Pre-AI principles. Post-AI speed.">
@@ -19,7 +21,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Rising Edge Labs","description":"A small engineering consultancy for software, firmware, hardware design, AI setups and AI videos.","areaServed":"Worldwide","address":{"@type":"PostalAddress","addressCountry":"IN"},"knowsAbout":["Software development","Embedded firmware","Hardware and PCB design","AI workflow setup","AI video production"]}</script>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#060a14" id="tcol">
+<meta name="theme-color" content="#08060d" id="tcol">
 <script>
 (function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('ks-theme')}catch(e){}
 d.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
@@ -296,6 +298,13 @@ html[data-theme=light] #principle .sec-h:before,html[data-theme=light] #services
 .direct{margin-top:34px;border-top:1px solid var(--line);max-width:30rem}
 .direct div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;flex-wrap:wrap}
 .direct span:first-child{color:var(--mute)}
+.direct a{color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 55%,transparent);text-underline-offset:4px}
+.direct a:hover{color:var(--acc)}
+.plan .price .ask{color:var(--ink);font-weight:500}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.photo:has(img){border:0;overflow:hidden}
+.photo.mark-tile{border:1px solid var(--line);background:radial-gradient(80% 70% at 30% 20%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),radial-gradient(70% 60% at 90% 100%,color-mix(in srgb,#7a58d2 18%,transparent),transparent 70%),var(--card)}
+.photo.mark-tile svg{width:34%;color:var(--acc);filter:drop-shadow(0 10px 30px color-mix(in srgb,var(--acc) 35%,transparent))}
 form{background:var(--card);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:16px}
 form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 label{display:grid;gap:7px;font-size:13px;color:var(--mute)}
@@ -626,21 +635,21 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
    <p class="rv">Not sure where to start? A consultation is the cheapest way to find out what you need.</p>
      </div>
   <div class="plans">
-   <div class="plan first rv" style="--d:0"><span class="tag">Start here</span><h3>Consultation</h3><p class="d">One focused session on your product or problem.</p><div class="price"><span>Per session</span><span class="ph">Price TBD</span></div><ul><li>A call with the engineer who'd do the work</li><li>A written plan with options and risks</li><li>No obligation to build with us</li></ul><a class="btn primary" href="#contact">Book a consultation</a></div>
-   <div class="plan rv" style="--d:1"><span class="tag"></span><h3>Design review</h3><p class="d">A second opinion on code, firmware or a board you already have.</p><div class="price"><span>Fixed fee</span><span class="ph">Price TBD</span></div><ul><li>Problems ranked by how much they could hurt</li><li>A walkthrough call with your team</li><li>Help with the fixes if you want it</li></ul><a class="btn" href="#contact">Ask for a review</a></div>
-   <div class="plan rv" style="--d:2"><span class="tag"></span><h3>Project build</h3><p class="d">Software, firmware or a board, built to a written scope.</p><div class="price"><span>Fixed quote</span><span class="ph">Price TBD</span></div><ul><li>Milestones and risks in writing</li><li>A demo every week</li><li>Everything handed over, plus a period for fixes</li></ul><a class="btn" href="#contact">Discuss a project</a></div>
-   <div class="plan rv" style="--d:3"><span class="tag"></span><h3>AI setup and care</h3><p class="d">AI in your team's daily work, set up once or looked after monthly.</p><div class="price"><span>Fixed or monthly</span><span class="ph">Price TBD</span></div><ul><li>We find the work AI can take off your team</li><li>Set up and tested in your own tools</li><li>Monthly check-ups so costs don't creep up</li></ul><a class="btn" href="#contact">Talk about AI</a></div>
+   <div class="plan first rv" style="--d:0"><span class="tag">Start here</span><h3>Consultation</h3><p class="d">One focused session on your product or problem.</p><div class="price"><span>Per session</span><span class="ask">Price on request</span></div><ul><li>A call with the engineer who'd do the work</li><li>A written plan with options and risks</li><li>No obligation to build with us</li></ul><a class="btn primary" href="#contact">Book a consultation</a></div>
+   <div class="plan rv" style="--d:1"><span class="tag"></span><h3>Design review</h3><p class="d">A second opinion on code, firmware or a board you already have.</p><div class="price"><span>Fixed fee</span><span class="ask">Price on request</span></div><ul><li>Problems ranked by how much they could hurt</li><li>A walkthrough call with your team</li><li>Help with the fixes if you want it</li></ul><a class="btn" href="#contact">Ask for a review</a></div>
+   <div class="plan rv" style="--d:2"><span class="tag"></span><h3>Project build</h3><p class="d">Software, firmware or a board, built to a written scope.</p><div class="price"><span>Fixed quote</span><span class="ask">Price on request</span></div><ul><li>Milestones and risks in writing</li><li>A demo every week</li><li>Everything handed over, plus a period for fixes</li></ul><a class="btn" href="#contact">Discuss a project</a></div>
+   <div class="plan rv" style="--d:3"><span class="tag"></span><h3>AI setup and care</h3><p class="d">AI in your team's daily work, set up once or looked after monthly.</p><div class="price"><span>Fixed or monthly</span><span class="ask">Price on request</span></div><ul><li>We find the work AI can take off your team</li><li>Set up and tested in your own tools</li><li>Monthly check-ups so costs don't creep up</li></ul><a class="btn" href="#contact">Talk about AI</a></div>
   </div>
  </div>
 </section>
 
 <section class="sec" id="about" data-scene="0" data-side="1" data-fade="0.3">
  <div class="wrap about">
-  <div class="photo rv">Your photo here<br><span class="ph">Placeholder</span></div>
+  <div class="photo mark-tile rv" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x=".75" y=".75" width="22.5" height="22.5" rx="6.5" fill="currentColor"/><path d="M4.75 16.25h5.5l1.5-8.5h7.5" fill="none" stroke="var(--onacc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <div>
    <span class="label rv">About</span>
    <h2 class="rv" style="margin-top:22px">Who you'll work with.</h2>
-   <p class="rv"><strong data-brand>Rising Edge Labs</strong> was started by Kushal, who works on everything from circuit boards to cloud software and spends a lot of time with AI tools. You talk to the person doing the work. <span class="ph">Draft bio</span></p>
+   <p class="rv"><strong data-brand>Rising Edge Labs</strong> was started by Kushal, who works on everything from circuit boards to cloud software and spends a lot of time with AI tools. You talk to the person doing the work.</p>
    <ul class="facts rv"><li><b>Based in India</b><span>Clients anywhere</span></li><li><b>Silicon to software</b><span>And video, too</span></li><li><b>AI-assisted</b><span>Reviewed by people</span></li></ul>
   </div>
  </div>
@@ -651,7 +660,6 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   <div class="sec-h center">
    <span class="label rv">FAQ</span>
    <h2 class="rv">Before you book.</h2>
-   <p class="rv"><span class="ph">Draft answers</span></p>
   </div>
   <div class="faq rv">
    <details><summary>What happens on the consultation call?<i></i></summary><p>You walk us through the problem. We ask questions and sketch options. You get a short written plan afterwards.</p></details>
@@ -670,11 +678,6 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
    <span class="label rv">Book a consultation</span>
    <h2 class="rv">Tell us what's stuck.</h2>
    <p class="lead rv">A few lines is enough. We'll reply with a time to talk, and if we're not the right fit, we'll say so.</p>
-   <div class="direct rv">
-    <div><span>Email</span><span>hello@yourdomain.com <span class="ph">Placeholder</span></span></div>
-    <div><span>WhatsApp</span><span><span class="ph">Placeholder</span></span></div>
-    <div><span>Calendar</span><span><span class="ph">Placeholder</span></span></div>
-   </div>
   </div>
   <form id="book" class="rv" novalidate>
    <div class="row">
@@ -693,7 +696,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
    <label>When?<select name="when"><option>As soon as possible</option><option>In the next month</option><option>In 1 to 3 months</option><option>Just exploring</option></select></label>
    <label>Tell us about it<textarea name="msg" placeholder="What are you building, and what's getting in the way?"></textarea></label>
    <button class="btn primary" type="submit">Send <span class="arr">→</span></button>
-   <p class="note">Preview only. This form isn't connected yet, so nothing gets sent.</p>
+<p class="note">Preview only. This form isn't connected yet, so nothing gets sent.</p>
    <div class="done" id="done" role="status"><span id="doneT"></span><button class="btn small" type="button" id="copy">Copy my request</button></div>
   </form>
  </div>
@@ -705,7 +708,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
  <div class="wordmark" aria-hidden="true"><span data-brand>Rising Edge Labs</span></div>
  <div class="wrap">
   <span>© <span id="yr">2026</span> <span data-brand>Rising Edge Labs</span> · Pre-AI principles, post-AI speed</span>
-  <div><a href="#" aria-disabled="true">LinkedIn <span class="ph">Placeholder</span></a><a href="#" aria-disabled="true">GitHub <span class="ph">Placeholder</span></a><a href="#top">Back to top ↑</a></div>
+  <div><a href="#top">Back to top ↑</a></div>
  </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous" async onload="window.__lenisReady&&window.__lenisReady()"></script>
@@ -732,7 +735,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   var vt=document.startViewTransition(swap);
   vt.ready.then(function(){root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:750,easing:'cubic-bezier(.77,0,.18,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});
  }
- function tcol(){var m=document.getElementById('tcol');if(m)m.setAttribute('content',getComputedStyle(root).getPropertyValue('--bg').trim()||'#060a14')}
+ function tcol(){var m=document.getElementById('tcol');if(m)m.setAttribute('content',getComputedStyle(root).getPropertyValue('--bg').trim()||"#08060d")}
 
  // light and dark
  var tbtn=document.getElementById('theme');
@@ -905,10 +908,10 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
   m.addEventListener('click',function(){m.classList.remove('show')});
  })();
 
- // form. Set FORM_ENDPOINT to a Formspree/Web3Forms-style URL that accepts a POST to turn it on. Empty = preview only, nothing is sent.
- var FORM_ENDPOINT='';
- // Or set CONTACT_EMAIL to your address: Send then opens the visitor's own mail app with the request filled in, addressed to you.
- var CONTACT_EMAIL='';
+ // form. Both values come from src/site.json at build time. Set form_endpoint to a Formspree/Web3Forms-style URL that accepts a POST to turn it on. Empty = preview only, nothing is sent.
+ var FORM_ENDPOINT="";
+ // Or set email: Send then opens the visitor's own mail app with the request filled in, addressed to you.
+ var CONTACT_EMAIL="";
  var f=document.getElementById('book'),done=document.getElementById('done'),dtx=document.getElementById('doneT'),summary='';
  f.addEventListener('submit',function(e){
   e.preventDefault();
@@ -1184,18 +1187,18 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
   ' colr=mix(colr,uAcc*uHDR,max(acc,pulse*0.9));',
   ' colr+=uAcc*uHDR*0.5*(near*0.9+ring*1.2)*(1.-uLight);',
   ' colr=mix(colr,uAcc,clamp(near*0.6+ring*0.9,0.,1.)*uLight);',
-  ' vC=colr;',
-  ' float a=(0.6+0.4*sin(uTime*1.3+rnd.x*40.))*(0.55+0.45*rnd.w);',
+  ' vC=colr*(1.-0.15*uLight);',
+  ' float a=(0.6+0.4*sin(uTime*1.3+rnd.x*40.))*(0.55+0.45*rnd.w);a=mix(a,0.72+0.28*a,uLight);',
   ' vA=mix(a,1.,max(pulse,ring))*uFade*(k*k);',
   ' float blur=clamp(abs(-mv.z-uFocus)*0.28,0.,1.4);vB=blur;',
-  ' vA*=1./(1.+blur*blur*0.8);',
+  ' vA*=1./(1.+blur*blur*mix(0.8,0.5,uLight));',
   ' vA*=smoothstep(0.35,1.8,-mv.z)*mix(1.,exp(-max(0.,-mv.z-uFocus)*0.32),uFog);',
   ' gl_PointSize=uSize*(0.55+0.9*rnd.w)*(1.+pulse*0.9+acc*0.7+ring*0.9+near*0.8+blur*0.6)*uScale/max(0.2,-mv.z);gl_PointSize=min(gl_PointSize,72.);',
   '}'].join('\n');
  var fs=[
   'uniform float uLight,uGain;varying vec3 vC;varying float vA;varying float vB;',
   'void main(){vec2 q=gl_PointCoord-0.5;float d=length(q);if(d>0.5)discard;',
-  ' float core=1.-smoothstep(0.12+vB*0.07,0.27+vB*0.1,d);\n float a=uLight>0.5?((1.-smoothstep(max(0.1,0.2-vB*0.06),0.34,d))*0.82+(1.-smoothstep(0.3,0.5,d))*0.1):(core+exp(-d*d*26./(1.+vB*1.6))*0.34)*uGain;',
+  ' float core=1.-smoothstep(0.12+vB*0.07,0.27+vB*0.1,d);\n float a=uLight>0.5?((1.-smoothstep(max(0.1,0.2-vB*0.06),0.34,d))*0.95+(1.-smoothstep(0.3,0.5,d))*0.14):(core+exp(-d*d*26./(1.+vB*1.6))*0.34)*uGain;',
   ' gl_FragColor=vec4(vC,a*vA);}'].join('\n');
  var mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,depthTest:false});
  var pts=new THREE.Points(geo,mat);pts.frustumCulled=false;
@@ -1313,13 +1316,13 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
   readPal();
   U.uAcc.value.set(ACC);U.uC3.value.set(ACC);
   U.uHDR.value=light?1:3.2;
-  U.uSize.value=(small?0.027:0.022)*(light?0.84:1);/* light: smaller dots read as ink, not dust */
+  U.uSize.value=(small?0.027:0.022)*(light?1.05:1);/* light: no glow to carry the shape, so dots stay full size and solid */
   renderer.setClearColor(BG,1);
   bloom.enabled=!light;
   var b=hex3(ACC);FU.uTintB.value.set(b[0],b[1],b[2]);
   SU.uS1.value.set(BASE.dark);SU.uS2.value.set(COOL);
   starMat.blending=light?THREE.NormalBlending:THREE.AdditiveBlending;starMat.needsUpdate=true;
-  if(lineMat){lineMat.blending=light?THREE.NormalBlending:THREE.AdditiveBlending;LU.uLineA.value=light?0.2:0.34;lineMat.needsUpdate=true}
+  if(lineMat){lineMat.blending=light?THREE.NormalBlending:THREE.AdditiveBlending;LU.uLineA.value=light?0.28:0.34;lineMat.needsUpdate=true}
   mat.needsUpdate=true;
  }
  applyTheme();

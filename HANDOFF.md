@@ -109,3 +109,14 @@ Checked: jsdom test (15 palettes switch, 4 layouts, no errors), shaders parse. T
 ### Dec 15, late night: the opening is the logo, copy speaks to client problems
 - Scene 0 is now the logo in 3D: the rounded tile outline with the mark's step pulled forward into a ribbon of signal lines (same proportions as the header mark). `ROT[0]` is [0.22,-0.38,0] so the logo still reads.
 - Copy rewritten around client problems in plain words (no RTOS/DFM/OTA-style terms), with more detail back: hero, manifesto, each service, how it works, plans, about, FAQ (6 questions) and contact.
+
+### Dec 15, night: light mode clearer, launch-ready
+- Light mode 3D: dots are full size again (x1.05), more solid (alpha floor 0.72, core 0.95), slightly darker, and blur fades less. Lines a bit stronger (0.28).
+- **All real details live in `src/site.json`**: email, form endpoint, WhatsApp, calendar, LinkedIn, GitHub, photo, the four prices, the site URL, and `launch`. Anything empty is left off the page (no "Placeholder" or "TBD" anywhere). Prices show "Price on request" until set. No photo shows the logo tile.
+- `launch: false` keeps `noindex` and a robots.txt that blocks search engines. `launch: true` removes noindex, allows indexing and writes sitemap.xml. Then rebuild.
+- Head now has a canonical link, og:url and an absolute og:image (from `url`), and the right theme colour.
+- New og.png in the Ember look with the tile logo, drawn by `src/og.py` (src/og.html removed).
+- `404.html` (built from src/404.html) and `_config.yml`, which keeps notes, sources, tests and the old concepts off GitHub Pages.
+- `tests/prod-check.mjs`: axe accessibility rules in both themes, ids, links, headings, leftover placeholder words, em dashes, alt text, head tags, structured data, page size, palette contrast. `npm test` in tests/ runs all three checks.
+
+To go live: fill src/site.json (at least email), set launch to true, `python3 src/build.py`, `cd tests && npm test`, commit, push to main.

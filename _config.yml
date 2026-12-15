@@ -1,0 +1,9 @@
+# GitHub Pages: publish only the site itself, not the notes, sources, tests or old concepts.
+exclude:
+  - CLAUDE.md
+  - HANDOFF.md
+  - README.md
+  - archive
+  - docs
+  - src
+  - tests
