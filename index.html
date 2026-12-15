@@ -6,7 +6,7 @@
 <title>Rising Edge Labs: engineering consultancy</title>
 <meta name="claude:search" content="Preview website for Rising Edge Labs, a small engineering consultancy for software, firmware, hardware design, AI setups and AI videos, under the line Pre-AI principles, post-AI speed. A 3D particle field morphs as you scroll through the services, the name explained, how a consultation works, pricing, about, FAQ and a booking form. Switch between four layouts, in light or dark.">
 <meta name="description" content="Rising Edge Labs is a small engineering lab for software, firmware, hardware and AI. Start with a consultation and get a written plan, then a careful build that AI makes faster.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8860b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 18h7l3-12h10'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='.75' y='.75' width='22.5' height='22.5' rx='6.5' fill='%23ff7a33'/%3E%3Cpath d='M4.75 16.25h5.5l1.5-8.5h7.5' fill='none' stroke='%23140a03' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rising Edge Labs">
 <meta property="og:title" content="Rising Edge Labs: pre-AI principles, post-AI speed">
@@ -87,7 +87,7 @@ main,footer{position:relative;z-index:1}
 .hdr.scrolled,html[data-layout=centred] .hdr,html[data-layout=stage] .hdr{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border-bottom-color:var(--line)}
 .hdr .wrap{height:68px;display:flex;align-items:center;gap:28px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.02em;font-size:16px;white-space:nowrap}
-.brand svg{width:22px;height:22px;color:var(--acc)}
+.brand svg{width:24px;height:24px;color:var(--acc);flex:none;filter:drop-shadow(0 4px 14px color-mix(in srgb,var(--acc) 35%,transparent))}
 .nav{display:flex;gap:26px;margin-left:auto}
 .nav a{text-decoration:none;font-size:14.5px;color:var(--mute);transition:color .25s}
 .nav a:hover{color:var(--ink)}
@@ -436,7 +436,7 @@ html[data-theme=light][data-pal=ember] .haze{background:radial-gradient(70% 55% 
 
 <header class="hdr" id="hdr">
  <div class="wrap">
-  <a class="brand" href="#top" aria-label="Rising Edge Labs, back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h7l3-12h10"/></svg><span data-brand>Rising Edge Labs</span></a>
+  <a class="brand" href="#top" aria-label="Rising Edge Labs, back to top"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x=".75" y=".75" width="22.5" height="22.5" rx="6.5" fill="currentColor"/><path d="M4.75 16.25h5.5l1.5-8.5h7.5" fill="none" stroke="var(--onacc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-brand>Rising Edge Labs</span></a>
   <nav class="nav" id="nav" aria-label="Main">
    <a href="#services">Services</a>
    <a href="#how">How it works</a>
@@ -967,33 +967,17 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
  function seg(A,B){var t=R();return [lerp(A[0],B[0],t),lerp(A[1],B[1],t)]}
  function transform(arr,s,dx,dy,dz){for(var i=0;i<arr.length;i+=3){arr[i]=arr[i]*s+(dx||0);arr[i+1]=arr[i+1]*s+(dy||0);arr[i+2]=arr[i+2]*s+(dz||0)}return arr}
 
- /* 0 rising edge: logic-analyzer traces that all rise together */
+ /* 0 rising edge: a sheet of signal lines that all step up together, with a little ringing after the edge */
  function shapeEdge(){
-  var X0=-3.3,X1=3.3,EDG=[[-2.4,-2.0,-1.6,-1.2,-0.8,-0.4,0,0.4,0.8,1.2,1.6,2.0,2.4,2.8],[-2.2,-1.0,0,1.4,2.2],[-1.5,-0.9,0,2.6],[0,1.05,1.85,2.65]];
-  var segsE=[],segsH=[],lenE=0,lenH=0,k,j,AMP=0.5;
-  for(k=0;k<4;k++){
-   var yb=1.25-k*0.92,z=(k-1.5)*-0.32,e=EDG[k],x=X0,lv=0;
-   for(j=0;j<=e.length;j++){
-    var xe=j<e.length?e[j]:X1;
-    segsH.push([x,xe,yb+lv*AMP,z]);lenH+=xe-x;
-    if(j<e.length){segsE.push([xe,yb,yb+AMP,z,e[j]===0?1:0]);lenE+=AMP;lv=1-lv}
-    x=xe;
-   }
-  }
-  function pick(list,idx,total){var r=R()*total,a=0;for(var i=0;i<list.length;i++){a+=list[i][idx];if(r<=a)return list[i]}return list[list.length-1]}
-  segsH.forEach(function(q){q[4]=q[1]-q[0]});
-  var jit=function(){return (R()-.5)*.012};
-  return transform(sampleParts([
-   [44,function(){var q=pick(segsH,4,lenH);return [lerp(q[0],q[1],R()),q[2]+jit(),q[3]+jit()]}],
-   [14,function(){var q=segsE[R()*segsE.length|0];return [q[0]+jit(),lerp(q[1],q[2],R()),q[3]+jit()]}],
-   [10,function(){var q=segsE.filter(function(c){return c[4]})[R()*4|0];return [q[0]+jit()*.6,lerp(q[1],q[2],R()),q[3]+jit()*.6]}],
-   [7,function(){return [(R()-.5)*.016,-2.05+R()*4.05,(R()-.5)*.016]}],
-   [3,function(){var a=R()*Math.PI*2,k=R()*4|0;return [Math.cos(a)*.09,1.25-k*0.92+0.5+Math.sin(a)*.09,(k-1.5)*-0.32]}],
-   [3,function(){var u=R(),v=R();if(u+v>1){u=1-u;v=1-v}return [(u-v)*.16,2.22-(u+v)*.2,0]}],
-   [6,function(){return [-3.2+(R()*17|0)*0.4,-1.85+(R()*9|0)*0.47,-0.75+(R()-.5)*.01]}],
-   [4,function(){var t=R()*17|0,big=t%4===0;return [-3.2+t*0.4+(R()-.5)*.006,-2.12-R()*(big?.16:.07),0.2]}],
-   [3,function(){return [X0+R()*(X1-X0),-2.12+(R()-.5)*.008,0.2]}]
-  ]),.86,0,0.05,0);
+  var L=30,X0=-3.7,X1=3.7;
+  function line(j){var t=j/(L-1);return {t:t,z:lerp(1.4,-3.2,t),x0:-0.3+1.4*(t-0.5)*(t-0.5),yb:-1.3+0.55*t,H:2.05-0.4*t}}
+  function yAt(q,x){var d=x-q.x0,s=1/(1+Math.exp(-d*8)),ring=d>0?0.12*Math.exp(-d*2.2)*Math.sin(d*9):0;return q.yb+q.H*(s+ring)+0.03*Math.sin(x*2.2+q.t*6.)}
+  function xs(){for(var n=0;n<8;n++){var x=X0+R()*(X1-X0),e=Math.min(x-X0,X1-x);if(R()<Math.min(1,e/1.1))return x}return 0}
+  return sampleParts([
+   [70,function(){var q=line(R()*L|0),x=xs();return [x,yAt(q,x),q.z+(R()-.5)*.01]}],
+   [22,function(){var q=line(R()*L|0),x=q.x0+(R()-.5)*0.5;return [x,yAt(q,x),q.z+(R()-.5)*.01]}],
+   [8,function(){var x=X0+R()*(X1-X0),z=lerp(1.4,-3.2,R());return [x,-1.4+R()*3.8,z]}]
+  ]);
  }
  /* 1 software panels */
  function shapeCode(){
@@ -1153,9 +1137,9 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
   ' vec3 q=p*0.32+vec3(0.,0.,uTime*0.07);',
   ' vec3 n=vec3(snoise(q),snoise(q+vec3(31.4,-7.1,11.)),snoise(q+vec3(-17.,23.,5.3)));',
   ' p+=n*(sc*(0.6+1.9*rnd.x)*uScatter+0.007+uVel*0.12*rnd.x);',
-  ' k=clamp(uIntro*1.4-rnd.x*0.4,0.,1.);k=1.-pow(1.-k,3.);',
+  ' float tx=clamp((p.x+4.)/8.,0.,1.);k=clamp(uIntro*1.8-tx*0.8-rnd.x*0.25,0.,1.);k=1.-pow(1.-k,3.);',
   ' vec3 dir=normalize(vec3(rnd.y-.5,rnd.z-.5,rnd.w-.5)+1e-4);',
-  ' return mix(dir*(7.+rnd.w*6.),p,k);}',
+  ' return mix(p+vec3(-0.9-rnd.w*1.2,-0.25,0.)+dir*(0.35+rnd.y*0.6),p,k);}',
   'vec4 place(vec3 p,vec4 rnd,out float near,out float ring){',
   ' vec4 w=modelMatrix*vec4(p,1.);',
   ' vec2 dm=w.xy-uMouse.xy;near=exp(-dot(dm,dm)*2.)*uMouseOn;',
@@ -1190,7 +1174,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
   ' colr=mix(colr,uAcc,clamp(near*0.6+ring*0.9,0.,1.)*uLight);',
   ' vC=colr;',
   ' float a=(0.6+0.4*sin(uTime*1.3+rnd.x*40.))*(0.55+0.45*rnd.w);',
-  ' vA=mix(a,1.,max(pulse,ring))*uFade*(0.25+0.75*k);',
+  ' vA=mix(a,1.,max(pulse,ring))*uFade*(k*k);',
   ' float blur=clamp(abs(-mv.z-uFocus)*0.28,0.,1.4);vB=blur;',
   ' vA*=1./(1.+blur*blur*0.8);',
   ' vA*=smoothstep(0.35,1.8,-mv.z)*mix(1.,exp(-max(0.,-mv.z-uFocus)*0.32),uFog);',
@@ -1330,7 +1314,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
  addEventListener('themechange',function(){applyTheme();if(ready)composer.render()});
 
  /* scene rotations [rx,ry,rz] and scale */
- var ROT=[[0.14,-0.45,0],[-0.12,-0.42,0.04],[-0.95,0.0,0.55],[-0.95,0.0,-0.32],[0.42,-0.3,0],[-0.08,0.38,0],[0.06,0.12,0],[0.04,0,0]];
+ var ROT=[[0.5,-0.45,0],[-0.12,-0.42,0.04],[-0.95,0.0,0.55],[-0.95,0.0,-0.32],[0.42,-0.3,0],[-0.08,0.38,0],[0.06,0.12,0],[0.04,0,0]];
  var SCL=[1,1,1.05,0.95,0.86,0.92,1,0.95];
 
  var W=1,H=1,pr=1,halfW=1,halfH=1,narrow=false;
@@ -1417,7 +1401,7 @@ await new Promise(function(r){requestAnimationFrame(function(){setTimeout(r,80)}
   var dt=Math.min(0.05,(now-last)/1000);last=now;
   var time=(now-t0)/1000;
   U.uTime.value=reduce?0:time;U.uClock.value=(now-clock0)/1000;FU.uTime.value=time;
-  if(!reduce)U.uIntro.value=introStart===null?0:Math.min(1,(now-introStart)/1800);
+  if(!reduce)U.uIntro.value=introStart===null?0:Math.min(1,(now-introStart)/2600);
 
   sy+=(scrollY-sy)*Math.min(1,dt*(reduce?30:8));
   var v=reduce?0:Math.min(1,Math.abs(window.__scrollVel||0)/3500);

@@ -100,3 +100,8 @@ Checked: jsdom test (15 palettes switch, 4 layouts, no errors), shaders parse. T
 ### Dec 15, night: talk less, show more
 - Copy cut hard: one-line hero, one line per service with tag chips instead of bullet lists, shorter steps, plans, about and FAQ (6 questions down to 4).
 - The made-up sample projects are gone. Add real ones to `PROJECTS` in src/ui.html (title, one-line result, tags, kind, and a photo or short silent loop in a `work/` folder). The Work section and its menu link appear by themselves once the list has one.
+
+### Dec 15, night: new opening shape, intro and logo
+- Opening particle shape (scene 0, `shapeEdge`): replaced the logic-analyzer chart with a sheet of 30 signal lines that all step up together, with a little ringing after the edge. Scene 0 is tilted to look down onto the sheet (`ROT[0]` x 0.14 -> 0.5).
+- Intro: the field now draws in from left to right over 2.6 s, like a trace on a scope, instead of flying in from all sides.
+- Logo: an ember tile with the rising-edge step cut into it (header and favicon). `og.html`/`og.png` still use the old line mark and Midnight gold; regenerate the social image with a browser when convenient.
